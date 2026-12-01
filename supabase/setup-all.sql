@@ -3182,6 +3182,10 @@ from (values
 ) as v(number, default_name, description, icon)
 join public.tracker_categories c on c.slug = 'ctc'
 on conflict (category_id, number) do nothing;
+-- CTC pictures 01-18 (19-21 still to come)
+update public.activities a set image_path = 'ctc-' || lpad(a.number::text, 2, '0') || '.webp'
+from public.tracker_categories c
+where c.id = a.category_id and c.slug = 'ctc' and a.number between 1 and 18 and a.image_path is null;
 
 -- >>>>>>>>>>>>>>>>>>>> FIRST SUPER ADMIN (run once, after you sign up in the app)
 -- Replace the email with the client's login email, then run just this line:
