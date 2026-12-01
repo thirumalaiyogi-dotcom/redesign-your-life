@@ -133,6 +133,7 @@ export function openNow(onClose) {
   function go(n) {
     if (n < 1) n = 1;
     if (n > LAST) return;
+    const dir = n >= i ? 1 : -1;               // forward: new line slides in from the right
     i = n;
     const bars = [...el.querySelectorAll('.nw-bars i')];
     bars.forEach((b, k) => { b.className = k + 1 < n ? 'full' : ''; b.firstChild.style.animation = 'none'; });
@@ -151,12 +152,17 @@ export function openNow(onClose) {
             ? `<p class="nw-done">🙏 You were in the NOW today${state.days > 1 ? ` · ${state.days} days` : ''}</p><button class="btn btn-gold btn-block" type="button" data-close-now>Close</button>`
             : `<button class="btn btn-gold btn-block" type="button" data-mark-now>I was in the NOW today 🙏</button><button class="btn nw-ghost btn-block" type="button" data-close-now>Close</button>`}</div>`
             : '<p class="nw-hint">Tap to continue</p>'}</div>`;
+    node.classList.add(dir > 0 ? 'from-r' : 'from-l');
     stage.appendChild(node);
     let shown = false;
     const show = () => {
       if (shown) return; shown = true;
-      requestAnimationFrame(() => requestAnimationFrame(() => node.classList.add('in')));
-      setTimeout(() => { while (node.isConnected && node.previousElementSibling) node.previousElementSibling.remove(); }, 1000);   // only older lines
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        node.classList.add('in');
+        let o = node.previousElementSibling;            // older lines move back and darken (no two pictures mixing)
+        while (o) { o.classList.add(dir > 0 ? 'out-l' : 'out-r'); o = o.previousElementSibling; }
+      }));
+      setTimeout(() => { while (node.isConnected && node.previousElementSibling) node.previousElementSibling.remove(); }, 650);   // only older lines
     };
     const img = node.querySelector('img');
     if (img && !img.complete && img.decode) { img.decode().then(show, show); setTimeout(show, 1500); } else show();
