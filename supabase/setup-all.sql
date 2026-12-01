@@ -2438,10 +2438,11 @@ revoke all on function public.tracker_energy(uuid) from public, anon;
 grant execute on function public.tracker_energy(uuid) to authenticated;
 
 -- NOW (The One & Only Secret). Open = the coach opened the 'onlysecret' tracker for this member (Trackers tab).
+-- Coaches can always open it, to see it before members do (ryl_41).
 create or replace function public.now_state()
 returns jsonb language sql stable security definer set search_path = '' as $$
   select jsonb_build_object(
-    'open', exists (select 1 from public.tracker_assignments t join public.tracker_categories c on c.id = t.category_id
+    'open', public.is_admin() or exists (select 1 from public.tracker_assignments t join public.tracker_categories c on c.id = t.category_id
                     join public.profiles p on p.id = t.member_id
                     where c.slug = 'onlysecret' and c.is_active and t.member_id = auth.uid() and p.is_active),
     'done_today', exists (select 1 from public.now_moments m where m.member_id = auth.uid() and m.day = public.app_today()),
