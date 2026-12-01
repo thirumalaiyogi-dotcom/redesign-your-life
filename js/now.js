@@ -28,7 +28,7 @@ const LINES = [
   'Miracle',
   'Be Happy Always'
 ];
-const NO_PIC = new Set([12, 16, 18]);           // pictures still to come: a warm gold background for now
+const NO_PIC = new Set();                     // every line has its picture (add a number here to show a gold background instead)
 const BREATHE = 4, MIRACLE = 20, LAST = LINES.length;
 const pic = (n) => NO_PIC.has(n) ? '' : app(`assets/now/now-${String(n).padStart(2, '0')}.webp`);
 const SEAL = () => app('assets/now/now-seal.webp');
