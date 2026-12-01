@@ -241,3 +241,35 @@ update public.activities a set image_path = 'manifestb-' || lpad(a.number::text,
 from public.tracker_categories c
 where c.id = a.category_id and c.slug = 'manifest' and a.number in (1,2,3,4,5,6,7,8,9,10,11,13,15,16)
   and a.image_path = 'manifest-' || lpad(a.number::text, 2, '0') || '.webp';
+
+-- The One & Only Secret - NOW (Dec 2026): Deepak's list with his 1 Dec changes. Locked for everyone until the coach opens it.
+insert into public.tracker_categories(slug, name, tagline, color, icon, sort_order, audience, show_locked) values
+  ('onlysecret', 'The One & Only Secret - NOW', 'Live the Moment. Be Happy Always.', '#c0262b', 'sparkles', 12, 'assigned', true)
+on conflict (slug) do nothing;
+insert into public.activities(category_id, number, default_name, description, icon, image_path, points)
+select c.id, v.number, v.default_name, v.description, v.icon, null, 10
+from (values
+  (1, 'Live the Moment. Focus on the Present', null, 'sun'),
+  (2, 'Avoid Multitasking. Eat while you eat', null, 'apple'),
+  (3, 'Who am I? Keep Asking', null, 'search'),
+  (4, 'Conscious Breathing - Long & Deep', null, 'activity'),
+  (5, 'Be Aware of Surroundings - 5 Senses', null, 'eye'),
+  (6, 'Observe Thoughts, Emotions & Feelings', null, 'brain'),
+  (7, 'Stop Worrying about Past & Future', null, 'hourglass'),
+  (8, 'Forgive. Jesus', null, 'heart-handshake'),
+  (9, 'Accept people as they are', null, 'users'),
+  (10, 'Accept what has happened', null, 'history'),
+  (11, 'Accept Reality as it is', null, 'check-circle-2'),
+  (12, 'Silence, Peace, Love, Joy & Freedom', null, 'flower-2'),
+  (13, 'Gratitude - Feel Grateful', null, 'hand-heart'),
+  (14, 'What Next? Take Action NOW!', null, 'zap'),
+  (15, 'Ask / Believe / Learn / Practice / Risk / Fail / Pain / Patience / Faith / Create / Solve', null, 'rocket'),
+  (16, 'Give 10X Value', null, 'gift'),
+  (17, 'Play / Enjoy / Fun', null, 'smile'),
+  (18, 'Abundance / Stop Searching / No Expectations', null, 'infinity'),
+  (19, 'Summa Iru / Surrender / Sacrifice', null, 'hand'),
+  (20, 'Miracle', null, 'sparkle'),
+  (21, 'Be Happy Always', null, 'heart')
+) as v(number, default_name, description, icon)
+join public.tracker_categories c on c.slug = 'onlysecret'
+on conflict (category_id, number) do nothing;

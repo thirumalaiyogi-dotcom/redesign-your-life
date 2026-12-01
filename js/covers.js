@@ -2,7 +2,7 @@
 // otherwise the built-in picture below; otherwise a coloured poster with the tracker's icon.
 import { app, activityImageUrl } from './supabase.js';
 
-export const COVER = { wealth: 'wealth-01.webp', conscious: 'conscious-02.webp', karma: 'karma-01.webp', champion: 'champion-01.webp', couple: 'couple-cover.webp', mugilan: 'mugilan-cover.webp', nithilla: 'nithilla-cover.webp', secret: 'secret-cover.webp', attraction: 'attraction-cover.webp', money: 'money-cover.webp', manifest: 'manifest-cover-2.webp' };
+export const COVER = { wealth: 'wealth-01.webp', conscious: 'conscious-02.webp', karma: 'karma-01.webp', champion: 'champion-01.webp', couple: 'couple-cover.webp', mugilan: 'mugilan-cover.webp', nithilla: 'nithilla-cover.webp', secret: 'secret-cover.webp', attraction: 'attraction-cover.webp', money: 'money-cover.webp', manifest: 'manifest-cover-2.webp', onlysecret: 'onlysecret-cover.webp' };
 
 export function coverSrc(cat) {
   if (!cat) return null;
