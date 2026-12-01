@@ -4,6 +4,7 @@
 // Open / closed comes from the server (now_state): the coach opens the 'onlysecret' tracker per batch.
 import { supabase, app } from './supabase.js';
 import { icon, esc, toast } from './ui.js';
+import { crack, startMusic, stopMusic, chime, joy, isOn, toggle } from './now-sound.js';
 
 const LINES = [
   'Live the Moment. Focus on the Present',
@@ -82,8 +83,9 @@ export function openNow(onClose) {
   el.innerHTML = `<div class="nw-break"><img class="nw-half l" src="${esc(SEAL())}" alt=""><img class="nw-half r" src="${esc(SEAL())}" alt=""><i class="nw-flash"></i></div>`;
   document.body.appendChild(el);
   document.body.style.overflow = 'hidden';
+  crack();                                   // the seal breaking (sound follows Profile → Sounds)
   let i = 0, timer = 0, held = false;
-  const close = () => { clearTimeout(timer); el.remove(); document.body.style.overflow = ''; document.removeEventListener('keydown', onKey); onClose?.(); };
+  const close = () => { clearTimeout(timer); stopMusic(); el.remove(); document.body.style.overflow = ''; document.removeEventListener('keydown', onKey); onClose?.(); };
   const onKey = (e) => { if (e.key === 'Escape') close(); else if (e.key === 'ArrowRight') go(i + 1); else if (e.key === 'ArrowLeft') go(i - 1); };
   document.addEventListener('keydown', onKey);
 
@@ -92,9 +94,12 @@ export function openNow(onClose) {
   function story() {
     el.innerHTML = `<div class="nw-bars">${LINES.map(() => '<i><b></b></i>').join('')}</div>
       <button class="nw-x" type="button" aria-label="Close">${icon('x')}</button>
+      <button class="nw-snd" type="button" aria-pressed="${isOn()}" aria-label="Music">${isOn() ? '🔊' : '🔇'}</button>
       <div class="nw-stage" aria-live="polite"></div>
       <button class="nw-nav prev" type="button" aria-label="Previous"></button><button class="nw-nav next" type="button" aria-label="Next"></button>`;
     el.querySelector('.nw-x').addEventListener('click', close);
+    el.querySelector('.nw-snd').addEventListener('click', (e) => { const b = e.currentTarget, v = toggle(); b.textContent = v ? '🔊' : '🔇'; b.setAttribute('aria-pressed', String(v)); });
+    startMusic();
     el.querySelector('.nw-nav.prev').addEventListener('click', () => go(i - 1));
     el.querySelector('.nw-nav.next').addEventListener('click', () => go(i + 1));
     // hold to pause, swipe left/right
@@ -134,7 +139,7 @@ export function openNow(onClose) {
             : `<button class="btn btn-gold btn-block" type="button" data-mark-now>I was in the NOW today 🙏</button><button class="btn nw-ghost btn-block" type="button" data-close-now>Close</button>`}</div>`
             : '<p class="nw-hint">Tap to continue</p>'}</div></div>`;
     if (n === BREATHE) breathe(stage.querySelector('.nw-breathe span'));
-    if (n === LAST) { confetti(stage.querySelector('.nw-slide')); wireEnd(stage); }
+    if (n === LAST) { confetti(stage.querySelector('.nw-slide')); wireEnd(stage); joy(); } else if (n > 1) chime();
     const next = pic(n + 1); if (next) { const im = new Image(); im.src = next; }
     schedule(ms);
   }

@@ -376,3 +376,4 @@
 @keyframes nwFall { to { top: 105%; transform: rotate(540deg) translateX(30px); } }
 @media (prefers-reduced-motion: reduce) { .now-seal, .nw-glyph, .nw-breathe i, .nw-slide, .nw-slide.miracle::before { animation: none; } }
 .nw-end [data-mark-now] { background: linear-gradient(180deg, #f6d27a, #d99a1e); color: #2a1503; border: 0; font-weight: 800; }
+.nw-snd { position: absolute; z-index: 4; top: calc(max(10px, env(safe-area-inset-top)) + 14px); right: 60px; width: 42px; height: 42px; border: 0; border-radius: 50%; background: rgba(0, 0, 0, .35); color: #fff; font-size: 18px; display: grid; place-items: center; cursor: pointer; }
