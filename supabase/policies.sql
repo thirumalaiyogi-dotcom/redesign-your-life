@@ -417,3 +417,10 @@ create policy app_usage_read on public.app_usage for select to authenticated usi
 revoke all on public.app_usage from anon, authenticated;
 grant select on public.app_usage to authenticated;
 
+
+-- NOW moments (migration ryl_40_now): members read their own; written only through mark_now()
+alter table public.now_moments enable row level security;
+drop policy if exists now_moments_read on public.now_moments;
+create policy now_moments_read on public.now_moments for select to authenticated using (member_id = (select auth.uid()) or (select public.is_admin()));
+revoke all on public.now_moments from anon, authenticated;
+grant select on public.now_moments to authenticated;

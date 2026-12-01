@@ -1916,3 +1916,28 @@ begin
 end $$;
 revoke all on function public.tracker_energy(uuid) from public, anon;
 grant execute on function public.tracker_energy(uuid) to authenticated;
+
+-- NOW (The One & Only Secret). Open = the coach opened the 'onlysecret' tracker for this member (Trackers tab).
+create or replace function public.now_state()
+returns jsonb language sql stable security definer set search_path = '' as $$
+  select jsonb_build_object(
+    'open', exists (select 1 from public.tracker_assignments t join public.tracker_categories c on c.id = t.category_id
+                    join public.profiles p on p.id = t.member_id
+                    where c.slug = 'onlysecret' and c.is_active and t.member_id = auth.uid() and p.is_active),
+    'done_today', exists (select 1 from public.now_moments m where m.member_id = auth.uid() and m.day = public.app_today()),
+    'days', (select count(*)::int from public.now_moments m where m.member_id = auth.uid()));
+$$;
+revoke all on function public.now_state() from public, anon;
+grant execute on function public.now_state() to authenticated;
+
+create or replace function public.mark_now()
+returns jsonb language plpgsql volatile security definer set search_path = '' as $$
+begin
+  if auth.uid() is null then raise exception 'Please log in again.' using errcode = '42501'; end if;
+  if not (public.now_state() ->> 'open')::boolean then raise exception 'NOW is not open for you yet.' using errcode = '42501'; end if;
+  insert into public.now_moments(member_id, day) values (auth.uid(), public.app_today()) on conflict do nothing;
+  return public.now_state();
+end;
+$$;
+revoke all on function public.mark_now() from public, anon;
+grant execute on function public.mark_now() to authenticated;

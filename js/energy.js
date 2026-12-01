@@ -76,7 +76,7 @@ export function energyMiniHTML(e, href) {
 export async function loadEnergy(member = null) {
   const { data, error } = await supabase.rpc('tracker_energy', member ? { p_member: member } : {});
   if (error) throw error;
-  return data || [];
+  return (data || []).filter((e) => e.slug !== 'onlysecret');   // NOW has no habits, so no meter
 }
 
 // A row of small meters (Home for the member, member page for the coach)

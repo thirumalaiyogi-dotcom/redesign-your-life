@@ -508,3 +508,12 @@ alter table public.tracker_categories add constraint tracker_categories_poster_p
   or poster_path ~ '^[a-z0-9-]{1,60}\.webp$'
   or poster_path ~ '^https://gcbizlnpryihrrmjwbdv\.supabase\.co/storage/v1/object/public/activity-images/[A-Za-z0-9._-]{1,120}$');
 
+
+-- NOW (The One & Only Secret): the days a member pressed "I was in the NOW today". Private to the member;
+-- gives no points and is not on the leaderboard.
+create table if not exists public.now_moments (
+  member_id  uuid not null references public.profiles(id) on delete cascade,
+  day        date not null,
+  created_at timestamptz not null default now(),
+  primary key (member_id, day)
+);

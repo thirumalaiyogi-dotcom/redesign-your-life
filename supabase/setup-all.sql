@@ -509,6 +509,15 @@ alter table public.tracker_categories add constraint tracker_categories_poster_p
   or poster_path ~ '^https://gcbizlnpryihrrmjwbdv\.supabase\.co/storage/v1/object/public/activity-images/[A-Za-z0-9._-]{1,120}$');
 
 
+-- NOW (The One & Only Secret): the days a member pressed "I was in the NOW today". Private to the member;
+-- gives no points and is not on the leaderboard.
+create table if not exists public.now_moments (
+  member_id  uuid not null references public.profiles(id) on delete cascade,
+  day        date not null,
+  created_at timestamptz not null default now(),
+  primary key (member_id, day)
+);
+
 -- =====================================================================
 -- Deepak's Redesign Your Life — functions.sql  (run after schema.sql)
 -- Every SECURITY DEFINER function pins search_path = '' and qualifies
@@ -2428,6 +2437,31 @@ end $$;
 revoke all on function public.tracker_energy(uuid) from public, anon;
 grant execute on function public.tracker_energy(uuid) to authenticated;
 
+-- NOW (The One & Only Secret). Open = the coach opened the 'onlysecret' tracker for this member (Trackers tab).
+create or replace function public.now_state()
+returns jsonb language sql stable security definer set search_path = '' as $$
+  select jsonb_build_object(
+    'open', exists (select 1 from public.tracker_assignments t join public.tracker_categories c on c.id = t.category_id
+                    join public.profiles p on p.id = t.member_id
+                    where c.slug = 'onlysecret' and c.is_active and t.member_id = auth.uid() and p.is_active),
+    'done_today', exists (select 1 from public.now_moments m where m.member_id = auth.uid() and m.day = public.app_today()),
+    'days', (select count(*)::int from public.now_moments m where m.member_id = auth.uid()));
+$$;
+revoke all on function public.now_state() from public, anon;
+grant execute on function public.now_state() to authenticated;
+
+create or replace function public.mark_now()
+returns jsonb language plpgsql volatile security definer set search_path = '' as $$
+begin
+  if auth.uid() is null then raise exception 'Please log in again.' using errcode = '42501'; end if;
+  if not (public.now_state() ->> 'open')::boolean then raise exception 'NOW is not open for you yet.' using errcode = '42501'; end if;
+  insert into public.now_moments(member_id, day) values (auth.uid(), public.app_today()) on conflict do nothing;
+  return public.now_state();
+end;
+$$;
+revoke all on function public.mark_now() from public, anon;
+grant execute on function public.mark_now() to authenticated;
+
 -- =====================================================================
 -- Deepak's Redesign Your Life — policies.sql  (run after functions.sql)
 -- Row Level Security on every table + column-level grants.
@@ -2848,6 +2882,13 @@ revoke all on public.app_usage from anon, authenticated;
 grant select on public.app_usage to authenticated;
 
 
+-- NOW moments (migration ryl_40_now): members read their own; written only through mark_now()
+alter table public.now_moments enable row level security;
+drop policy if exists now_moments_read on public.now_moments;
+create policy now_moments_read on public.now_moments for select to authenticated using (member_id = (select auth.uid()) or (select public.is_admin()));
+revoke all on public.now_moments from anon, authenticated;
+grant select on public.now_moments to authenticated;
+
 -- =====================================================================
 -- Deepak's Redesign Your Life — seed.sql  (run last)
 -- Production reference data only: trackers, the 58 activities with the
@@ -3092,37 +3133,11 @@ from public.tracker_categories c
 where c.id = a.category_id and c.slug = 'manifest' and a.number in (1,2,3,4,5,6,7,8,9,10,11,13,15,16)
   and a.image_path = 'manifest-' || lpad(a.number::text, 2, '0') || '.webp';
 
--- The One & Only Secret - NOW (Dec 2026): Deepak's list with his 1 Dec changes. Locked for everyone until the coach opens it.
+-- The One & Only Secret - NOW (Dec 2026): not a habit tracker. No habits, no points; the 21 lines and pictures
+-- are in js/now.js. This row only lets the coach open/close it per batch (Trackers tab), like any program tracker.
 insert into public.tracker_categories(slug, name, tagline, color, icon, sort_order, audience, show_locked) values
-  ('onlysecret', 'The One & Only Secret - NOW', 'Live the Moment. Be Happy Always.', '#c0262b', 'sparkles', 12, 'assigned', true)
+  ('onlysecret', 'The One & Only Secret - NOW', 'Live the Moment. Be Happy Always.', '#c0262b', 'sparkles', 0, 'assigned', true)
 on conflict (slug) do nothing;
-insert into public.activities(category_id, number, default_name, description, icon, image_path, points)
-select c.id, v.number, v.default_name, v.description, v.icon, null, 10
-from (values
-  (1, 'Live the Moment. Focus on the Present', null, 'sun'),
-  (2, 'Avoid Multitasking. Eat while you eat', null, 'apple'),
-  (3, 'Who am I? Keep Asking', null, 'search'),
-  (4, 'Conscious Breathing - Long & Deep', null, 'activity'),
-  (5, 'Be Aware of Surroundings - 5 Senses', null, 'eye'),
-  (6, 'Observe Thoughts, Emotions & Feelings', null, 'brain'),
-  (7, 'Stop Worrying about Past & Future', null, 'hourglass'),
-  (8, 'Forgive. Jesus', null, 'heart-handshake'),
-  (9, 'Accept people as they are', null, 'users'),
-  (10, 'Accept what has happened', null, 'history'),
-  (11, 'Accept Reality as it is', null, 'check-circle-2'),
-  (12, 'Silence, Peace, Love, Joy & Freedom', null, 'flower-2'),
-  (13, 'Gratitude - Feel Grateful', null, 'hand-heart'),
-  (14, 'What Next? Take Action NOW!', null, 'zap'),
-  (15, 'Ask / Believe / Learn / Practice / Risk / Fail / Pain / Patience / Faith / Create / Solve', null, 'rocket'),
-  (16, 'Give 10X Value', null, 'gift'),
-  (17, 'Play / Enjoy / Fun', null, 'smile'),
-  (18, 'Abundance / Stop Searching / No Expectations', null, 'infinity'),
-  (19, 'Summa Iru / Surrender / Sacrifice', null, 'hand'),
-  (20, 'Miracle', null, 'sparkle'),
-  (21, 'Be Happy Always', null, 'heart')
-) as v(number, default_name, description, icon)
-join public.tracker_categories c on c.slug = 'onlysecret'
-on conflict (category_id, number) do nothing;
 
 -- >>>>>>>>>>>>>>>>>>>> FIRST SUPER ADMIN (run once, after you sign up in the app)
 -- Replace the email with the client's login email, then run just this line:

@@ -8,6 +8,7 @@ import { openTrackerSheet } from './point.js';
 import { coverSrc, posterSrc, posterTitle } from './covers.js';
 import { loadEnergy, energyCardHTML, animateNeedles } from './energy.js';
 import { tickFx } from './fx.js';
+import { mountNow } from './now.js';
 import { signedUrls, mediaHTML } from './media.js';
 import { isOfflineError, keepTick, forgetTick, pendingFor, autoSend } from './offline.js';
 
@@ -72,6 +73,7 @@ async function renderList() {
   const pct = total ? Math.round(100 * done / total) : 0;
   main.innerHTML = `
     <div class="page-h"><span class="date">${esc(fmtLong(d.today))}</span><h1>Track</h1><p>Choose a tracker and mark today's habits.</p></div>
+    <div id="now-track"></div>
     ${total ? '' : '<!--'}<section class="card card-pad today-sum" aria-label="Today across all trackers">
       ${ringHTML(pct, { size: 76, stroke: 8, mid: `${pct}%` })}
       <div class="txt"><b><span id="sum-done">${done}</span> of ${total} done today</b>
@@ -88,13 +90,14 @@ async function renderList() {
         <h3 class="visually-hidden">${esc(t.name)}</h3>
         <div class="pbar"><i data-w="${p}%"></i></div>
         <div class="tp-meta"><span class="c-ok"><i></i><span><b>${t.done_today}</b>/${t.total} done</span></span>${nd ? `<span class="c-no"><i></i><span><b>${nd}</b> not done</span></span>` : `<span class="c-left">${left ? `${left} to mark` : '✓ all marked'}</span>`}</div></a>`; }).join('')}</div>
-    ${(() => { const open = new Set((d.trackers || []).map((t) => t.slug)); const locked = cats.filter((c) => c.show_locked && !open.has(c.slug));
+    ${(() => { const open = new Set((d.trackers || []).map((t) => t.slug)); const locked = cats.filter((c) => c.show_locked && !open.has(c.slug) && c.slug !== 'onlysecret');   // NOW has its own seal at the top
       return locked.length ? `<div class="sec-h" style="margin-top:6px"><h2>Opens after the class</h2></div><div class="pgrid">${locked.map((c) => `<a class="tcard tposter is-locked" href="${app('member/tracker-detail.html?t=' + encodeURIComponent(c.slug))}" style="--tc:${tColor(c.slug)}">
         ${posterArt(c.slug, c.name, `<span class="tp-lock">${icon('lock')}</span><span class="state s-none">Locked</span>`)}
         <h3 class="visually-hidden">${esc(c.name)}</h3>
         <div class="tp-meta"><span class="lock-txt">Opens after the class</span></div></a>`).join('')}</div>` : ''; })()}
     <p class="hint-line">${icon('info')}<span>Tap a tracker, then ✓ for done or ✗ for not done. Only today can be marked. Unmarked habits count as not done at midnight, with no minus points.</span></p>`;
   animateIn(main);
+  mountNow($('#now-track', main));
 }
 
 // Poster for the Track page: the Home poster when there is one, otherwise the cover with the name printed on it.
