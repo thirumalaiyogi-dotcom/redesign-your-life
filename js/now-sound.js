@@ -1,6 +1,6 @@
 // Sounds for NOW, made on the phone with Web Audio (no music files, nothing to download, no copyright):
 //  - crack(): the wax seal breaking (crack + low thud + a bright shimmer for the flash)
-//  - music: bansuri (flute) in raga Mohanam over a soft tanpura while the 21 lines play
+//  - music: the bansuri track (assets/now/now-music.mp3) while the 21 lines play; a flute made on the phone if it can't load
 //  - chime(): small bell on each new line; joy(): a happy arpeggio on the last line
 // Follows the app's sound setting (Profile → Sounds); the speaker button in NOW turns it on/off.
 import { soundOn, setSound } from './fx.js';
@@ -129,7 +129,22 @@ function tanpura(out) {
   }, 1150);
 }
 
+// The music: Gemini-made bansuri track "Mohanam at dawn" (assets/now/now-music.mp3), looped softly.
+// If the file can't play (offline / old phone), the flute made on the phone (below) plays instead.
+const TRACK = new URL('../assets/now/now-music.mp3', import.meta.url).href;
+
 export function startMusic() {
+  if (music || !on() || !ac()) return;
+  const el = new Audio(); el.src = TRACK; el.loop = true; el.preload = 'auto';
+  const g = ctx.createGain(); g.gain.setValueAtTime(0.0001, ctx.currentTime); g.gain.exponentialRampToValueAtTime(0.7, ctx.currentTime + 2.5);
+  try { ctx.createMediaElementSource(el).connect(g); g.connect(master); } catch { return synthMusic(); }
+  const m = { bus: g, voices: [], timers: [], alive: true, el };
+  music = m;
+  el.play().catch(() => { if (music === m) { music = null; g.disconnect(); synthMusic(); } });
+  el.addEventListener('error', () => { if (music === m) { music = null; g.disconnect(); synthMusic(); } }, { once: true });
+}
+
+function synthMusic() {
   if (music || !on() || !ac()) return;
   const bus = ctx.createGain(); bus.gain.setValueAtTime(0.0001, ctx.currentTime); bus.gain.exponentialRampToValueAtTime(0.9, ctx.currentTime + 2.5);
   space(bus);
@@ -160,6 +175,7 @@ export function stopMusic(fade = 1.2) {
   const t = ctx.currentTime;
   m.bus.gain.cancelScheduledValues(t); m.bus.gain.setValueAtTime(Math.max(0.0001, m.bus.gain.value), t); m.bus.gain.exponentialRampToValueAtTime(0.0001, t + fade);
   m.voices.forEach((o) => o.stop(t + fade + 0.1));
+  if (m.el) setTimeout(() => { m.el.pause(); m.el.removeAttribute('src'); m.el.load(); }, fade * 1000 + 150);
 }
 
 export function chime() { if (on() && ac()) bell(PENTA[2], ctx.currentTime, 0.05, 1.6); }
@@ -171,7 +187,11 @@ export function joy() {
 }
 
 // quiet while the app is in the background
-document.addEventListener('visibilitychange', () => { if (!ctx) return; if (document.hidden) ctx.suspend().catch(() => {}); else if (music) ctx.resume().catch(() => {}); });
+document.addEventListener('visibilitychange', () => {
+  if (!ctx) return;
+  if (document.hidden) { music?.el?.pause(); ctx.suspend().catch(() => {}); }
+  else if (music) { ctx.resume().catch(() => {}); music.el?.play().catch(() => {}); }
+});
 
 export const isOn = on;
 export function toggle() {

@@ -84,6 +84,7 @@ export function openNow(onClose) {
   document.body.appendChild(el);
   document.body.style.overflow = 'hidden';
   crack();                                   // the seal breaking (sound follows Profile → Sounds)
+  startMusic();                              // must start inside the tap, or phones block it
   let i = 0, timer = 0, held = false;
   const close = () => { clearTimeout(timer); stopMusic(); el.remove(); document.body.style.overflow = ''; document.removeEventListener('keydown', onKey); onClose?.(); };
   const onKey = (e) => { if (e.key === 'Escape') close(); else if (e.key === 'ArrowRight') go(i + 1); else if (e.key === 'ArrowLeft') go(i - 1); };
@@ -99,7 +100,6 @@ export function openNow(onClose) {
       <button class="nw-nav prev" type="button" aria-label="Previous"></button><button class="nw-nav next" type="button" aria-label="Next"></button>`;
     el.querySelector('.nw-x').addEventListener('click', close);
     el.querySelector('.nw-snd').addEventListener('click', (e) => { const b = e.currentTarget, v = toggle(); b.textContent = v ? '🔊' : '🔇'; b.setAttribute('aria-pressed', String(v)); });
-    startMusic();
     el.querySelector('.nw-nav.prev').addEventListener('click', () => go(i - 1));
     el.querySelector('.nw-nav.next').addEventListener('click', () => go(i + 1));
     // hold to pause, swipe left/right
