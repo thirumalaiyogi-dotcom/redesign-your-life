@@ -3139,6 +3139,11 @@ update public.activities a set image_path = 'mugilanb-' || lpad(a.number::text, 
 from public.tracker_categories c
 where c.id = a.category_id and c.slug = 'mugilan' and a.image_path = 'mugilan-' || lpad(a.number::text, 2, '0') || '.webp';
 
+-- Nithilla: new "rich mindset" pictures (Dec 2026). Only replaces the built-in pictures.
+update public.activities a set image_path = 'nithillab-' || lpad(a.number::text, 2, '0') || '.webp'
+from public.tracker_categories c
+where c.id = a.category_id and c.slug = 'nithilla' and a.image_path = 'nithilla-' || lpad(a.number::text, 2, '0') || '.webp';
+
 -- The One & Only Secret - NOW (Dec 2026): not a habit tracker. No habits, no points; the 21 lines and pictures
 -- are in js/now.js. This row only lets the coach open/close it per batch (Trackers tab), like any program tracker.
 insert into public.tracker_categories(slug, name, tagline, color, icon, sort_order, audience, show_locked) values
