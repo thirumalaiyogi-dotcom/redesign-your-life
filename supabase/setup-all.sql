@@ -3150,6 +3150,39 @@ insert into public.tracker_categories(slug, name, tagline, color, icon, sort_ord
   ('onlysecret', 'The One & Only Secret - NOW', 'Live the Moment. Be Happy Always.', '#c0262b', 'sparkles', 0, 'assigned', true)
 on conflict (slug) do nothing;
 
+-- CTC - Corporate Theri Champions (Deepak's 2-day upskill retreat, Nov 2026): 21 short lines to revise and tick
+-- for 21 days ("1 minute every day"). Full key notes are in js/keynotes.js (Notes → Learn). Locked until the coach opens it.
+insert into public.tracker_categories(slug, name, tagline, color, icon, sort_order, audience, show_locked) values
+  ('ctc', 'CTC - Corporate Theri Champions', 'Summa Therika Vidalaamaa? 1 minute every day for 21 days.', '#d4a017', 'trophy', 13, 'assigned', true)
+on conflict (slug) do nothing;
+insert into public.activities(category_id, number, default_name, description, icon, image_path, points)
+select c.id, v.number, v.default_name, v.description, v.icon, null, 10
+from (values
+  (1, 'Upskill Now - Be Future Ready', 'Be ready for the future now itself. AI is taking away jobs. Skills make you rich (Rajini). Cuppu mukkiyam Bigiluuu...', 'rocket'),
+  (2, 'No Blaming. No Fault Finding', 'People Management: family, spouse, boss, subordinate. Avoid blaming. Avoid finding faults.', 'users'),
+  (3, 'Accept · Appreciate · Help · Support', 'Accept, appreciate, help and support people. Stop trying to impress others. Avoid EMI.', 'heart-handshake'),
+  (4, 'No Ego. I Take Responsibility', 'No ego, no "Neeya Naanaa". You take responsibility.', 'shield-check'),
+  (5, 'Team First: 1 + 1 = Mass', 'High Performance Team: Sivan + Shakthi = Mass. Rabbit & Tortoise. Indian cricket team: Country first, Team next, Me last. Watch Chakde.', 'trophy'),
+  (6, 'Solve: Define · 5 Why · Deadline', 'Problem Solving: define the problem. Ask 5 Why (Jefferson pigeon story). Fix a deadline like Elon Musk.', 'search'),
+  (7, 'Decide: Options · Ask · Act Now', 'Decision Making: first create many options, then choose the best. Ask everyone, ask experts. Learn from people who already solved it. Decide without delay.', 'list-checks'),
+  (8, 'Exercise - Sweat', 'Emotional Intelligence starts with the body. Prepare and sweat every day.', 'dumbbell'),
+  (9, 'Forgive - Clean the Subconscious', 'Remove the waste in your subconscious mind. Jesus: "They don''t know what they did."', 'heart'),
+  (10, 'Gratitude', 'Feel grateful. Count what you already have.', 'hand-heart'),
+  (11, 'AUM · Aum Namah Shivaya', 'Chant AUM and Aum Namah Shivaya.', 'sun'),
+  (12, 'Meditate - Observe Body · Breath · Mind', 'Observe body, breath, mind, breath, sounds, breath, repeat, silence. Wifi connected with nature: creative ideas, solutions, decisions, guidance for what to do next.', 'flower-2'),
+  (13, 'Walking', 'Walk every day.', 'activity'),
+  (14, 'Dream Big - Run · Walk · Crawl', 'Goal Setting: dream big. To reach the target, run, walk or crawl, but keep moving. Siruthuli Peru Vellam (Kohli). Oru Kanavu Kandaal... Athai Thinam Muyandral... Oru Naalil Neejamagum.', 'target'),
+  (15, 'Sell Yourself - Prove It', 'Sales Excellence: sales funnel (Bill Gates). Sell yourself. Use every opportunity to prove yourself.', 'trending-up'),
+  (16, 'Speak & Lead - Be a Role Model', 'Soft Skills: public speaking. Leadership: be a follower and a role model for others. Think long term and plan ahead.', 'mic'),
+  (17, 'Focus - Mobile Silent, No Social Media', 'Productivity: time is money. Focus without distractions. Mobile in silent. Avoid social media.', 'smartphone'),
+  (18, 'Automate - 8 Hours Work in 4', 'Use technology, systems and process. Automate. Finish an 8-hour job in 4 hours. Earn double and triple by saving your precious time.', 'settings'),
+  (19, 'Play a Focus Game', 'Games: bottle-cap strike, pen in bottle on selfie video, marker cap with eyes closed, 4-corner cones, tug of war, balloon one-finger hold, hoola hoop. Play to win, full of speed and energy.', 'zap'),
+  (20, 'Don''t Smile Challenge - Make Others Happy', 'Make others happy. Be useful to the maximum for others. Remember Karnan''s story after his death.', 'smile'),
+  (21, '4 Colour Cards - 1 Minute Review', 'Keep the 4 colour cards in your purse. Read them 1 minute every day for 21 days.', 'book-open')
+) as v(number, default_name, description, icon)
+join public.tracker_categories c on c.slug = 'ctc'
+on conflict (category_id, number) do nothing;
+
 -- >>>>>>>>>>>>>>>>>>>> FIRST SUPER ADMIN (run once, after you sign up in the app)
 -- Replace the email with the client's login email, then run just this line:
 -- update public.profiles set role = 'super_admin' where id = (select id from auth.users where email = 'deepak@example.com');

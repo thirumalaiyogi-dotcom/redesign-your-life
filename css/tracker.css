@@ -287,3 +287,17 @@
 @media (prefers-reduced-motion: reduce) { .qt-card, .qt-card.out-r, .qt-card.out-l { transition: none; animation: none; } }
 .acts.is-list .act .body { grid-row: 1 / span 2; align-self: center; }
 .qt > * { width: 100%; max-width: 520px; margin-left: auto; margin-right: auto; }
+
+/* Key notes (js/keynotes.js) at the top of Notes → Learn */
+.kn { border: 1px solid color-mix(in srgb, var(--tc, #d4a017) 35%, transparent); border-radius: 16px; background: color-mix(in srgb, var(--tc, #d4a017) 8%, var(--c-surface)); margin-bottom: 14px; overflow: hidden; }
+.kn summary { list-style: none; display: flex; gap: 10px; align-items: center; padding: 12px 14px; cursor: pointer; }
+.kn summary::-webkit-details-marker { display: none; }
+.kn-ic { font-size: 22px; }
+.kn summary b { display: block; font-size: 15px; }
+.kn summary small { color: var(--c-muted); font-size: 12.5px; }
+.kn-b { padding: 0 14px 14px; }
+.kn-b h3 { font-size: 15px; margin: 4px 0 8px; letter-spacing: .02em; }
+.kn-b h4 { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--tc, #b8860b); margin: 14px 0 6px; }
+.kn-b ul { margin: 0; padding-left: 18px; display: grid; gap: 6px; }
+.kn-b li { font-size: 14px; line-height: 1.5; }
+.kn-foot { margin: 14px 0 0; padding: 10px 12px; border-radius: 12px; background: var(--c-surface); font-size: 14px; }

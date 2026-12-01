@@ -4,6 +4,7 @@ import { supabase } from './supabase.js';
 import { friendlyError } from './auth.js';
 import { icon, esc, toast, withBusy, formatDate, confirmDialog } from './ui.js';
 import { signedUrls, mediaHTML, shrinkImage, fileName } from './media.js';
+import { keynotesHTML } from './keynotes.js';
 
 const ago = (iso) => {
   const s = (Date.now() - new Date(iso)) / 1000;
@@ -188,9 +189,10 @@ export async function openTrackerSheet(cat, acts, memberId, { color = 'var(--c-p
     if (P.tab === 'learn') {
       const general = P.media.filter((x) => x.category_id === cat.id);
       const groups = acts.map((a) => [a, P.media.filter((x) => x.activity_id === a.id)]).filter(([, l]) => l.length);
-      body.innerHTML = (general.length || groups.length)
+      const kn = keynotesHTML(cat.slug);
+      body.innerHTML = kn + ((general.length || groups.length)
         ? `${general.length ? mediaHTML(general, P.urls) : ''}${groups.map(([a, l]) => `<section class="ts-group"><h3><span>${String(a.number).padStart(2, '0')}</span>${esc(a.default_name)}</h3>${mediaHTML(l, P.urls)}</section>`).join('')}`
-        : `<div class="empty-state" style="padding:20px 8px"><span class="ic">${icon('mic')}</span><b>No notes yet</b><span>Your coach will add the audio, pictures and slides for this tracker here.</span></div>`;
+        : kn ? '' : `<div class="empty-state" style="padding:20px 8px"><span class="ic">${icon('mic')}</span><b>No notes yet</b><span>Your coach will add the audio, pictures and slides for this tracker here.</span></div>`);
     } else if (P.tab === 'apply') {
       body.innerHTML = `<form class="form ln-form" data-pf="note" novalidate>
         <p class="muted ln-help">A real situation where you used one of these habits.</p>

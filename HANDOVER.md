@@ -178,3 +178,8 @@ All of Deepak's details live in one file: **`js/site-content.js`** (on GitHub: o
 - Energy meters skip it (`loadEnergy` filter); the Track locked list skips it.
 - Sound (`js/now-sound.js`, sw ryl-v108): made on the phone with Web Audio, no music files. Seal-crack + thud + shimmer when it opens; Gemini bansuri track `assets/now/now-music.mp3` (Mohanam at dawn, 3 min, looped, starts during the seal break) during the stories, with the phone-made flute as fallback; a small bell per line; a happy arpeggio on the last line. Follows Profile → Sounds; 🔊/🔇 button on the NOW screen. Quiet when the app goes to the background.
 - Volume (sw ryl-v111): tap 🔊 on the NOW screen → slider (remembered on the phone, `ryl.now.vol`) + small speaker to turn music on/off. Line changes slide like stories (new picture comes in from the swipe side, old moves back and darkens; never blended; sw ryl-v114), slow 6% zoom; the seal light is a soft warm glow.
+
+## CTC - Corporate Theri Champions tracker (sw ryl-v116, migration ryl_44_ctc)
+- slug `ctc`, 21 short tick lines (10 pts each, Deepak's "1 minute every day for 21 days"); each line's description holds the fuller point.
+- Deepak's whole CTC message is in `js/keynotes.js` (`KEYNOTES.ctc`) and shows at the top of the tracker's Notes → Learn ("Key notes · Audio · Ask" button). Add another tracker's key notes the same way.
+- Poster/cover from the CTC event poster (assets/posters/ctc.webp, assets/images/ctc-cover.webp). Locked (show_locked) until the coach opens it.
