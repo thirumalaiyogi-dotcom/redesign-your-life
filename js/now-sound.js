@@ -1,6 +1,6 @@
 // Sounds for NOW, made on the phone with Web Audio (no music files, nothing to download, no copyright):
 //  - crack(): the wax seal breaking (crack + low thud + a bright shimmer for the flash)
-//  - music: a slow, calm pad (soft chords) with gentle bell notes while the 21 lines play
+//  - music: bansuri (flute) in raga Mohanam over a soft tanpura while the 21 lines play
 //  - chime(): small bell on each new line; joy(): a happy arpeggio on the last line
 // Follows the app's sound setting (Profile → Sounds); the speaker button in NOW turns it on/off.
 import { soundOn, setSound } from './fx.js';
@@ -61,41 +61,105 @@ export function crack() {
   [1318.5, 1760, 2093, 2637].forEach((f, k) => bell(f, t + 0.12 + k * 0.07, 0.06, 2.2, bus));
 }
 
-// calm pad: four slow chords (C maj7 · A min7 · F maj7 · G sus) that keep turning, plus bell notes
-const CHORDS = [[130.81, 196, 246.94, 329.63], [110, 164.81, 196, 261.63], [87.31, 174.61, 220, 329.63], [98, 146.83, 196, 293.66]];
+// Bansuri (bamboo flute) in raga Mohanam (Sa Ri Ga Pa Dha) over a soft tanpura (Pa Sa Sa Sa).
+// The flute is built from a few sine tones with breath noise, a slow vibrato that comes in late,
+// and gentle glides between notes (meend), so it sounds played, not beeped.
 const PENTA = [523.25, 587.33, 659.25, 783.99, 880, 1046.5];
+const SW = { '.P': 196, '.D': 220, S: 261.63, R: 293.66, G: 329.63, P: 392, D: 440, "S'": 523.25, "R'": 587.33, "G'": 659.25 };
+const PHRASES = [
+  [['G', 1], ['P', 1], ['D', 2], ['P', 1], ['G', 1], ['R', 1], ['S', 3]],
+  [['S', 1], ['R', 1], ['G', 2], ['P', 1], ['D', 1], ["S'", 3]],
+  [["S'", 1], ['D', 1], ['P', 2], ['G', 1], ['P', 1], ['D', 1], ['P', 3]],
+  [['G', 1], ['R', 1], ['S', 1], ['.D', 1], ['S', 4]],
+  [['P', 1], ['D', 1], ["S'", 1], ["R'", 1], ["G'", 2], ["R'", 1], ["S'", 1], ['D', 3]],
+  [['D', 1], ['P', 1], ['G', 1], ['R', 1], ['G', 2], ['S', 3]],
+  [['.P', 1], ['.D', 1], ['S', 2], ['R', 1], ['G', 3], ['R', 1], ['S', 3]]
+];
+
+let breathBuf = null;
+function flute(notes, t0, beat, out) {
+  if (!breathBuf) {
+    breathBuf = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate);
+    const x = breathBuf.getChannelData(0); for (let i = 0; i < x.length; i++) x[i] = Math.random() * 2 - 1;
+  }
+  const total = notes.reduce((n, [, b]) => n + b, 0) * beat;
+  const end = t0 + total + 0.6;
+  const amp = ctx.createGain(); amp.gain.setValueAtTime(0.0001, t0);
+  const tone = ctx.createBiquadFilter(); tone.type = 'lowpass'; tone.frequency.value = 3200;
+  amp.connect(tone); tone.connect(out);
+  const oscs = [[1, 1], [2, 0.16], [3, 0.05]].map(([h, v]) => {
+    const o = ctx.createOscillator(), g = ctx.createGain(); o.type = 'sine'; g.gain.value = v;
+    o.connect(g); g.connect(amp); o.start(t0); o.stop(end); return { o, h };
+  });
+  // breath: noise shaped around the note
+  const nz = ctx.createBufferSource(); nz.buffer = breathBuf; nz.loop = true;
+  const bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = 5;
+  const ng = ctx.createGain(); ng.gain.value = 0.22;
+  nz.connect(bp); bp.connect(ng); ng.connect(amp); nz.start(t0); nz.stop(end);
+  // vibrato (in cents), fades in on long notes
+  const lfo = ctx.createOscillator(), depth = ctx.createGain(); lfo.frequency.value = 5.2; depth.gain.value = 0;
+  lfo.connect(depth); oscs.forEach(({ o }) => depth.connect(o.detune)); lfo.start(t0); lfo.stop(end);
+
+  let t = t0;
+  notes.forEach(([sw, b], k) => {
+    const f = SW[sw], dur = b * beat, glide = k && Math.random() < 0.35 ? 0.09 : 0.035;
+    oscs.forEach(({ o, h }) => { if (k === 0) o.frequency.setValueAtTime(f * h, t); else o.frequency.setTargetAtTime(f * h, t, glide); });
+    if (k === 0) bp.frequency.setValueAtTime(f * 2, t); else bp.frequency.setTargetAtTime(f * 2, t, glide);
+    const peak = 0.11 * (0.85 + Math.random() * 0.15);
+    if (k === 0) amp.gain.exponentialRampToValueAtTime(peak, t + 0.14);
+    else { amp.gain.setTargetAtTime(peak * 0.7, t, 0.02); amp.gain.setTargetAtTime(peak, t + 0.05, 0.06); }
+    amp.gain.setTargetAtTime(peak * (b > 1 ? 1.1 : 0.95), t + 0.15, dur / 2);          // the note swells a little
+    depth.gain.setTargetAtTime(b > 1 ? 16 : 4, t + Math.min(0.35, dur / 2), 0.2);
+    t += dur;
+  });
+  amp.gain.setTargetAtTime(0.0001, t - 0.05, 0.18);                                     // breathe out
+}
+
+function tanpura(out) {
+  // Pa · Sa · Sa · low Sa, each a soft bright pluck that rings
+  const seq = [196, 261.63, 261.63, 130.81];
+  let k = 0;
+  return setInterval(() => {
+    if (!ctx || document.hidden) return;
+    const f = seq[k++ % seq.length], t = ctx.currentTime;
+    const o = ctx.createOscillator(), lp = ctx.createBiquadFilter(), g = ctx.createGain();
+    o.type = 'sawtooth'; o.frequency.value = f; lp.type = 'lowpass'; lp.frequency.setValueAtTime(1600, t); lp.frequency.exponentialRampToValueAtTime(500, t + 2.5);
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.03, t + 0.03); g.gain.exponentialRampToValueAtTime(0.0001, t + 3.2);
+    o.connect(lp); lp.connect(g); g.connect(out); o.start(t); o.stop(t + 3.3);
+  }, 1150);
+}
 
 export function startMusic() {
   if (music || !on() || !ac()) return;
-  const bus = ctx.createGain(); bus.gain.setValueAtTime(0.0001, ctx.currentTime); bus.gain.exponentialRampToValueAtTime(0.55, ctx.currentTime + 3);
-  const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 900; lp.Q.value = 0.3;
-  lp.connect(bus); space(bus);
-  const voices = [0, 1, 2, 3].map((k) => {
-    const o = ctx.createOscillator(), o2 = ctx.createOscillator(), g = ctx.createGain();
-    o.type = 'triangle'; o2.type = 'sine'; o2.detune.value = 7;
-    g.gain.value = k === 0 ? 0.09 : 0.05;
-    o.connect(g); o2.connect(g); g.connect(lp); o.start(); o2.start();
-    return { o, o2 };
-  });
-  let step = 0;
-  const setChord = () => {
-    const ch = CHORDS[step % CHORDS.length], t = ctx.currentTime;
-    voices.forEach((v, k) => { v.o.frequency.setTargetAtTime(ch[k], t, 1.2); v.o2.frequency.setTargetAtTime(ch[k], t, 1.2); });
-    step++;
+  const bus = ctx.createGain(); bus.gain.setValueAtTime(0.0001, ctx.currentTime); bus.gain.exponentialRampToValueAtTime(0.9, ctx.currentTime + 2.5);
+  space(bus);
+  // a very soft low Sa underneath everything
+  const d = ctx.createOscillator(), dg = ctx.createGain(); d.type = 'sine'; d.frequency.value = 130.81; dg.gain.value = 0.025;
+  d.connect(dg); dg.connect(bus); d.start();
+  const m = { bus, voices: [d], timers: [tanpura(bus)], alive: true };
+  let last = -1;
+  const next = (delay) => {
+    const id = setTimeout(() => {
+      if (!m.alive) return;
+      if (document.hidden) return next(2000);
+      let k; do k = Math.floor(Math.random() * PHRASES.length); while (k === last); last = k;
+      const beat = 0.5 + Math.random() * 0.12, ph = PHRASES[k];
+      flute(ph, ctx.currentTime + 0.05, beat, bus);
+      next(ph.reduce((n, [, b]) => n + b, 0) * beat * 1000 + 1400 + Math.random() * 1800);   // a breath between phrases
+    }, delay);
+    m.timers.push(id);
   };
-  setChord();
-  const chordT = setInterval(setChord, 8000);
-  const bellT = setInterval(() => { if (Math.random() < 0.7) bell(PENTA[Math.floor(Math.random() * PENTA.length)], ctx.currentTime, 0.035, 3, bus); }, 2300);
-  music = { bus, voices, timers: [chordT, bellT] };
+  next(1800);
+  music = m;
 }
 
 export function stopMusic(fade = 1.2) {
   if (!music) return;
-  const m = music; music = null;
-  m.timers.forEach(clearInterval);
+  const m = music; music = null; m.alive = false;
+  m.timers.forEach((id) => { clearInterval(id); clearTimeout(id); });
   const t = ctx.currentTime;
   m.bus.gain.cancelScheduledValues(t); m.bus.gain.setValueAtTime(Math.max(0.0001, m.bus.gain.value), t); m.bus.gain.exponentialRampToValueAtTime(0.0001, t + fade);
-  m.voices.forEach((v) => { v.o.stop(t + fade + 0.1); v.o2.stop(t + fade + 0.1); });
+  m.voices.forEach((o) => o.stop(t + fade + 0.1));
 }
 
 export function chime() { if (on() && ac()) bell(PENTA[2], ctx.currentTime, 0.05, 1.6); }
