@@ -4,7 +4,7 @@
 // Open / closed comes from the server (now_state): the coach opens the 'onlysecret' tracker per batch.
 import { supabase, app } from './supabase.js';
 import { icon, esc, toast } from './ui.js';
-import { crack, startMusic, stopMusic, chime, joy, isOn, toggle } from './now-sound.js';
+import { crack, startMusic, stopMusic, chime, joy, isOn, toggle, getVol, setVol } from './now-sound.js';
 
 const LINES = [
   'Live the Moment. Focus on the Present',
@@ -95,16 +95,25 @@ export function openNow(onClose) {
   function story() {
     el.innerHTML = `<div class="nw-bars">${LINES.map(() => '<i><b></b></i>').join('')}</div>
       <button class="nw-x" type="button" aria-label="Close">${icon('x')}</button>
-      <button class="nw-snd" type="button" aria-pressed="${isOn()}" aria-label="Music">${isOn() ? '🔊' : '🔇'}</button>
+      <button class="nw-snd" type="button" aria-expanded="false" aria-label="Music volume">${spk()}</button>
+      <div class="nw-vol" hidden><button type="button" class="nw-mute" aria-label="Music on or off">${isOn() ? '🔊' : '🔇'}</button>
+        <input type="range" min="0" max="100" step="5" value="${Math.round(getVol() * 100)}" aria-label="Music volume"></div>
       <div class="nw-stage" aria-live="polite"></div>
       <button class="nw-nav prev" type="button" aria-label="Previous"></button><button class="nw-nav next" type="button" aria-label="Next"></button>`;
     el.querySelector('.nw-x').addEventListener('click', close);
-    el.querySelector('.nw-snd').addEventListener('click', (e) => { const b = e.currentTarget, v = toggle(); b.textContent = v ? '🔊' : '🔇'; b.setAttribute('aria-pressed', String(v)); });
+    // volume: tap the speaker to open a slider (remembered on this phone); the small speaker turns music on/off
+    const snd = el.querySelector('.nw-snd'), vol = el.querySelector('.nw-vol'), range = vol.querySelector('input'), mute = vol.querySelector('.nw-mute');
+    let volT = 0;
+    const redraw = () => { snd.textContent = spk(); mute.textContent = isOn() ? '🔊' : '🔇'; };
+    const idle = () => { clearTimeout(volT); volT = setTimeout(() => { vol.hidden = true; snd.setAttribute('aria-expanded', 'false'); }, 4000); };
+    snd.addEventListener('click', () => { vol.hidden = !vol.hidden; snd.setAttribute('aria-expanded', String(!vol.hidden)); if (!vol.hidden) idle(); });
+    mute.addEventListener('click', () => { toggle(); redraw(); idle(); });
+    range.addEventListener('input', () => { setVol(range.value / 100); if (range.value > 0 && !isOn()) toggle(); redraw(); idle(); });
     el.querySelector('.nw-nav.prev').addEventListener('click', () => go(i - 1));
     el.querySelector('.nw-nav.next').addEventListener('click', () => go(i + 1));
     // hold to pause, swipe left/right
     let x0 = null;
-    el.addEventListener('pointerdown', (e) => { if (e.target.closest('button:not(.nw-nav)')) return; x0 = e.clientX; held = true; el.classList.add('paused'); clearTimeout(timer); });
+    el.addEventListener('pointerdown', (e) => { if (e.target.closest('button:not(.nw-nav), .nw-vol')) return; x0 = e.clientX; held = true; el.classList.add('paused'); clearTimeout(timer); });
     el.addEventListener('pointerup', (e) => {
       if (!held) return; held = false; el.classList.remove('paused');
       const dx = x0 == null ? 0 : e.clientX - x0; x0 = null;
@@ -130,16 +139,27 @@ export function openNow(onClose) {
     if (ms) { cur.firstChild.style.animation = `nwBar ${ms}ms linear forwards`; } else cur.className = 'full';
     const src = pic(n);
     const stage = el.querySelector('.nw-stage');
-    stage.innerHTML = `<div class="nw-slide ${src ? '' : 'no-pic'} ${n === MIRACLE ? 'miracle' : ''}">
-        ${src ? `<img src="${esc(src)}" alt="">` : `<span class="nw-glyph" aria-hidden="true">✦</span>`}
+    // the new line fades in over the old one (no black flash); the old one is removed after
+    const node = document.createElement('div');
+    node.className = `nw-slide ${src ? '' : 'no-pic'} ${n === MIRACLE ? 'miracle' : ''}`;
+    node.innerHTML = `${src ? `<img src="${esc(src)}" alt="">` : `<span class="nw-glyph" aria-hidden="true">✦</span>`}
         ${n === BREATHE ? '<div class="nw-breathe" aria-hidden="true"><i></i><span>Breathe in</span></div>' : ''}
         <div class="nw-cap"><small>${String(n).padStart(2, '0')} / ${LAST}</small><h2>${esc(LINES[n - 1])}</h2>
           ${n === LAST ? `<div class="nw-end">${state.done_today
             ? `<p class="nw-done">🙏 You were in the NOW today${state.days > 1 ? ` · ${state.days} days` : ''}</p><button class="btn btn-gold btn-block" type="button" data-close-now>Close</button>`
             : `<button class="btn btn-gold btn-block" type="button" data-mark-now>I was in the NOW today 🙏</button><button class="btn nw-ghost btn-block" type="button" data-close-now>Close</button>`}</div>`
-            : '<p class="nw-hint">Tap to continue</p>'}</div></div>`;
-    if (n === BREATHE) breathe(stage.querySelector('.nw-breathe span'));
-    if (n === LAST) { confetti(stage.querySelector('.nw-slide')); wireEnd(stage); joy(); } else if (n > 1) chime();
+            : '<p class="nw-hint">Tap to continue</p>'}</div>`;
+    stage.appendChild(node);
+    let shown = false;
+    const show = () => {
+      if (shown) return; shown = true;
+      requestAnimationFrame(() => requestAnimationFrame(() => node.classList.add('in')));
+      setTimeout(() => { while (node.isConnected && node.previousElementSibling) node.previousElementSibling.remove(); }, 1000);   // only older lines
+    };
+    const img = node.querySelector('img');
+    if (img && !img.complete && img.decode) { img.decode().then(show, show); setTimeout(show, 1500); } else show();
+    if (n === BREATHE) breathe(node.querySelector('.nw-breathe span'));
+    if (n === LAST) { confetti(node); wireEnd(node); joy(); } else if (n > 1) chime();
     const next = pic(n + 1); if (next) { const im = new Image(); im.src = next; }
     schedule(ms);
   }
@@ -166,6 +186,8 @@ export function openNow(onClose) {
   if (reduce()) story();
   else setTimeout(story, 1100);
 }
+
+function spk() { return !isOn() || getVol() === 0 ? '🔇' : getVol() < 0.4 ? '🔈' : '🔊'; }
 
 function confetti(root) {
   if (!root || reduce()) return;

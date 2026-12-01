@@ -7,12 +7,20 @@ import { soundOn, setSound } from './fx.js';
 
 let ctx = null, master = null, music = null;
 const on = () => soundOn();
+// NOW volume (0–1), remembered on this phone
+const VOL = 'ryl.now.vol';
+export const getVol = () => { try { const v = parseFloat(localStorage.getItem(VOL)); return Number.isFinite(v) ? Math.min(1, Math.max(0, v)) : 0.7; } catch { return 0.7; } };
+export function setVol(v) {
+  v = Math.min(1, Math.max(0, Number(v) || 0));
+  try { localStorage.setItem(VOL, String(v)); } catch { /* ignore */ }
+  if (master) master.gain.setTargetAtTime(v, ctx.currentTime, 0.08);
+}
 
 function ac() {
   if (!ctx) {
     const C = window.AudioContext || window.webkitAudioContext; if (!C) return null;
     ctx = new C();
-    master = ctx.createGain(); master.gain.value = 0.9; master.connect(ctx.destination);
+    master = ctx.createGain(); master.gain.value = getVol(); master.connect(ctx.destination);
   }
   if (ctx.state === 'suspended') ctx.resume().catch(() => {});
   return ctx;

@@ -377,3 +377,19 @@
 @media (prefers-reduced-motion: reduce) { .now-seal, .nw-glyph, .nw-breathe i, .nw-slide, .nw-slide.miracle::before { animation: none; } }
 .nw-end [data-mark-now] { background: linear-gradient(180deg, #f6d27a, #d99a1e); color: #2a1503; border: 0; font-weight: 800; }
 .nw-snd { position: absolute; z-index: 4; top: calc(max(10px, env(safe-area-inset-top)) + 14px); right: 60px; width: 42px; height: 42px; border: 0; border-radius: 50%; background: rgba(0, 0, 0, .35); color: #fff; font-size: 18px; display: grid; place-items: center; cursor: pointer; }
+/* NOW: gentle change between lines — the new picture fades in over the old one (no black flash),
+   then drifts in very slowly; the seal light is a soft warm glow, not a white flash */
+.nw-slide { animation: none; opacity: 0; transition: opacity .9s ease; }
+.nw-slide.in { opacity: 1; }
+.nw-slide > img { transform-origin: 50% 40%; }
+.nw-slide.in > img { animation: nwKen 16s ease-out forwards; }
+.nw-slide .nw-cap { transition: transform .9s ease, opacity .9s ease; }
+.nw-slide:not(.in) .nw-cap { transform: translateY(12px); opacity: 0; }
+@keyframes nwKen { from { transform: scale(1); } to { transform: scale(1.06); } }
+.nw-flash { background: #ffd98a; box-shadow: 0 0 60px 30px rgba(255, 200, 110, .45); animation: nwGlowSoft 1.2s .5s ease-out forwards; }
+@keyframes nwGlowSoft { 40% { opacity: .55; transform: scale(5); } to { opacity: 0; transform: scale(12); } }
+.nw-vol { position: absolute; z-index: 5; top: calc(max(10px, env(safe-area-inset-top)) + 62px); right: 10px; display: flex; align-items: center; gap: 10px; padding: 8px 14px 8px 8px; border-radius: 999px; background: rgba(0, 0, 0, .55); backdrop-filter: blur(6px); }
+.nw-vol[hidden] { display: none; }
+.nw-mute { width: 36px; height: 36px; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .12); color: #fff; font-size: 16px; cursor: pointer; }
+.nw-vol input[type=range] { width: 150px; accent-color: #f2b01e; }
+@media (prefers-reduced-motion: reduce) { .nw-slide.in > img { animation: none; } .nw-flash { animation: none; } }
