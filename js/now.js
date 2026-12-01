@@ -82,7 +82,7 @@ export function openNow(onClose) {
   el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', 'The One & Only Secret: NOW');
   // two tall doors with the seal across the middle; they swing open onto warm light
   el.innerHTML = `<div class="nw-door"><i class="nw-light"></i>
-    <div class="nw-leaf l"><img src="${esc(SEAL())}" alt=""></div><div class="nw-leaf r"><img src="${esc(SEAL())}" alt=""></div></div>`;
+    <div class="nw-leaf l"></div><div class="nw-leaf r"></div><img class="nw-seal1" src="${esc(SEAL())}" alt=""></div>`;   // the seal stays whole
   document.body.appendChild(el);
   document.body.style.overflow = 'hidden';
   crack();                                   // the doors opening (sound follows Profile → Sounds)

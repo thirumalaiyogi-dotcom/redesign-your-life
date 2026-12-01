@@ -409,3 +409,8 @@
 @keyframes nwDoorR { to { transform: rotateY(108deg); } }
 @keyframes nwLight { 60% { opacity: 1; } to { opacity: 1; transform: scale(1.4); } }
 @media (prefers-reduced-motion: reduce) { .nw-leaf, .nw-light { animation: none; } }
+/* the NOW seal stays whole: it glows, comes forward and fades while the doors open behind it */
+.nw-seal1 { position: absolute; z-index: 2; top: 50%; left: 50%; width: min(58vw, 260px); aspect-ratio: 1; border-radius: 50%; transform: translate(-50%, -50%);
+  filter: drop-shadow(0 8px 24px rgba(0,0,0,.6)); animation: nwSealIn .45s ease both, nwSealGo 1.1s .45s cubic-bezier(.4,0,.2,1) forwards; }
+@keyframes nwSealGo { 30% { transform: translate(-50%, -50%) scale(1.08); filter: drop-shadow(0 0 40px rgba(255,210,120,.9)); } to { transform: translate(-50%, -50%) scale(1.7); opacity: 0; filter: drop-shadow(0 0 60px rgba(255,210,120,.9)); } }
+@media (prefers-reduced-motion: reduce) { .nw-seal1 { animation: none; } }

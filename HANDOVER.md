@@ -172,7 +172,7 @@ All of Deepak's details live in one file: **`js/site-content.js`** (on GitHub: o
 
 ## NOW — The One & Only Secret (sw ryl-v106, migration ryl_40_now)
 - Not a habit tracker: no habits, no points, not in the daily totals or leaderboard. Deepak's 21 lines + pictures are in `js/now.js` (`LINES`, pictures `assets/now/now-01..21.webp`).
-- Home (below Today's progress) and Track (top) show a red wax seal. Tap → two red doors with the seal on the seam swing open onto warm light (sw ryl-v112) → 21 full-screen stories (tap/swipe, hold to pause; 4 has a breathing circle, 20 a gold glow, 21 confetti).
+- Home (below Today's progress) and Track (top) show a red wax seal. Tap → two red doors swing open onto warm light while the whole NOW seal glows, comes forward and fades (never cut; sw ryl-v113) → 21 full-screen stories (tap/swipe, hold to pause; 4 has a breathing circle, 20 a gold glow, 21 confetti).
 - Last story: "I was in the NOW today 🙏" → `mark_now()` saves the day in `now_moments` (private, own rows only). `now_state()` = open / done today / days.
 - Open/close: the tracker row `onlysecret` (sort 0). Coaches (Member view) can always open it (ryl_41). Coach opens it per batch in Trackers like any program tracker. Closed = seal with a lock, "Opens soon".
 - Energy meters skip it (`loadEnergy` filter); the Track locked list skips it.
