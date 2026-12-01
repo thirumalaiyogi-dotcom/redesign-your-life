@@ -80,10 +80,12 @@ export function openNow(onClose) {
   const el = document.createElement('div');
   el.className = 'nw';
   el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', 'The One & Only Secret: NOW');
-  el.innerHTML = `<div class="nw-break"><img class="nw-half l" src="${esc(SEAL())}" alt=""><img class="nw-half r" src="${esc(SEAL())}" alt=""><i class="nw-flash"></i></div>`;
+  // two tall doors with the seal across the middle; they swing open onto warm light
+  el.innerHTML = `<div class="nw-door"><i class="nw-light"></i>
+    <div class="nw-leaf l"><img src="${esc(SEAL())}" alt=""></div><div class="nw-leaf r"><img src="${esc(SEAL())}" alt=""></div></div>`;
   document.body.appendChild(el);
   document.body.style.overflow = 'hidden';
-  crack();                                   // the seal breaking (sound follows Profile → Sounds)
+  crack();                                   // the doors opening (sound follows Profile → Sounds)
   startMusic();                              // must start inside the tap, or phones block it
   let i = 0, timer = 0, held = false;
   const close = () => { clearTimeout(timer); stopMusic(); el.remove(); document.body.style.overflow = ''; document.removeEventListener('keydown', onKey); onClose?.(); };
@@ -184,7 +186,7 @@ export function openNow(onClose) {
 
   // break the seal, then start
   if (reduce()) story();
-  else setTimeout(story, 1100);
+  else setTimeout(story, 1900);
 }
 
 function spk() { return !isOn() || getVol() === 0 ? '🔇' : getVol() < 0.4 ? '🔈' : '🔊'; }

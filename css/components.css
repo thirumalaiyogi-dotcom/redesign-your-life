@@ -393,3 +393,19 @@
 .nw-mute { width: 36px; height: 36px; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .12); color: #fff; font-size: 16px; cursor: pointer; }
 .nw-vol input[type=range] { width: 150px; accent-color: #f2b01e; }
 @media (prefers-reduced-motion: reduce) { .nw-slide.in > img { animation: none; } .nw-flash { animation: none; } }
+/* NOW opening: two doors with the seal across the seam swing open onto warm light */
+.nw-door { position: absolute; inset: 0; perspective: 1400px; overflow: hidden; background: #0b0605; }
+.nw-light { position: absolute; inset: 0; background: radial-gradient(60% 50% at 50% 50%, #ffe2a0 0%, #e7a53c 35%, #5a2a0c 75%, #0b0605 100%); opacity: .25; animation: nwLight 1.6s .45s ease-out forwards; }
+.nw-leaf { position: absolute; top: 0; bottom: 0; width: 50%; overflow: hidden; backface-visibility: hidden;
+  background: repeating-linear-gradient(90deg, rgba(0,0,0,.12) 0 2px, transparent 2px 22px), linear-gradient(180deg, #5e1a14, #3a0f0b 60%, #2a0907);
+  box-shadow: inset 0 0 0 10px rgba(0,0,0,.18), inset 0 0 0 12px rgba(242,176,30,.35), inset 0 0 60px rgba(0,0,0,.5); }
+.nw-leaf.l { left: 0; transform-origin: left center; animation: nwDoorL 1.3s .5s cubic-bezier(.55,.05,.3,1) forwards; }
+.nw-leaf.r { right: 0; transform-origin: right center; animation: nwDoorR 1.3s .5s cubic-bezier(.55,.05,.3,1) forwards; }
+.nw-leaf img { position: absolute; top: 50%; width: min(58vw, 260px); aspect-ratio: 1; border-radius: 50%; filter: drop-shadow(0 8px 20px rgba(0,0,0,.6)); animation: nwSealIn .45s ease both; }
+.nw-leaf.l img { right: 0; transform: translate(50%, -50%); }
+.nw-leaf.r img { left: 0; transform: translate(-50%, -50%); }
+@keyframes nwSealIn { from { opacity: 0; } }
+@keyframes nwDoorL { to { transform: rotateY(-108deg); } }
+@keyframes nwDoorR { to { transform: rotateY(108deg); } }
+@keyframes nwLight { 60% { opacity: 1; } to { opacity: 1; transform: scale(1.4); } }
+@media (prefers-reduced-motion: reduce) { .nw-leaf, .nw-light { animation: none; } }

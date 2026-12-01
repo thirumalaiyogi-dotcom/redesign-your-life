@@ -49,24 +49,27 @@ function bell(freq, t, vol = 0.12, len = 2.4, out) {
   o.start(t); o2.start(t); o.stop(t + len + 0.1); o2.stop(t + len + 0.1);
 }
 
-export function crack() {
+export function crack() {           // now: heavy doors opening (name kept for the callers)
   if (!on() || !ac()) return;
-  const t = ctx.currentTime + 0.45;            // in time with the seal splitting
-  // crack: short bursts of filtered noise
-  [0, 0.05, 0.11].forEach((dt, k) => {
-    const n = noise(0.12), bp = ctx.createBiquadFilter(), g = ctx.createGain();
-    bp.type = 'bandpass'; bp.frequency.value = 1800 + k * 900; bp.Q.value = 0.9;
-    g.gain.setValueAtTime(0.0001, t + dt); g.gain.exponentialRampToValueAtTime(0.7 - k * 0.15, t + dt + 0.005); g.gain.exponentialRampToValueAtTime(0.0001, t + dt + 0.1);
-    n.connect(bp); bp.connect(g); g.connect(master); n.start(t + dt); n.stop(t + dt + 0.13);
-  });
-  // thud
-  const o = ctx.createOscillator(), g = ctx.createGain();
-  o.type = 'sine'; o.frequency.setValueAtTime(140, t); o.frequency.exponentialRampToValueAtTime(42, t + 0.5);
-  g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.8, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.7);
-  o.connect(g); g.connect(master); o.start(t); o.stop(t + 0.8);
-  // shimmer for the light
+  const t = ctx.currentTime + 0.5;             // in time with the doors starting to move
+  // latch: one soft wooden knock
+  const k = ctx.createOscillator(), kg = ctx.createGain();
+  k.type = 'triangle'; k.frequency.setValueAtTime(180, t - 0.25); k.frequency.exponentialRampToValueAtTime(70, t - 0.1);
+  kg.gain.setValueAtTime(0.0001, t - 0.25); kg.gain.exponentialRampToValueAtTime(0.5, t - 0.24); kg.gain.exponentialRampToValueAtTime(0.0001, t - 0.05);
+  k.connect(kg); kg.connect(master); k.start(t - 0.25); k.stop(t);
+  // the doors sweeping open: a slow airy whoosh that rises and settles
+  const n = noise(1.8), lp = ctx.createBiquadFilter(), g = ctx.createGain();
+  lp.type = 'lowpass'; lp.Q.value = 2; lp.frequency.setValueAtTime(220, t); lp.frequency.exponentialRampToValueAtTime(1400, t + 0.9); lp.frequency.exponentialRampToValueAtTime(400, t + 1.6);
+  g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.35, t + 0.5); g.gain.exponentialRampToValueAtTime(0.0001, t + 1.7);
+  n.connect(lp); lp.connect(g); g.connect(master); n.start(t); n.stop(t + 1.8);
+  // deep warm swell under it
+  const o = ctx.createOscillator(), og = ctx.createGain();
+  o.type = 'sine'; o.frequency.value = 65.4;
+  og.gain.setValueAtTime(0.0001, t); og.gain.exponentialRampToValueAtTime(0.4, t + 0.6); og.gain.exponentialRampToValueAtTime(0.0001, t + 2);
+  o.connect(og); og.connect(master); o.start(t); o.stop(t + 2.1);
+  // light pouring in: rising bells
   const bus = ctx.createGain(); bus.gain.value = 1; space(bus);
-  [1318.5, 1760, 2093, 2637].forEach((f, k) => bell(f, t + 0.12 + k * 0.07, 0.06, 2.2, bus));
+  [783.99, 1046.5, 1318.5, 1567.98, 2093].forEach((f, i) => bell(f, t + 0.55 + i * 0.11, 0.05, 2.4, bus));
 }
 
 // Bansuri (bamboo flute) in raga Mohanam (Sa Ri Ga Pa Dha) over a soft tanpura (Pa Sa Sa Sa).
