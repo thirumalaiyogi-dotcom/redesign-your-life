@@ -69,6 +69,7 @@ async function renderList() {
     <div class="tlist">${'<div class="skeleton" style="height:150px"></div>'.repeat(4)}</div>`;
   const [{ data: d, error }] = await Promise.all([supabase.rpc('get_my_dashboard'), loadCats().catch(() => {})]);
   if (error) return errorPanel(main, error, renderList);
+  d.trackers = (d.trackers || []).filter((t) => t.slug !== 'onlysecret');   // NOW has its own seal card at the top
   const done = d.done_today || 0, total = d.total_activities || 0;
   const miss = (d.trackers || []).reduce((n, t) => n + (t.not_done_today || 0), 0);
   const pct = total ? Math.round(100 * done / total) : 0;

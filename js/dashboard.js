@@ -323,6 +323,7 @@ async function loadSummary() {
   const [dash, streaks] = await Promise.all([supabase.rpc('get_my_dashboard'), supabase.rpc('get_my_streaks')]);
   if (dash.error) throw dash.error;
   S.d = dash.data; S.today = dash.data.today;
+  S.d.trackers = (S.d.trackers || []).filter((t) => t.slug !== 'onlysecret');   // NOW has its own seal card, not a habit card
   S.streaks = streaks.error ? null : streaks.data;   // older database without get_my_streaks: longest shows "–"
 }
 async function loadActivities() {
