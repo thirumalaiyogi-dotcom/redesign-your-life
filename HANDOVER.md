@@ -189,3 +189,7 @@ All of Deepak's details live in one file: **`js/site-content.js`** (on GitHub: o
 - `mark_activity` writes the ✗ points into `score_history` too (reason "<habit> (not done)") and returns `awarded`. Changing ✗ to ✓ the same day replaces 10 with 20 (not 30).
 - Migration `ryl_47_points_done20_notdone10` also moved that day's (4 Dec) ticks to the new rate; earlier days stay as they were.
 - Done counts, streaks, energy meter and badges still count only ✓ ticks.
+
+## CTC: 33 lines (4 Dec 2026)
+- Deepak sir approved 33 tick lines (his CTC message split point by point). Migration `ryl_48_ctc_33_lines` kept the 21 old rows (same ids, so members' ticks since 28 Nov stay), renumbered and renamed them, and added 12 new lines: 3, 5, 6, 7, 10, 12, 13, 14, 23, 26, 27, 29.
+- The 21 old pictures moved with their lines (e.g. Meditation is now 16 but still shows ctc-12.webp). The 12 new lines have no picture yet; when they come, name them with a new prefix (e.g. ctcb-NN.webp) and set image_path.

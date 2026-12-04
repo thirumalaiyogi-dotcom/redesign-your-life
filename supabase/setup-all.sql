@@ -3157,42 +3157,51 @@ insert into public.tracker_categories(slug, name, tagline, color, icon, sort_ord
   ('onlysecret', 'The One & Only Secret - NOW', 'Live the Moment. Be Happy Always.', '#c0262b', 'sparkles', 0, 'assigned', true)
 on conflict (slug) do nothing;
 
--- CTC - Corporate Theri Champions (Deepak's 2-day upskill retreat, Nov 2026): 21 short lines to revise and tick
--- for 21 days ("1 minute every day"). Full key notes are in js/keynotes.js (Notes → Learn). Locked until the coach opens it.
+-- CTC - Corporate Theri Champions (Deepak's 2-day upskill retreat, Nov 2026): 33 short lines to revise and tick
+-- for 21 days ("1 minute every day"); 21 lines at first, split into 33 on 4 Dec 2026 (Deepak sir's OK).
+-- Full key notes are in js/keynotes.js (Notes → Learn). Locked until the coach opens it.
 insert into public.tracker_categories(slug, name, tagline, color, icon, sort_order, audience, show_locked) values
   ('ctc', 'CTC - Corporate Theri Champions', 'Summa Therika Vidalaamaa? 1 minute every day for 21 days.', '#d4a017', 'trophy', 13, 'assigned', true)
 on conflict (slug) do nothing;
 insert into public.activities(category_id, number, default_name, description, icon, image_path, points)
-select c.id, v.number, v.default_name, v.description, v.icon, null, 20
+select c.id, v.number, v.default_name, v.description, v.icon, v.image_path, 20
 from (values
-  (1, 'Upskill Now - Be Future Ready', 'Be ready for the future now itself. AI is taking away jobs. Skills make you rich (Rajini). Cuppu mukkiyam Bigiluuu...', 'rocket'),
-  (2, 'No Blaming. No Fault Finding', 'People Management: family, spouse, boss, subordinate. Avoid blaming. Avoid finding faults.', 'users'),
-  (3, 'Accept · Appreciate · Help · Support', 'Accept, appreciate, help and support people. Stop trying to impress others. Avoid EMI.', 'heart-handshake'),
-  (4, 'No Ego. I Take Responsibility', 'No ego, no "Neeya Naanaa". You take responsibility.', 'shield-check'),
-  (5, 'Team First: 1 + 1 = Mass', 'High Performance Team: Sivan + Shakthi = Mass. Rabbit & Tortoise. Indian cricket team: Country first, Team next, Me last. Watch Chakde.', 'trophy'),
-  (6, 'Solve: Define · 5 Why · Deadline', 'Problem Solving: define the problem. Ask 5 Why (Jefferson pigeon story). Fix a deadline like Elon Musk.', 'search'),
-  (7, 'Decide: Options · Ask · Act Now', 'Decision Making: first create many options, then choose the best. Ask everyone, ask experts. Learn from people who already solved it. Decide without delay.', 'list-checks'),
-  (8, 'Exercise - Sweat', 'Emotional Intelligence starts with the body. Prepare and sweat every day.', 'dumbbell'),
-  (9, 'Forgive - Clean the Subconscious', 'Remove the waste in your subconscious mind. Jesus: "They don''t know what they did."', 'heart'),
-  (10, 'Gratitude', 'Feel grateful. Count what you already have.', 'hand-heart'),
-  (11, 'AUM · Aum Namah Shivaya', 'Chant AUM and Aum Namah Shivaya.', 'sun'),
-  (12, 'Meditate - Observe Body · Breath · Mind', 'Observe body, breath, mind, breath, sounds, breath, repeat, silence. Wifi connected with nature: creative ideas, solutions, decisions, guidance for what to do next.', 'flower-2'),
-  (13, 'Walking', 'Walk every day.', 'activity'),
-  (14, 'Dream Big - Run · Walk · Crawl', 'Goal Setting: dream big. To reach the target, run, walk or crawl, but keep moving. Siruthuli Peru Vellam (Kohli). Oru Kanavu Kandaal... Athai Thinam Muyandral... Oru Naalil Neejamagum.', 'target'),
-  (15, 'Sell Yourself - Prove It', 'Sales Excellence: sales funnel (Bill Gates). Sell yourself. Use every opportunity to prove yourself.', 'trending-up'),
-  (16, 'Speak & Lead - Be a Role Model', 'Soft Skills: public speaking. Leadership: be a follower and a role model for others. Think long term and plan ahead.', 'mic'),
-  (17, 'Focus - Mobile Silent, No Social Media', 'Productivity: time is money. Focus without distractions. Mobile in silent. Avoid social media.', 'smartphone'),
-  (18, 'Automate - 8 Hours Work in 4', 'Use technology, systems and process. Automate. Finish an 8-hour job in 4 hours. Earn double and triple by saving your precious time.', 'settings'),
-  (19, 'Play a Focus Game', 'Games: bottle-cap strike, pen in bottle on selfie video, marker cap with eyes closed, 4-corner cones, tug of war, balloon one-finger hold, hoola hoop. Play to win, full of speed and energy.', 'zap'),
-  (20, 'Don''t Smile Challenge - Make Others Happy', 'Make others happy. Be useful to the maximum for others. Remember Karnan''s story after his death.', 'smile'),
-  (21, '4 Colour Cards - 1 Minute Review', 'Keep the 4 colour cards in your purse. Read them 1 minute every day for 21 days.', 'book-open')
-) as v(number, default_name, description, icon)
+  (1, 'Upskill – Be Future Ready', 'Be ready for the future now itself. AI is taking away jobs. Skills make you rich (Rajini). Cuppu mukkiyam Bigiluuu...', 'rocket', 'ctc-01.webp'),
+  (2, 'No Blaming', 'People Management: family, spouse, boss, subordinate. Avoid blaming.', 'users', 'ctc-02.webp'),
+  (3, 'No Fault Finding', 'Avoid finding faults in your family, spouse, boss or subordinate.', 'eye-off', null),
+  (4, 'Accept & Appreciate', 'Accept people as they are. Appreciate them.', 'heart-handshake', 'ctc-03.webp'),
+  (5, 'Help & Support', 'Help and support the people around you.', 'hand-heart', null),
+  (6, 'Stop Impressing Others', 'Stop trying to impress others. Just be yourself.', 'sparkles', null),
+  (7, 'Avoid EMI', 'Avoid EMI. Do not buy things on loans to show off.', 'coins', null),
+  (8, 'No Ego – I Take Responsibility', 'No ego, no "Neeya Naanaa". You take responsibility.', 'shield-check', 'ctc-04.webp'),
+  (9, 'Team First: Country · Team · Me Last', 'High Performance Team: Indian cricket team. Country first, Team next, Me last. Watch Chakde.', 'trophy', 'ctc-05.webp'),
+  (10, '1 + 1 = Mass – Work Together', 'Sivan + Shakthi = Mass. Rabbit & Tortoise: win together, not alone.', 'handshake', null),
+  (11, 'Define the Problem – 5 Why', 'Problem Solving: define the problem. Ask 5 Why (Jefferson pigeon story).', 'search', 'ctc-06.webp'),
+  (12, 'Fix a Deadline', 'Fix a deadline like Elon Musk, and finish before it.', 'clock', null),
+  (13, 'Create Many Options', 'Decision Making: first create many options, then choose the best.', 'list-checks', null),
+  (14, 'Ask Everyone & Experts', 'Ask everyone. Ask experts. Learn from people who already solved your problem.', 'users', null),
+  (15, 'Decide Without Delay', 'Make the decision without procrastination.', 'check-circle-2', 'ctc-07.webp'),
+  (16, 'Meditation', 'Emotional Intelligence. Observe body, breath, mind, breath, sounds, breath, repeat, silence. Wifi connected with nature: creative ideas, solutions, decisions, guidance for what to do next.', 'flower-2', 'ctc-12.webp'),
+  (17, 'Exercise – Sweat', 'Prepare and sweat every day.', 'dumbbell', 'ctc-08.webp'),
+  (18, 'Forgive', 'Remove the waste in your subconscious mind. Jesus: ''They don''t know what they did.''', 'heart', 'ctc-09.webp'),
+  (19, 'Gratitude', 'Feel grateful. Count what you already have.', 'hand-heart', 'ctc-10.webp'),
+  (20, 'AUM · Aum Namah Shivaya', 'Chant AUM and Aum Namah Shivaya.', 'sun', 'ctc-11.webp'),
+  (21, 'Walking', 'Walk every day.', 'activity', 'ctc-13.webp'),
+  (22, 'Dream Big – Set the Goal', 'Goal Setting: dream big. To reach the target, run, walk or crawl, but keep moving.', 'target', 'ctc-14.webp'),
+  (23, 'Small Step Daily – Siruthuli Peru Vellam', 'Siruthuli Peru Vellam (Kohli). Oru Kanavu Kandaal... Athai Thinam Muyandral... Oru Naalil Neejamagum.', 'sprout', null),
+  (24, 'Sell Yourself – Prove Yourself', 'Sales Excellence: sales funnel (Bill Gates). Sell yourself. Use every opportunity to prove yourself.', 'trending-up', 'ctc-15.webp'),
+  (25, 'Public Speaking', 'Soft Skills: speak in public. Every chance to speak is practice.', 'mic', 'ctc-16.webp'),
+  (26, 'Lead – Be a Role Model', 'Leadership: be a follower and a role model for others.', 'crown', null),
+  (27, 'Think Long Term – Pre Plan', 'Think long term. Plan ahead.', 'calendar', null),
+  (28, 'Focus – Mobile in Silent', 'Productivity: time is money. Focus without distractions. Mobile in silent.', 'smartphone', 'ctc-17.webp'),
+  (29, 'Avoid Social Media', 'Avoid social media while you work. Save your precious time.', 'ban', null),
+  (30, 'Automate – 8 Hours Work in 4', 'Use technology, systems and process. Automate. Finish an 8-hour job in 4 hours. Earn double and triple by saving your precious time.', 'settings', 'ctc-18.webp'),
+  (31, 'Play a Focus Game', 'Games: bottle-cap strike, pen in bottle on selfie video, marker cap with eyes closed, 4-corner cones, tug of war, balloon one-finger hold, hoola hoop. Play to win, full of speed and energy.', 'zap', 'ctc-19.webp'),
+  (32, 'Don''t Smile Challenge – Make Others Happy', 'Make others happy. Be useful to the maximum for others. Remember Karnan''s story after his death.', 'smile', 'ctc-20.webp'),
+  (33, '4 Colour Cards – 1 Minute', 'Keep the 4 colour cards in your purse. Read them 1 minute every day for 21 days.', 'book-open', 'ctc-21.webp')
+) as v(number, default_name, description, icon, image_path)
 join public.tracker_categories c on c.slug = 'ctc'
 on conflict (category_id, number) do nothing;
--- CTC pictures 01-21
-update public.activities a set image_path = 'ctc-' || lpad(a.number::text, 2, '0') || '.webp'
-from public.tracker_categories c
-where c.id = a.category_id and c.slug = 'ctc' and a.number between 1 and 21 and a.image_path is null;
 
 
 -- >>>>>>>>>>>>>>>>>>>> FIRST SUPER ADMIN (run once, after you sign up in the app)
