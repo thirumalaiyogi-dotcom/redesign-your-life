@@ -5,7 +5,7 @@
 -- Scoring model (agreed with client, Nov 2026):
 --   * A member taps ✓ Done or ✗ Not done for TODAY only.
 --   * ✓ Done adds the activity's points immediately (no admin approval).
---   * ✗ Not done / unmarked = 0 points. Never negative.
+--   * ✗ Not done = a small honesty point (setting not_done_points, 10; never more than ✓). Unmarked = 0. Never negative.
 --   * Past days are read-only for members.
 --   * Admins can void a fake check-in; its points are removed and logged.
 -- =====================================================================
@@ -69,7 +69,7 @@ create table if not exists public.activities (
   image_path    text constraint activities_image_path_check check (image_path is null or image_path ~ '^[a-z]+-[0-9]{2}\.webp$'
                   or image_path ~ '^https://gcbizlnpryihrrmjwbdv\.supabase\.co/storage/v1/object/public/activity-images/[A-Za-z0-9._-]{1,120}$'),  -- bundled file or this project's Storage
   icon          text,
-  points        smallint not null default 10 check (points between 0 and 100),
+  points        smallint not null default 20 check (points between 0 and 100),
   is_active     boolean not null default true,
   created_at    timestamptz not null default now(),
   updated_at    timestamptz not null default now(),

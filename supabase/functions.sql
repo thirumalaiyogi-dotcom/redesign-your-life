@@ -272,6 +272,7 @@ declare
   v_act   record;
   v_row   public.daily_checkins;
   v_note  text := nullif(left(trim(coalesce(p_note, '')), 300), '');
+  v_pts   int := 0;
 begin
   if v_uid is null or public.my_role() is null then
     raise exception 'Please log in again.' using errcode = '42501';
@@ -297,18 +298,22 @@ begin
   if p_status is null then                               -- clear
     if found then delete from public.daily_checkins where id = v_row.id; end if;   -- score row cascades
   else
+    -- ✓ done = the habit's points (20); ✗ not done = a smaller honesty point (10, never more than ✓)
+    v_pts := case when p_status = 'done' then v_act.points
+                  else least(greatest(public.setting_int('not_done_points', 10), 0), v_act.points) end;
     insert into public.daily_checkins(member_id, activity_id, checkin_date, status, note, points_awarded)
-    values (v_uid, p_activity_id, v_today, p_status, v_note,
-            case when p_status = 'done' then v_act.points else 0 end)
+    values (v_uid, p_activity_id, v_today, p_status, v_note, v_pts)
     on conflict (member_id, activity_id, checkin_date) do update
       set status = excluded.status, note = coalesce(excluded.note, public.daily_checkins.note),
           points_awarded = excluded.points_awarded
     returning * into v_row;
 
-    if p_status = 'done' and v_act.points > 0 then
+    if v_pts > 0 then
       insert into public.score_history(member_id, checkin_id, kind, points, score_date, reason)
-      values (v_uid, v_row.id, 'activity', v_act.points, v_today, v_act.default_name)
-      on conflict (checkin_id) where kind = 'activity' do nothing;
+      values (v_uid, v_row.id, 'activity', v_pts, v_today,
+              case when p_status = 'done' then v_act.default_name else v_act.default_name || ' (not done)' end)
+      on conflict (checkin_id) where kind = 'activity'
+      do update set points = excluded.points, reason = excluded.reason;
     else
       delete from public.score_history where checkin_id = v_row.id and kind = 'activity';
     end if;
@@ -322,6 +327,7 @@ begin
   return jsonb_build_object(
     'status',       p_status,
     'date',         v_today,
+    'awarded',      v_pts,
     'points_today', (select coalesce(sum(points), 0) from public.score_history where member_id = v_uid and score_date = v_today),
     'total_points', (select coalesce(sum(points), 0) from public.score_history where member_id = v_uid),
     'done_today',   public._done_on(v_uid, v_today),
@@ -1216,7 +1222,7 @@ begin
 end; $$;
 
 -- COACH: add one habit to a tracker (next number). The name is fixed once saved, like the original 58.
-create or replace function public.admin_add_habit(p_category uuid, p_name text, p_description text default null, p_points int default 10)
+create or replace function public.admin_add_habit(p_category uuid, p_name text, p_description text default null, p_points int default 20)
 returns uuid language plpgsql security definer set search_path = '' as $$
 declare v_name text := nullif(left(trim(coalesce(p_name, '')), 80), ''); v_no int; v_id uuid;
 begin

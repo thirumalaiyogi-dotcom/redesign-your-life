@@ -183,3 +183,9 @@ All of Deepak's details live in one file: **`js/site-content.js`** (on GitHub: o
 - slug `ctc`, 21 short tick lines (10 pts each, Deepak's "1 minute every day for 21 days"); each line's description holds the fuller point.
 - Deepak's whole CTC message is in `js/keynotes.js` (`KEYNOTES.ctc`) and shows at the top of the tracker's Notes → Learn ("Key notes · Audio · Ask" button). Add another tracker's key notes the same way.
 - Poster/cover from the CTC event poster (assets/posters/ctc.webp, assets/images/ctc-cover.webp). Locked (show_locked) until the coach opens it.
+
+## Points: ✓ 20, ✗ 10 (4 Dec 2026)
+- Deepak sir's rule: ✓ done = +20 (every habit's `points` is now 20), ✗ not done = +10 for being honest (setting `not_done_points`, capped so it is never more than ✓). Unmarked = 0. Never negative.
+- `mark_activity` writes the ✗ points into `score_history` too (reason "<habit> (not done)") and returns `awarded`. Changing ✗ to ✓ the same day replaces 10 with 20 (not 30).
+- Migration `ryl_47_points_done20_notdone10` also moved that day's (4 Dec) ticks to the new rate; earlier days stay as they were.
+- Done counts, streaks, energy meter and badges still count only ✓ ticks.

@@ -15,7 +15,7 @@ $('hero-coach').innerHTML = `
     <circle class="hc-arc" cx="100" cy="100" r="94" fill="none" stroke="url(#hcg)" stroke-width="3.5" stroke-linecap="round" pathLength="100" stroke-dasharray="72 100" transform="rotate(-90 100 100)"/></svg>
   <div class="hc-photo"><img src="${esc(COACH.photo)}" alt="${esc(COACH.name)}" width="342" height="548"></div>
   <div class="hc-chip hc-stories"><b>${esc(COACH.successStories)}</b><span>success stories</span></div>
-  <div class="hc-chip hc-tick" aria-hidden="true"><span class="ok">${icon('check')}</span><span><b>Habit done</b><small>+10 pts · instantly</small></span></div>
+  <div class="hc-chip hc-tick" aria-hidden="true"><span class="ok">${icon('check')}</span><span><b>Habit done</b><small>+20 pts · instantly</small></span></div>
   <figcaption class="hc-name"><b>${esc(COACH.name)}</b><span>${esc(COACH.title)}</span></figcaption>`;
 
 const ws = workshopState();

@@ -19,7 +19,7 @@ import { $, $$, icon, esc, toast, withBusy, setFieldError, wirePasswordToggles, 
          ringHTML, animateIn as animateRings, setRing, avatarHTML, memberTopbar } from './ui.js';
 import { getThemePref, setThemePref } from './theme.js';
 import { avatarBlob, cropAvatar, fileName } from './media.js';
-import { tickFx, soundOn, setSound } from './fx.js';
+import { tickFx, notDonePts, soundOn, setSound } from './fx.js';
 import { pushState, enablePush, disablePush, syncPush, pushSheet } from './push.js';
 import { LANDING_PAGE, COACH, WORKSHOP, waLink, workshopState, workshopDate } from './site-content.js';
 
@@ -174,7 +174,7 @@ function activitiesHTML() {
       <a href="${app('member/trackers.html')}">Full list${icon('chevron-right')}</a></div>
     <div class="chip-row" role="toolbar" aria-label="Choose a tracker" id="chips"></div>
     <div id="act-list"></div>
-    <p class="muted" style="font-size:12.5px;margin-top:10px">Tap ✓ when done (+points at once) or ✗ if not done (0 points, never minus). Tap again to undo. Only today can be marked.</p></section>`;
+    <p class="muted" style="font-size:12.5px;margin-top:10px">Tap ✓ when done (+20 points) or ✗ if not done (+10 for being honest, never minus). Tap again to undo. Only today can be marked.</p></section>`;
 }
 function chipsHTML() {
   return S.cats.map((c) => {
@@ -188,7 +188,7 @@ function rowHTML(a) {
   const img = activityImageUrl(a.image_path);
   const cat = S.cats.find((c) => c.id === a.category_id);
   const meta = st === 'done' ? `<span><span class="pts">Done · +${a.points} pts</span></span>`
-    : st === 'miss' ? `<span>Not done · 0 pts</span>`
+    : st === 'miss' ? `<span>Not done · +${notDonePts(a)} pts</span>`
     : st === 'locked' ? `<span class="lockchip">${icon('lock')}Removed by coach${r.void_reason ? ': ' + esc(r.void_reason) : ''}</span>`
     : `<span>${a.description ? esc(a.description) : `<span class="pts">+${a.points} pts</span>`}</span>`;
   const pending = S.busy.has(a.id) ? 'disabled' : '';
@@ -479,7 +479,7 @@ async function mark(id, value) {
   if (next) {
     const row = $(`.arow[data-id="${id}"]`);
     if (next === 'done') { row?.classList.add('just-done'); setTimeout(() => row?.classList.remove('just-done'), 500); }
-    tickFx(row?.querySelector(`[data-mark="${next}"]`), { kind: next === 'done' ? 'done' : 'miss', points: next === 'done' ? a.points : 0 });
+    tickFx(row?.querySelector(`[data-mark="${next}"]`), { kind: next === 'done' ? 'done' : 'miss', points: next === 'done' ? a.points : notDonePts(a) });
   }
 
   const { data, error } = await supabase.rpc('mark_activity', { p_activity_id: id, p_status: next, p_note: null });
@@ -507,7 +507,7 @@ async function mark(id, value) {
   const cat = S.cats.find((c) => c.id === a.category_id);
   const t = cat && trackerStats(cat);
   if (next === 'done') toast(`${a.default_name} done · +${a.points} pts${t && t.done === t.total ? ` · ${cat.name} complete!` : ''}`);
-  else if (next === 'not_done') toast(`${a.default_name}: not done · no minus points`, 'info');
+  else if (next === 'not_done') toast(`${a.default_name}: not done · +${data.awarded ?? notDonePts(a)} pts for being honest. Still time today: do it and tick ✓ for +${a.points} 💪`, 'info');
   else toast(`${a.default_name} cleared`, 'info');
   if (t && t.done === t.total) renderActivities();
   scheduleRefresh();

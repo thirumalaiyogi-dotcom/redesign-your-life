@@ -5,7 +5,7 @@
 -- Scoring model (agreed with client, Nov 2026):
 --   * A member taps ✓ Done or ✗ Not done for TODAY only.
 --   * ✓ Done adds the activity's points immediately (no admin approval).
---   * ✗ Not done / unmarked = 0 points. Never negative.
+--   * ✗ Not done = a small honesty point (setting not_done_points, 10; never more than ✓). Unmarked = 0. Never negative.
 --   * Past days are read-only for members.
 --   * Admins can void a fake check-in; its points are removed and logged.
 -- =====================================================================
@@ -69,7 +69,7 @@ create table if not exists public.activities (
   image_path    text constraint activities_image_path_check check (image_path is null or image_path ~ '^[a-z]+-[0-9]{2}\.webp$'
                   or image_path ~ '^https://gcbizlnpryihrrmjwbdv\.supabase\.co/storage/v1/object/public/activity-images/[A-Za-z0-9._-]{1,120}$'),  -- bundled file or this project's Storage
   icon          text,
-  points        smallint not null default 10 check (points between 0 and 100),
+  points        smallint not null default 20 check (points between 0 and 100),
   is_active     boolean not null default true,
   created_at    timestamptz not null default now(),
   updated_at    timestamptz not null default now(),
@@ -792,6 +792,7 @@ declare
   v_act   record;
   v_row   public.daily_checkins;
   v_note  text := nullif(left(trim(coalesce(p_note, '')), 300), '');
+  v_pts   int := 0;
 begin
   if v_uid is null or public.my_role() is null then
     raise exception 'Please log in again.' using errcode = '42501';
@@ -817,18 +818,22 @@ begin
   if p_status is null then                               -- clear
     if found then delete from public.daily_checkins where id = v_row.id; end if;   -- score row cascades
   else
+    -- ✓ done = the habit's points (20); ✗ not done = a smaller honesty point (10, never more than ✓)
+    v_pts := case when p_status = 'done' then v_act.points
+                  else least(greatest(public.setting_int('not_done_points', 10), 0), v_act.points) end;
     insert into public.daily_checkins(member_id, activity_id, checkin_date, status, note, points_awarded)
-    values (v_uid, p_activity_id, v_today, p_status, v_note,
-            case when p_status = 'done' then v_act.points else 0 end)
+    values (v_uid, p_activity_id, v_today, p_status, v_note, v_pts)
     on conflict (member_id, activity_id, checkin_date) do update
       set status = excluded.status, note = coalesce(excluded.note, public.daily_checkins.note),
           points_awarded = excluded.points_awarded
     returning * into v_row;
 
-    if p_status = 'done' and v_act.points > 0 then
+    if v_pts > 0 then
       insert into public.score_history(member_id, checkin_id, kind, points, score_date, reason)
-      values (v_uid, v_row.id, 'activity', v_act.points, v_today, v_act.default_name)
-      on conflict (checkin_id) where kind = 'activity' do nothing;
+      values (v_uid, v_row.id, 'activity', v_pts, v_today,
+              case when p_status = 'done' then v_act.default_name else v_act.default_name || ' (not done)' end)
+      on conflict (checkin_id) where kind = 'activity'
+      do update set points = excluded.points, reason = excluded.reason;
     else
       delete from public.score_history where checkin_id = v_row.id and kind = 'activity';
     end if;
@@ -842,6 +847,7 @@ begin
   return jsonb_build_object(
     'status',       p_status,
     'date',         v_today,
+    'awarded',      v_pts,
     'points_today', (select coalesce(sum(points), 0) from public.score_history where member_id = v_uid and score_date = v_today),
     'total_points', (select coalesce(sum(points), 0) from public.score_history where member_id = v_uid),
     'done_today',   public._done_on(v_uid, v_today),
@@ -1736,7 +1742,7 @@ begin
 end; $$;
 
 -- COACH: add one habit to a tracker (next number). The name is fixed once saved, like the original 58.
-create or replace function public.admin_add_habit(p_category uuid, p_name text, p_description text default null, p_points int default 10)
+create or replace function public.admin_add_habit(p_category uuid, p_name text, p_description text default null, p_points int default 20)
 returns uuid language plpgsql security definer set search_path = '' as $$
 declare v_name text := nullif(left(trim(coalesce(p_name, '')), 80), ''); v_no int; v_id uuid;
 begin
@@ -2902,7 +2908,8 @@ insert into public.app_settings(key, value, description) values
   ('daily_completion_bonus', '20', 'Points when every activity is done in a day'),
   ('streak7_bonus',          '30', 'Points on every 7th day of an unbroken streak'),
   ('perfect_week_bonus',     '50', 'Points when every activity is done every day Mon-Sun'),
-  ('streak_min_daily',       '1',  'Ticks needed in a day for it to count toward a streak')
+  ('streak_min_daily',       '1',  'Ticks needed in a day for it to count toward a streak'),
+  ('not_done_points',        '10', 'Points for an honest ✗ Not done (never more than ✓)')
 on conflict (key) do nothing;
 
 insert into public.tracker_categories(slug, name, tagline, color, icon, sort_order) values
@@ -2914,7 +2921,7 @@ on conflict (slug) do update set name = excluded.name, tagline = excluded.taglin
   color = excluded.color, icon = excluded.icon, sort_order = excluded.sort_order;
 
 insert into public.activities(category_id, number, default_name, description, icon, image_path, points)
-select c.id, v.number, v.default_name, v.description, v.icon, v.image_path, 10
+select c.id, v.number, v.default_name, v.description, v.icon, v.image_path, 20
 from (values
   ('wealth', 1, 'E Wakeup', 'Rise early, before the day starts rushing you.', 'sunrise', 'wealth-01.webp'),
   ('wealth', 2, 'E Bowel', 'Clear your system early. A light body starts a light day.', 'leaf', 'wealth-02.webp'),
@@ -3005,7 +3012,7 @@ insert into public.tracker_categories(slug, name, tagline, color, icon, sort_ord
 on conflict (slug) do nothing;
 
 insert into public.activities(category_id, number, default_name, description, icon, image_path, points)
-select c.id, v.number, v.default_name, v.description, v.icon, null, 10
+select c.id, v.number, v.default_name, v.description, v.icon, null, 20
 from (values
   ('couple', 1, 'Focus on Love', null, 'heart'),
   ('couple', 2, 'Believe 100%', null, 'shield-check'),
@@ -3107,7 +3114,7 @@ insert into public.tracker_categories(slug, name, tagline, color, icon, sort_ord
   ('manifest', 'Manifestation - 16 Techniques', 'Transform your Thinking, Transform your Life!', '#e07b24', 'target', 11, 'assigned', true)
 on conflict (slug) do nothing;
 insert into public.activities(category_id, number, default_name, description, icon, image_path, points)
-select c.id, v.number, v.default_name, v.description, v.icon, 'manifest-' || lpad(v.number::text, 2, '0') || '.webp', 10
+select c.id, v.number, v.default_name, v.description, v.icon, 'manifest-' || lpad(v.number::text, 2, '0') || '.webp', 20
 from (values
   (1, 'Miracle vs Process', null, 'flag'),
   (2, 'Conceive + Believe + Achieve', null, 'brain'),
@@ -3156,7 +3163,7 @@ insert into public.tracker_categories(slug, name, tagline, color, icon, sort_ord
   ('ctc', 'CTC - Corporate Theri Champions', 'Summa Therika Vidalaamaa? 1 minute every day for 21 days.', '#d4a017', 'trophy', 13, 'assigned', true)
 on conflict (slug) do nothing;
 insert into public.activities(category_id, number, default_name, description, icon, image_path, points)
-select c.id, v.number, v.default_name, v.description, v.icon, null, 10
+select c.id, v.number, v.default_name, v.description, v.icon, null, 20
 from (values
   (1, 'Upskill Now - Be Future Ready', 'Be ready for the future now itself. AI is taking away jobs. Skills make you rich (Rajini). Cuppu mukkiyam Bigiluuu...', 'rocket'),
   (2, 'No Blaming. No Fault Finding', 'People Management: family, spouse, boss, subordinate. Avoid blaming. Avoid finding faults.', 'users'),
@@ -3186,6 +3193,7 @@ on conflict (category_id, number) do nothing;
 update public.activities a set image_path = 'ctc-' || lpad(a.number::text, 2, '0') || '.webp'
 from public.tracker_categories c
 where c.id = a.category_id and c.slug = 'ctc' and a.number between 1 and 21 and a.image_path is null;
+
 
 -- >>>>>>>>>>>>>>>>>>>> FIRST SUPER ADMIN (run once, after you sign up in the app)
 -- Replace the email with the client's login email, then run just this line:

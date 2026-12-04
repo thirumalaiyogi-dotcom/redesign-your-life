@@ -7,7 +7,7 @@ import { $, $$, icon, esc, toast, memberNav, formatNumber, ringHTML, animateIn, 
 import { openTrackerSheet } from './point.js';
 import { coverSrc, posterSrc, posterTitle } from './covers.js';
 import { loadEnergy, energyCardHTML, animateNeedles } from './energy.js';
-import { tickFx } from './fx.js';
+import { tickFx, notDonePts } from './fx.js';
 import { mountNow } from './now.js';
 import { KEYNOTES } from './keynotes.js';
 import { signedUrls, mediaHTML } from './media.js';
@@ -96,7 +96,7 @@ async function renderList() {
         ${posterArt(c.slug, c.name, `<span class="tp-lock">${icon('lock')}</span><span class="state s-none">Locked</span>`)}
         <h3 class="visually-hidden">${esc(c.name)}</h3>
         <div class="tp-meta"><span class="lock-txt">Opens after the class</span></div></a>`).join('')}</div>` : ''; })()}
-    <p class="hint-line">${icon('info')}<span>Tap a tracker, then ✓ for done or ✗ for not done. Only today can be marked. Unmarked habits count as not done at midnight, with no minus points.</span></p>`;
+    <p class="hint-line">${icon('info')}<span>Tap a tracker, then ✓ for done or ✗ for not done. Only today can be marked. ✓ done = +20, ✗ not done = +10 for being honest. Unmarked habits get 0 at midnight, never minus.</span></p>`;
   animateIn(main);
   mountNow($('#now-track', main));
 }
@@ -132,7 +132,7 @@ function cardHTML(a) {
   return `<article class="act ${st === 'done' ? 'is-done' : st === 'not_done' ? 'is-miss' : ''} ${voided ? 'is-locked' : ''}" data-id="${a.id}">
     <div class="art">${icon(a.icon || 'circle-dot')}${img ? `<img src="${esc(img)}" alt="" loading="lazy" data-fallback>` : ''}
       <span class="no">${String(a.number).padStart(2, '0')}</span>${st === 'done' ? `<span class="stamp">${icon('check', 'icon')}</span>` : ''}
-      ${thisWeek && !voided ? `<span class="ptag">${st === 'done' ? '+' + a.points : st === 'not_done' ? '0' : '+' + a.points} pts</span>` : ''}</div>
+      ${thisWeek && !voided ? `<span class="ptag">${st === 'done' ? '+' + a.points : st === 'not_done' ? '+' + notDonePts(a) : '+' + a.points} pts</span>` : ''}</div>
     <div class="body"><h3>${esc(a.default_name)}</h3>${a.description ? `<p class="desc">${esc(a.description)}</p>` : ''}</div>
     <div class="days">${Array.from({ length: 7 }, (_, i) => dayCell(a.id, addDays(weekStart, i), i)).join('')}</div>
     ${voided ? `<p class="void">${icon('alert-triangle', 'icon')} Your coach removed today's entry: ${esc(r.void_reason || '')}</p>`
@@ -212,7 +212,7 @@ function quickTick() {
     if (i >= queue.length) return;
     const a = queue[i], card = $('#qt-card', scrim), btn = scrim.querySelector(`[data-qt="${v}"]`);
     if (card) { card.classList.add(v === 'done' ? 'out-r' : 'out-l'); }
-    if (v === 'done') { nDone++; gained += a.points; } else nMiss++;
+    if (v === 'done') { nDone++; gained += a.points; } else { nMiss++; gained += notDonePts(a); }
     mark({ dataset: { id: a.id } }, v, btn, i === queue.length - 1 && acts.every((x) => x.id === a.id || isMarked(x)) && v === 'done');
     i++; setTimeout(draw, 260);
   };
@@ -259,7 +259,7 @@ function renderWeek() {
       <button id="next-w" aria-label="Next week" ${weekStart >= thisWeek ? 'disabled' : ''}>${icon('chevron-right')}</button></div>
       ${weekStart !== thisWeek ? `<button class="btn btn-ghost btn-sm" id="this-w">Back to this week</button>` : ''}</div>
     ${weekStart === thisWeek ? quickStartHTML() : ''}
-    <div class="legend-row"><div class="legend"><span><i style="background:var(--c-success)"></i>Done</span><span><i style="background:color-mix(in srgb, var(--c-danger) 35%, transparent)"></i>Not done (0 pts)</span><span><i style="border:1.5px solid var(--gold-hi)"></i>Today</span></div>
+    <div class="legend-row"><div class="legend"><span><i style="background:var(--c-success)"></i>Done</span><span><i style="background:color-mix(in srgb, var(--c-danger) 35%, transparent)"></i>Not done (+10)</span><span><i style="border:1.5px solid var(--gold-hi)"></i>Today</span></div>
       <div class="t-view" role="group" aria-label="Layout"><button data-lay="grid" aria-pressed="${layout === 'grid'}" aria-label="Cards">${icon('grid-2x2')}</button><button data-lay="list" aria-pressed="${layout === 'list'}" aria-label="List">${icon('list-checks')}</button></div></div>
     <div class="acts ${layout === 'list' ? 'is-list' : ''}" id="acts">${acts.map(cardHTML).join('')}</div>
     ${weekStart !== thisWeek ? `<p class="muted" style="font-size:13px">Past weeks are view-only. Only today can be marked.</p>` : ''}`;
@@ -304,7 +304,7 @@ async function showMonth() {
 async function showHistory() {
   const body = $('#t-body');
   body.innerHTML = `<div class="skeleton" style="height:320px"></div>`;
-  const { data, error } = await supabase.from('daily_checkins').select('activity_id, checkin_date, status, note, voided_at, void_reason, updated_at')
+  const { data, error } = await supabase.from('daily_checkins').select('activity_id, checkin_date, status, note, points_awarded, voided_at, void_reason, updated_at')
     .eq('member_id', me.user.id).in('activity_id', acts.map((a) => a.id))
     .order('checkin_date', { ascending: false }).order('updated_at', { ascending: false }).limit(60);
   if (error) return errorPanel(body, error, showHistory);
@@ -316,7 +316,7 @@ async function showHistory() {
   body.innerHTML = `<section class="panel history">${data.map((r) => {
     const a = byId[r.activity_id];
     const pill = r.voided_at ? '<span class="pill void">Removed</span>' : r.status === 'done' ? '<span class="pill ok">Done</span>' : '<span class="pill miss">Not done</span>';
-    const detail = r.voided_at ? `Coach: ${r.void_reason || ''}` : r.status === 'done' ? `+${a?.points ?? 10} pts` : '0 pts';
+    const detail = r.voided_at ? `Coach: ${r.void_reason || ''}` : r.status === 'done' ? `+${a?.points ?? 20} pts` : `+${r.points_awarded ?? notDonePts(a)} pts`;
     return `<div class="hrow"><div><b>${esc(a?.default_name || 'Activity')}</b><small>${esc(fmtLong(r.checkin_date))} · ${esc(detail)}${r.note ? ` · “${esc(r.note)}”` : ''}</small></div>${pill}</div>`;
   }).join('')}</section><p class="muted" style="font-size:13px">Showing your latest ${data.length} entries. Days you did not mark are not listed.</p>`;
 }
@@ -347,7 +347,7 @@ async function mark(card, value, fxBtn = null, fxAll = false) {
   if (next) {   // instant reward: chime, buzz, pop, "+10"
     const c = $(`.act[data-id="${id}"]`), leftNow = acts.filter((x) => !rows.get(`${x.id}|${today}`)).length;
     if (next === 'done') { c?.classList.add('just-done'); setTimeout(() => c?.classList.remove('just-done'), 500); }
-    tickFx(fxBtn || c?.querySelector(`[data-mark="${next}"]`), { kind: next === 'done' ? (leftNow === 0 || fxAll ? 'all' : 'done') : 'miss', points: next === 'done' ? a.points : 0 });
+    tickFx(fxBtn || c?.querySelector(`[data-mark="${next}"]`), { kind: next === 'done' ? (leftNow === 0 || fxAll ? 'all' : 'done') : 'miss', points: next === 'done' ? a.points : notDonePts(a) });
   }
 
   const { data, error } = await supabase.rpc('mark_activity', { p_activity_id: id, p_status: next, p_note: null });
@@ -374,7 +374,7 @@ async function mark(card, value, fxBtn = null, fxAll = false) {
   const left = acts.filter((x) => !rows.get(`${x.id}|${today}`)).length;
   // no pop-up per tick (it covered the next card's buttons): the card turns green and the top bar adds the points.
   // Screen readers still hear it; the only pop-up is when the whole tracker is finished.
-  announce(next === 'done' ? `${a.default_name} done, plus ${a.points} points` : next === 'not_done' ? `${a.default_name}: not done` : `${a.default_name} cleared`);
+  announce(next === 'done' ? `${a.default_name} done, plus ${a.points} points` : next === 'not_done' ? `${a.default_name}: not done, plus ${notDonePts(a)} points for being honest` : `${a.default_name} cleared`);
   if (next === 'done' && left === 0) toast('Tracker complete for today! 🎉');
 }
 

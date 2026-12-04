@@ -284,7 +284,7 @@ function trackersHTML() {
         <form class="form bt-habit-new" id="new-habit" novalidate>
           <div class="field"><label for="nh-name">New habit ${hs.length + 1}</label><input id="nh-name" maxlength="80" placeholder="Habit name (cannot be renamed later)"><span class="err"></span></div>
           <div class="field"><label for="nh-desc">One line about it <span class="opt">(optional)</span></label><input id="nh-desc" maxlength="400"></div>
-          <div class="bt-row"><div class="field" style="max-width:120px"><label for="nh-pts">Points</label><input id="nh-pts" type="number" min="0" max="100" value="10"></div>
+          <div class="bt-row"><div class="field" style="max-width:120px"><label for="nh-pts">Points</label><input id="nh-pts" type="number" min="0" max="100" value="20"></div>
           <button class="btn btn-primary" type="submit">Add habit</button></div></form></section>` : ''}
     <form class="panel panel-pad form" id="new-trk" novalidate><b>New tracker sheet</b>
       <div class="bt-grid3"><div class="field"><label for="nt-name">Name</label><input id="nt-name" maxlength="60" placeholder="e.g. 7-Day Habits"><span class="err"></span></div>

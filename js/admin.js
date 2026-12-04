@@ -164,7 +164,7 @@ function trackersDialog(p) {
   const has = extraOf.get(p.id) || new Set();
   formDialog({
     title: `Trackers for ${p.full_name || p.email}`,
-    body: 'Tick the trackers this member should see. Open each one after the session that teaches it. Every habit is +10 points.',
+    body: 'Tick the trackers this member should see. Open each one after the session that teaches it. Every habit is +20 points when done, +10 for an honest not done.',
     fields: `<div class="stack" style="gap:8px">${extraCats.map((c) => `<label class="trk-opt" style="--tc:${TRACKER_COLOR[c.slug] || 'var(--c-primary)'}">
       <input type="checkbox" name="cat" value="${c.id}" ${has.has(c.id) ? 'checked' : ''}><i></i><span>${esc(c.name)}</span></label>`).join('')}</div>`,
     submitLabel: 'Save',
@@ -1007,7 +1007,7 @@ async function renderSettings() {
     <div class="stack" style="gap:14px">
       <section class="panel"><div class="panel-h"><h3>How scoring works</h3></div>
         <ul class="rules">
-          <li>✓ Done adds the activity's points instantly. ✗ Not done, or not marked, gives 0. Points never go negative.</li>
+          <li>✓ Done adds the habit's points (20) instantly. ✗ Not done gives 10 for being honest (never more than ✓). Not marked gives 0. Points never go negative.</li>
           <li>Members can mark only today. Past days are locked.</li>
           <li>Each bonus is given at most once per member per day, and is taken back if the tick that earned it is removed.</li>
           <li>Leaderboard ties: consistency, then streak, then who reached the score first.</li>

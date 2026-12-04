@@ -10,7 +10,8 @@ insert into public.app_settings(key, value, description) values
   ('daily_completion_bonus', '20', 'Points when every activity is done in a day'),
   ('streak7_bonus',          '30', 'Points on every 7th day of an unbroken streak'),
   ('perfect_week_bonus',     '50', 'Points when every activity is done every day Mon-Sun'),
-  ('streak_min_daily',       '1',  'Ticks needed in a day for it to count toward a streak')
+  ('streak_min_daily',       '1',  'Ticks needed in a day for it to count toward a streak'),
+  ('not_done_points',        '10', 'Points for an honest ✗ Not done (never more than ✓)')
 on conflict (key) do nothing;
 
 insert into public.tracker_categories(slug, name, tagline, color, icon, sort_order) values
@@ -22,7 +23,7 @@ on conflict (slug) do update set name = excluded.name, tagline = excluded.taglin
   color = excluded.color, icon = excluded.icon, sort_order = excluded.sort_order;
 
 insert into public.activities(category_id, number, default_name, description, icon, image_path, points)
-select c.id, v.number, v.default_name, v.description, v.icon, v.image_path, 10
+select c.id, v.number, v.default_name, v.description, v.icon, v.image_path, 20
 from (values
   ('wealth', 1, 'E Wakeup', 'Rise early, before the day starts rushing you.', 'sunrise', 'wealth-01.webp'),
   ('wealth', 2, 'E Bowel', 'Clear your system early. A light body starts a light day.', 'leaf', 'wealth-02.webp'),
@@ -113,7 +114,7 @@ insert into public.tracker_categories(slug, name, tagline, color, icon, sort_ord
 on conflict (slug) do nothing;
 
 insert into public.activities(category_id, number, default_name, description, icon, image_path, points)
-select c.id, v.number, v.default_name, v.description, v.icon, null, 10
+select c.id, v.number, v.default_name, v.description, v.icon, null, 20
 from (values
   ('couple', 1, 'Focus on Love', null, 'heart'),
   ('couple', 2, 'Believe 100%', null, 'shield-check'),
@@ -215,7 +216,7 @@ insert into public.tracker_categories(slug, name, tagline, color, icon, sort_ord
   ('manifest', 'Manifestation - 16 Techniques', 'Transform your Thinking, Transform your Life!', '#e07b24', 'target', 11, 'assigned', true)
 on conflict (slug) do nothing;
 insert into public.activities(category_id, number, default_name, description, icon, image_path, points)
-select c.id, v.number, v.default_name, v.description, v.icon, 'manifest-' || lpad(v.number::text, 2, '0') || '.webp', 10
+select c.id, v.number, v.default_name, v.description, v.icon, 'manifest-' || lpad(v.number::text, 2, '0') || '.webp', 20
 from (values
   (1, 'Miracle vs Process', null, 'flag'),
   (2, 'Conceive + Believe + Achieve', null, 'brain'),
@@ -264,7 +265,7 @@ insert into public.tracker_categories(slug, name, tagline, color, icon, sort_ord
   ('ctc', 'CTC - Corporate Theri Champions', 'Summa Therika Vidalaamaa? 1 minute every day for 21 days.', '#d4a017', 'trophy', 13, 'assigned', true)
 on conflict (slug) do nothing;
 insert into public.activities(category_id, number, default_name, description, icon, image_path, points)
-select c.id, v.number, v.default_name, v.description, v.icon, null, 10
+select c.id, v.number, v.default_name, v.description, v.icon, null, 20
 from (values
   (1, 'Upskill Now - Be Future Ready', 'Be ready for the future now itself. AI is taking away jobs. Skills make you rich (Rajini). Cuppu mukkiyam Bigiluuu...', 'rocket'),
   (2, 'No Blaming. No Fault Finding', 'People Management: family, spouse, boss, subordinate. Avoid blaming. Avoid finding faults.', 'users'),

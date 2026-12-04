@@ -28,6 +28,8 @@ function chime(kind) {
 const buzz = (ms) => { try { if (soundOn()) navigator.vibrate?.(ms); } catch { /* ignore */ } };
 
 // kind: 'done' | 'miss' | 'all' (every habit of the tracker done)
+export const notDonePts = (a) => Math.min(10, Number(a?.points ?? 20));   // ✗ not done: honesty points, never more than ✓
+
 export function tickFx(btn, { kind = 'done', points = 0 } = {}) {
   chime(kind);
   buzz(kind === 'all' ? [20, 60, 30] : kind === 'done' ? 18 : 8);
