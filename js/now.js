@@ -1,6 +1,7 @@
 // NOW — The One & Only Secret (DEEPAK'S 21 lines). Not a habit tracker: no ticks, no points, not in the
 // daily totals. Home and Track show a red wax seal first; tapping it breaks the seal and plays the 21 lines
-// as full-screen stories. At the end the member can press "I was in the NOW today" (private, no points).
+// as full-screen stories. At the end the member presses "I was in the NOW today": +100 points once a day
+// (only after watching at least a minute; the database checks it).
 // Open / closed comes from the server (now_state): the coach opens the 'onlysecret' tracker per batch.
 import { supabase, app } from './supabase.js';
 import { icon, esc, toast } from './ui.js';
@@ -52,7 +53,7 @@ export function nowCardHTML(s = state) {
   if (!s) return '';
   const sub = !s.open ? `${icon('lock')}Opens soon`
     : s.done_today ? `🙏 You were in the NOW today${s.days > 1 ? ` · ${s.days} days` : ''}`
-    : 'Tap the seal · 21 steps · 2 minutes';
+    : `Tap the seal · 21 steps · 2 minutes${s.points ? ` · +${s.points} pts` : ''}`;
   return `<button type="button" class="now-card ${s.open ? '' : 'is-locked'} ${s.done_today ? 'is-done' : ''}" data-now aria-label="The One & Only Secret: NOW${s.open ? '' : ', opens soon'}">
     <span class="now-seal"><img src="${esc(SEAL())}" alt="" width="96" height="96"></span>
     <span class="now-txt"><small>The One & Only Secret</small><b>NOW</b><span>${sub}</span></span>
@@ -79,6 +80,7 @@ export async function mountNow(root) {
 export function openNow(onClose) {
   const el = document.createElement('div');
   el.className = 'nw';
+  supabase.rpc('now_open').then(() => {}, () => {});   // start of watching (points need at least a minute)
   el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', 'The One & Only Secret: NOW');
   // two tall doors with the seal across the middle; they swing open onto warm light
   el.innerHTML = `<div class="nw-door"><i class="nw-light"></i>
@@ -148,9 +150,9 @@ export function openNow(onClose) {
     node.innerHTML = `${src ? `<img src="${esc(src)}" alt="">` : `<span class="nw-glyph" aria-hidden="true">✦</span>`}
         ${n === BREATHE ? '<div class="nw-breathe" aria-hidden="true"><i></i><span>Breathe in</span></div>' : ''}
         <div class="nw-cap"><small>${String(n).padStart(2, '0')} / ${LAST}</small><h2>${esc(LINES[n - 1])}</h2>
-          ${n === LAST ? `<div class="nw-end">${state.done_today
+          ${n === LAST ? `<div class="nw-end">${state.done_today && (state.got_points_today || !state.points)
             ? `<p class="nw-done">🙏 You were in the NOW today${state.days > 1 ? ` · ${state.days} days` : ''}</p><button class="btn btn-gold btn-block" type="button" data-close-now>Close</button>`
-            : `<button class="btn btn-gold btn-block" type="button" data-mark-now>I was in the NOW today 🙏</button><button class="btn nw-ghost btn-block" type="button" data-close-now>Close</button>`}</div>`
+            : `<button class="btn btn-gold btn-block" type="button" data-mark-now>I was in the NOW today 🙏${state.points ? ` · +${state.points} pts` : ''}</button><button class="btn nw-ghost btn-block" type="button" data-close-now>Close</button>`}</div>`
             : '<p class="nw-hint">Tap to continue</p>'}</div>`;
     node.classList.add(dir > 0 ? 'from-r' : 'from-l');
     stage.appendChild(node);
@@ -185,7 +187,9 @@ export function openNow(onClose) {
       const { data, error } = await supabase.rpc('mark_now');
       if (error) { b.disabled = false; toast(error.message || 'Could not save. Try again.', 'bad'); return; }
       state = data || state;
-      toast('Beautiful. See you in the NOW tomorrow 🙏');
+      if (data?.award === 'yes') toast(`+${data.points} points 🎉 Beautiful. See you in the NOW tomorrow 🙏`);
+      else if (data?.award === 'too_fast') toast('Saved 🙏 Watch all 21 stories slowly, then tap again for the points.', 'info');
+      else toast('Beautiful. See you in the NOW tomorrow 🙏');
       go(LAST);
     });
   }

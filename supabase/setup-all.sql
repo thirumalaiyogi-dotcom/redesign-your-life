@@ -105,7 +105,7 @@ create table if not exists public.score_history (
   id          uuid primary key default gen_random_uuid(),
   member_id   uuid not null references public.profiles(id) on delete cascade,
   checkin_id  uuid references public.daily_checkins(id) on delete cascade,
-  kind        text not null check (kind in ('activity','daily_bonus','streak7_bonus','perfect_week_bonus','special_bonus')),
+  kind        text not null check (kind in ('activity','daily_bonus','streak7_bonus','perfect_week_bonus','special_bonus','now_bonus')),
   points      integer not null check (points > 0),           -- ledger holds only earned points; never negative
   score_date  date not null,
   reason      text check (reason is null or char_length(reason) <= 240),
@@ -533,6 +533,20 @@ create table if not exists public.event_registrations (
   unique (event, phone)                                         -- the same number again just updates the details
 );
 create index if not exists event_registrations_event_idx on public.event_registrations(event, created_at);
+
+-- NOW points (Dec 2026): watching NOW fully gives now_points (100) once a day. now_opens keeps when the member
+-- last opened NOW today, so "I was in the NOW" only pays after at least now_min_seconds (60) of watching.
+create table if not exists public.now_opens (
+  member_id uuid not null references public.profiles(id) on delete cascade,
+  day       date not null,
+  opened_at timestamptz not null default now(),
+  primary key (member_id, day)
+);
+create unique index if not exists score_one_now_per_day on public.score_history(member_id, score_date) where kind = 'now_bonus';
+-- databases made before Dec 2026: allow the now_bonus kind
+alter table public.score_history drop constraint if exists score_history_kind_check;
+alter table public.score_history add constraint score_history_kind_check
+  check (kind in ('activity','daily_bonus','streak7_bonus','perfect_week_bonus','special_bonus','now_bonus'));
 
 -- =====================================================================
 -- DEEPAK'S Redesign Your Life — functions.sql  (run after schema.sql)
@@ -1101,7 +1115,7 @@ begin
   if not public.is_super_admin() then raise exception 'Only the super admin can change settings.' using errcode = '42501'; end if;
   select value into v_old from public.app_settings where key = p_key for update;
   if not found then raise exception 'Unknown setting: %', p_key using errcode = 'P0002'; end if;
-  if p_key in ('daily_completion_bonus','streak7_bonus','perfect_week_bonus','streak_min_daily')
+  if p_key in ('daily_completion_bonus','streak7_bonus','perfect_week_bonus','streak_min_daily','now_points','not_done_points')
      and (jsonb_typeof(p_value) <> 'number' or (p_value #>> '{}')::numeric not between 0 and 500) then
     raise exception 'Points must be a number between 0 and 500.' using errcode = '22023';
   end if;
@@ -2468,18 +2482,46 @@ returns jsonb language sql stable security definer set search_path = '' as $$
                     join public.profiles p on p.id = t.member_id
                     where c.slug = 'onlysecret' and c.is_active and t.member_id = auth.uid() and p.is_active),
     'done_today', exists (select 1 from public.now_moments m where m.member_id = auth.uid() and m.day = public.app_today()),
-    'days', (select count(*)::int from public.now_moments m where m.member_id = auth.uid()));
+    'days', (select count(*)::int from public.now_moments m where m.member_id = auth.uid()),
+    'points', public.setting_int('now_points', 100),
+    'got_points_today', exists (select 1 from public.score_history s where s.member_id = auth.uid() and s.kind = 'now_bonus' and s.score_date = public.app_today()));
 $$;
 revoke all on function public.now_state() from public, anon;
 grant execute on function public.now_state() to authenticated;
 
+-- the member opened NOW (start of watching)
+create or replace function public.now_open()
+returns void language plpgsql volatile security definer set search_path = '' as $$
+begin
+  if auth.uid() is null or not (public.now_state() ->> 'open')::boolean then return; end if;
+  insert into public.now_opens(member_id, day, opened_at) values (auth.uid(), public.app_today(), now())
+  on conflict (member_id, day) do update set opened_at = now();
+end $$;
+revoke all on function public.now_open() from public, anon;
+grant execute on function public.now_open() to authenticated;
+
+-- "I was in the NOW": records the day; the first time a day, after watching at least now_min_seconds, gives now_points
 create or replace function public.mark_now()
 returns jsonb language plpgsql volatile security definer set search_path = '' as $$
+declare v_today date := public.app_today(); v_pts int := greatest(public.setting_int('now_points', 100), 0);
+        v_opened timestamptz; v_award text := 'already';
 begin
   if auth.uid() is null then raise exception 'Please log in again.' using errcode = '42501'; end if;
   if not (public.now_state() ->> 'open')::boolean then raise exception 'NOW is not open for you yet.' using errcode = '42501'; end if;
-  insert into public.now_moments(member_id, day) values (auth.uid(), public.app_today()) on conflict do nothing;
-  return public.now_state();
+  insert into public.now_moments(member_id, day) values (auth.uid(), v_today) on conflict do nothing;
+  if v_pts > 0 and not exists (select 1 from public.score_history where member_id = auth.uid() and kind = 'now_bonus' and score_date = v_today) then
+    select opened_at into v_opened from public.now_opens where member_id = auth.uid() and day = v_today;
+    if v_opened is not null and now() - v_opened >= make_interval(secs => public.setting_int('now_min_seconds', 60)) then
+      insert into public.score_history(member_id, kind, points, score_date, reason)
+      values (auth.uid(), 'now_bonus', v_pts, v_today, 'NOW - The One & Only Secret')
+      on conflict do nothing;
+      v_award := 'yes';
+      perform public._evaluate_achievements(auth.uid(), v_today);
+    else
+      v_award := 'too_fast';
+    end if;
+  end if;
+  return public.now_state() || jsonb_build_object('award', v_award);
 end;
 $$;
 revoke all on function public.mark_now() from public, anon;
@@ -2973,6 +3015,10 @@ create policy event_registrations_coach_read on public.event_registrations for s
 revoke all on public.event_registrations from anon, authenticated;
 grant select on public.event_registrations to authenticated;
 
+-- NOW opens: written only by now_open(); nobody reads it directly
+alter table public.now_opens enable row level security;
+revoke all on public.now_opens from anon, authenticated;
+
 -- =====================================================================
 -- DEEPAK'S Redesign Your Life — seed.sql  (run last)
 -- Production reference data only: trackers, the 58 activities with the
@@ -2987,6 +3033,8 @@ insert into public.app_settings(key, value, description) values
   ('perfect_week_bonus',     '50', 'Points when every activity is done every day Mon-Sun'),
   ('streak_min_daily',       '1',  'Ticks needed in a day for it to count toward a streak'),
   ('not_done_points',        '10', 'Points for an honest ✗ Not done (never more than ✓)'),
+  ('now_points',             '100', 'Points for watching NOW fully, once a day'),
+  ('now_min_seconds',        '60', 'NOW must be open at least this long before I was in the NOW gives points'),
   ('open_registrations',     '["secret-1012"]', 'Program registration forms that are open (apply.html?e=<name>)')
 on conflict (key) do nothing;
 

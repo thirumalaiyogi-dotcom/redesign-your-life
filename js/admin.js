@@ -1029,6 +1029,7 @@ const SCORE_KEYS = [
   ['daily_completion_bonus', 'Daily completion bonus', 'Extra points when a member finishes every activity in one day.'],
   ['streak7_bonus', '7-day streak bonus', 'Extra points on every 7th day in a row with at least one tick.'],
   ['perfect_week_bonus', 'Perfect week bonus', 'Extra points on Sunday when every activity was done every day, Monday to Sunday.'],
+  ['now_points', 'NOW points', 'Points once a day when a member watches NOW fully and taps I was in the NOW (needs at least a minute).'],
   ['streak_min_daily', 'Ticks needed for a streak day', 'How many habits a member must tick for the day to count toward a streak.']
 ];
 

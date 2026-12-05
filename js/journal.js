@@ -114,7 +114,7 @@ const timeAgo = (iso) => {
 // ======================= PROGRESS =======================
 const ICON = { wealth: 'gem', conscious: 'brain', karma: 'hand-heart', champion: 'target', couple: 'heart-handshake', mugilan: 'rocket' };
 const KIND = { activity: ['Habit done', 'check-circle-2'], daily_bonus: ['All habits done', 'sparkles'], streak7_bonus: ['7-day streak', 'flame'],
-  perfect_week_bonus: ['Perfect week', 'trophy'], special_bonus: ['Coach bonus', 'gift'] };
+  perfect_week_bonus: ['Perfect week', 'trophy'], special_bonus: ['Coach bonus', 'gift'], now_bonus: ['NOW', 'sparkles'] };
 
 async function renderProgress() {
   const main = $('#main');

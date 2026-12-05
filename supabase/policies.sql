@@ -431,3 +431,7 @@ drop policy if exists event_registrations_coach_read on public.event_registratio
 create policy event_registrations_coach_read on public.event_registrations for select to authenticated using (public.is_admin());
 revoke all on public.event_registrations from anon, authenticated;
 grant select on public.event_registrations to authenticated;
+
+-- NOW opens: written only by now_open(); nobody reads it directly
+alter table public.now_opens enable row level security;
+revoke all on public.now_opens from anon, authenticated;

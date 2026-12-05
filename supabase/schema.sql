@@ -105,7 +105,7 @@ create table if not exists public.score_history (
   id          uuid primary key default gen_random_uuid(),
   member_id   uuid not null references public.profiles(id) on delete cascade,
   checkin_id  uuid references public.daily_checkins(id) on delete cascade,
-  kind        text not null check (kind in ('activity','daily_bonus','streak7_bonus','perfect_week_bonus','special_bonus')),
+  kind        text not null check (kind in ('activity','daily_bonus','streak7_bonus','perfect_week_bonus','special_bonus','now_bonus')),
   points      integer not null check (points > 0),           -- ledger holds only earned points; never negative
   score_date  date not null,
   reason      text check (reason is null or char_length(reason) <= 240),
@@ -533,3 +533,17 @@ create table if not exists public.event_registrations (
   unique (event, phone)                                         -- the same number again just updates the details
 );
 create index if not exists event_registrations_event_idx on public.event_registrations(event, created_at);
+
+-- NOW points (Dec 2026): watching NOW fully gives now_points (100) once a day. now_opens keeps when the member
+-- last opened NOW today, so "I was in the NOW" only pays after at least now_min_seconds (60) of watching.
+create table if not exists public.now_opens (
+  member_id uuid not null references public.profiles(id) on delete cascade,
+  day       date not null,
+  opened_at timestamptz not null default now(),
+  primary key (member_id, day)
+);
+create unique index if not exists score_one_now_per_day on public.score_history(member_id, score_date) where kind = 'now_bonus';
+-- databases made before Dec 2026: allow the now_bonus kind
+alter table public.score_history drop constraint if exists score_history_kind_check;
+alter table public.score_history add constraint score_history_kind_check
+  check (kind in ('activity','daily_bonus','streak7_bonus','perfect_week_bonus','special_bonus','now_bonus'));

@@ -12,6 +12,8 @@ insert into public.app_settings(key, value, description) values
   ('perfect_week_bonus',     '50', 'Points when every activity is done every day Mon-Sun'),
   ('streak_min_daily',       '1',  'Ticks needed in a day for it to count toward a streak'),
   ('not_done_points',        '10', 'Points for an honest ✗ Not done (never more than ✓)'),
+  ('now_points',             '100', 'Points for watching NOW fully, once a day'),
+  ('now_min_seconds',        '60', 'NOW must be open at least this long before I was in the NOW gives points'),
   ('open_registrations',     '["secret-1012"]', 'Program registration forms that are open (apply.html?e=<name>)')
 on conflict (key) do nothing;
 
