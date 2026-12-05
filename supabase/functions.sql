@@ -1988,3 +1988,17 @@ begin
 end $$;
 revoke all on function public.submit_event_registration(text, text, text, text, text, text) from public;
 grant execute on function public.submit_event_registration(text, text, text, text, text, text) to anon, authenticated;
+
+-- COACH: delete one program registration (test entries, mistakes)  (migration ryl_50_registration_delete)
+create or replace function public.admin_delete_registration(p_id uuid)
+returns void language plpgsql security definer set search_path = '' as $$
+declare r public.event_registrations;
+begin
+  if not public.is_admin() then raise exception 'Only coaches can delete registrations.' using errcode = '42501'; end if;
+  delete from public.event_registrations where id = p_id returning * into r;
+  if not found then raise exception 'This registration is already deleted.' using errcode = 'P0002'; end if;
+  perform public._audit('registration.delete', 'event_registrations', p_id::text,
+    jsonb_build_object('event', r.event, 'name', r.full_name, 'phone', r.phone));
+end $$;
+revoke all on function public.admin_delete_registration(uuid) from public, anon;
+grant execute on function public.admin_delete_registration(uuid) to authenticated;

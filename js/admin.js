@@ -261,7 +261,7 @@ async function renderMembers() {
     <div id="jr-list" class="stack" style="gap:8px"></div>
   </section>
   <section class="panel panel-pad stack" style="gap:10px" id="reg-panel" aria-labelledby="reg-h">
-    <b id="reg-h">Program registrations</b><p class="muted" style="font-size:14px">Share the program link. People see the poster and fill Name, City, WhatsApp, Email and timing. Download the list as Excel any time.</p>
+    <div class="row" style="justify-content:space-between;gap:8px;flex-wrap:wrap"><b id="reg-h">Program registrations</b><a class="btn btn-gold btn-sm" href="${app('admin/registrations.html')}">${icon('users')}See everyone</a></div><p class="muted" style="font-size:14px">Share the program link. People see the poster and fill Name, City, WhatsApp, Email and timing. Download the list as Excel any time.</p>
     <div id="reg-list" class="stack" style="gap:8px"></div>
   </section>
   <section class="panel panel-pad stack" style="gap:10px" id="fam-panel" aria-labelledby="fam-h">
@@ -1199,17 +1199,84 @@ async function loadJournals(date) {
     : `<div class="empty-state"><span class="ic">${icon('notebook-pen')}</span><b>No shared journals for this day</b><span>Members choose whether to share each entry.</span></div>`;
 }
 
+// ---------------- REGISTRATIONS PAGE (admin/registrations.html) ----------------
+// Everyone who filled a program form (apply.html, e.g. /secret): search, filter by timing, call/WhatsApp, delete test entries, Excel.
+async function renderRegistrations() {
+  const main = $('#main');
+  const keys = Object.keys(FORMS || {});
+  let cur = keys[0], rows = [], q = '', tf = 'all';
+  main.innerHTML = `<div class="admin-head"><div><span class="eyebrow">Program forms</span><h1>Registrations</h1></div></div>
+    ${keys.length > 1 ? `<div class="chips" role="group" aria-label="Program">${keys.map((k, i) => `<button class="chip" data-prog="${esc(k)}" aria-pressed="${i ? 'false' : 'true'}">${esc(FORMS[k].title)}</button>`).join('')}</div>` : ''}
+    <section class="panel panel-pad stack" style="gap:10px" id="rg-top"></section>
+    <div class="tools"><div class="chips" role="group" aria-label="Timing" id="rg-chips"></div>
+      <label class="search">${icon('search')}<input id="rg-q" type="search" placeholder="Search name, city, phone or email" aria-label="Search registrations"></label></div>
+    <div id="rg-list"><div class="skeleton" style="height:76px"></div></div>`;
+  const digits = (p) => String(p || '').replace(/[^0-9]/g, '');
+  const when = (iso) => new Date(iso).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' });
+
+  function draw() {
+    const F = FORMS[cur], url = regLink(cur), times = F.timings || [];
+    $('#rg-top').innerHTML = `<div><b style="font-size:17px">${esc(F.title)}</b>
+        <div class="rg-stats"><span><b>${rows.length}</b> registered</span>${times.length > 1 ? times.map((t) => `<span>${esc(t)}: <b>${rows.filter((r) => r.timing === t).length}</b></span>`).join('') : ''}</div></div>
+      <code class="rg-url">${esc(url)}</code>
+      <div class="rg-btns"><button class="btn btn-gold btn-sm" id="rg-xlsx">${icon('file-chart-column')}Download Excel</button>
+        <button class="btn btn-ghost btn-sm" id="rg-copy">${icon('copy')}Copy link</button>
+        <a class="btn btn-ghost btn-sm" target="_blank" rel="noopener" href="${esc(url)}">${icon('eye')}Open form</a></div>`;
+    $('#rg-chips').innerHTML = times.length > 1 ? [['all', 'All', rows.length], ...times.map((t) => [t, t, rows.filter((r) => r.timing === t).length])].map(([v, l, c]) =>
+      `<button class="chip" data-tf="${esc(v)}" aria-pressed="${tf === v}">${esc(l)}<span class="c">${c}</span></button>`).join('') : '';
+    const needle = q.trim().toLowerCase();
+    const shown = rows.filter((r) => (tf === 'all' || r.timing === tf) &&
+      (!needle || [r.full_name, r.city, r.phone, r.email].some((v) => String(v || '').toLowerCase().includes(needle)) || (digits(needle) && digits(r.phone).includes(digits(needle)))));
+    $('#rg-list').innerHTML = shown.length ? `<div class="stack" style="gap:8px">${shown.map((r) => {
+      const n = rows.length - rows.indexOf(r);
+      return `<div class="panel rg-card">
+        <div class="rg-head"><div style="min-width:0"><b>${n}. ${esc(r.full_name)}</b><div class="muted" style="font-size:13px">${esc([r.city, r.timing].filter(Boolean).join(' · '))}</div></div>
+          <button class="iconbtn" data-rg-del="${r.id}" aria-label="Delete ${esc(r.full_name)}" title="Delete">${icon('x')}</button></div>
+        <div style="font-size:14px;word-break:break-all">${esc(r.phone)}${r.email ? `<br><span class="muted">${esc(r.email)}</span>` : ''}</div>
+        <div class="rg-foot"><a class="btn btn-ghost btn-sm" href="https://wa.me/${digits(r.phone)}" target="_blank" rel="noopener">${icon('message-square')}WhatsApp</a>
+          <a class="btn btn-ghost btn-sm" href="tel:${esc(r.phone)}">${icon('phone')}Call</a>
+          <small class="muted">${esc(when(r.created_at))}</small></div></div>`;
+    }).join('')}</div>`
+      : `<div class="panel empty-state"><span class="ic">${icon('user-plus')}</span><b>${rows.length ? 'No one matches' : 'No registrations yet'}</b><span>${rows.length ? 'Try another search.' : 'Share the form link. New registrations show up here.'}</span></div>`;
+  }
+  async function load() {
+    const { data, error } = await supabase.from('event_registrations').select('id, full_name, city, phone, email, timing, created_at').eq('event', cur).order('created_at', { ascending: false });
+    if (error) return errorPanel($('#rg-list'), error, load);
+    rows = data || []; draw();
+  }
+  main.addEventListener('click', async (e) => {
+    const pg = e.target.closest('[data-prog]');
+    if (pg) { cur = pg.dataset.prog; tf = 'all'; $$('[data-prog]').forEach((b) => b.setAttribute('aria-pressed', b === pg)); return load(); }
+    const c = e.target.closest('[data-tf]'); if (c) { tf = c.dataset.tf; return draw(); }
+    if (e.target.closest('#rg-copy')) { const u = regLink(cur); try { await navigator.clipboard.writeText(u); toast('Link copied'); } catch { toast(u, 'info'); } return; }
+    const x = e.target.closest('#rg-xlsx'); if (x) return withBusy(x, 'Preparing…', () => downloadRegExcel(cur));
+    const d = e.target.closest('[data-rg-del]');
+    if (d) {
+      const r = rows.find((y) => y.id === d.dataset.rgDel); if (!r) return;
+      if (!(await confirmDialog({ title: `Delete ${r.full_name}?`, body: `${r.phone}${r.city ? ' · ' + r.city : ''}. Use this for test entries. It cannot be undone.`, confirmLabel: 'Delete', danger: true }))) return;
+      const { error } = await supabase.rpc('admin_delete_registration', { p_id: r.id });
+      if (error) return toast(friendlyError(error), 'bad');
+      rows = rows.filter((y) => y.id !== r.id); draw(); toast(`${r.full_name} deleted`);
+    }
+  });
+  $('#rg-q').addEventListener('input', (e) => { q = e.target.value; draw(); });
+  await load();
+  // new registrations appear without a refresh while the page is open
+  setInterval(() => { if (document.visibilityState === 'visible') load(); }, 30000);
+}
+
 // ---------------- boot ----------------
 (async () => {
   try {
     me = await requireRole(['admin', 'super_admin']);
-    chrome({ 'admin-batches': 'batches', 'admin-sessions': 'sessions', 'admin-member': 'checkins', 'admin-members': 'members', 'admin-checkins': 'checkins', 'admin-activities': 'activities', 'admin-settings': 'settings', 'admin-reports': 'reports' }[page] || 'dashboard');
+    chrome({ 'admin-batches': 'batches', 'admin-sessions': 'sessions', 'admin-member': 'checkins', 'admin-members': 'members', 'admin-checkins': 'checkins', 'admin-activities': 'activities', 'admin-settings': 'settings', 'admin-reports': 'reports', 'admin-registrations': 'registrations' }[page] || 'dashboard');
     if (page === 'admin-dashboard') await renderOverview();
     if (page === 'admin-members') await renderMembers();
     if (page === 'admin-checkins') await renderCheckins();
     if (page === 'admin-activities') await renderActivities();
     if (page === 'admin-settings') await renderSettings();
     if (page === 'admin-reports') await renderReports();
+    if (page === 'admin-registrations') await renderRegistrations();
     if (page === 'admin-member') await renderMember();
     if (page === 'admin-sessions') await renderSessions();
     if (page === 'admin-batches') await renderBatches(me);

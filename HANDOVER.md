@@ -201,3 +201,4 @@ All of Deepak's details live in one file: **`js/site-content.js`** (on GitHub: o
 - Coach: Admin → Members → **Program registrations**: count, count per timing, copy/share link, **Download Excel**.
 - The app's Home "Coming up" shows the Secret masterclass with a Register button and the poster pops up once per app open until 10 Dec.
 - WhatsApp link preview image: assets/events/secret-1012-og.jpg.
+- Coach page **admin/registrations.html** (menu: Registrations): everyone who registered, newest first, count per timing, search, timing filter, WhatsApp/Call buttons, Excel download, and an ✕ to delete one entry (test entries). Delete goes through `admin_delete_registration()` (migration `ryl_50_registration_delete`, coaches only, written to the audit log). The list refreshes every 30 seconds while open.

@@ -153,6 +153,7 @@ export function adminNav(current) {
     [app('admin/dashboard.html'), 'layout-dashboard', 'Overview', 'dashboard'],
     [app('admin/checkins.html'), 'check-check', 'Check-ins', 'checkins'],
     [app('admin/members.html'), 'users', 'Members', 'members'],
+    [app('admin/registrations.html'), 'user-plus', 'Registrations', 'registrations'],
     [app('admin/batches.html'), 'calendar', 'Batches', 'batches'],
     [app('admin/sessions.html'), 'book-open', 'Sessions', 'sessions'],
     [app('admin/activities.html'), 'list-checks', 'Activities', 'activities'],

@@ -352,3 +352,14 @@ details.j-entry { border-top: 1px solid var(--c-border); }
 .rep-ctl { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 4px 0 12px; }
 .rep-ctl select { min-height: 38px; padding: 6px 10px; border-radius: 10px; border: 1px solid var(--c-border); background: var(--c-surface); color: var(--c-text); font: inherit; font-size: 13.5px; max-width: 100%; }
 .rep-text { white-space: pre-wrap; word-break: break-word; font: 13.5px/1.55 var(--f-body, system-ui), sans-serif; background: var(--c-sunken); border: 1px solid var(--c-border); border-radius: 14px; padding: 14px; margin: 0 0 12px; max-height: 360px; overflow: auto; user-select: text; }
+
+/* Registrations page (admin/registrations.html) */
+.rg-stats { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 13.5px; color: var(--c-muted); margin-top: 4px; }
+.rg-stats b { color: var(--c-text); }
+.rg-url { display: block; word-break: break-all; font-size: 13px; padding: 8px 10px; border-radius: 10px; background: var(--c-sunken); }
+.rg-btns { display: flex; flex-wrap: wrap; gap: 8px; }
+.rg-card { padding: 12px 14px; display: grid; gap: 8px; }
+.rg-head { display: flex; justify-content: space-between; gap: 8px; align-items: flex-start; }
+.rg-head .iconbtn { flex: 0 0 auto; }
+.rg-foot { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.rg-foot small { margin-left: auto; }
