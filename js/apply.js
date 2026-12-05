@@ -60,9 +60,25 @@ root.innerHTML = `
 // poster dots follow the swipe
 const strip = $('#posters'), dots = [...root.querySelectorAll('.ap-dots i')];
 strip?.addEventListener('scroll', () => {
-  const i = Math.round(strip.scrollLeft / strip.clientWidth);
+  const step = strip.children[1] ? strip.children[1].offsetLeft - strip.children[0].offsetLeft : strip.clientWidth;
+  const i = Math.round(strip.scrollLeft / step);
   dots.forEach((d, n) => d.classList.toggle('on', n === i));
 }, { passive: true });
+
+// posters slide by themselves every 3.5 s and go back to the first after the last;
+// a touch stops it for 8 s so people can look at one poster
+if (strip && F.posters.length > 1) {
+  let hold = 0;
+  const pause = () => { hold = Date.now() + 8000; };
+  ['touchstart', 'pointerdown', 'wheel', 'keydown'].forEach((ev) => strip.addEventListener(ev, pause, { passive: true }));
+  const smooth = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  setInterval(() => {
+    if (Date.now() < hold || document.visibilityState !== 'visible') return;
+    const step = strip.children[1].offsetLeft - strip.children[0].offsetLeft;
+    const next = (Math.round(strip.scrollLeft / step) + 1) % F.posters.length;
+    strip.scrollTo({ left: next * step, behavior: smooth ? 'smooth' : 'auto' });
+  }, 3500);
+}
 
 const shareText = `*${F.title.toUpperCase()}*\n${F.tag}\n${F.facts.map(([e, t]) => `${e} ${t.replace(/<[^>]+>/g, '')}`).join('\n')}\n\nRegister here 👇\n${link}`;
 $('#ap-share').href = `https://wa.me/?text=${encodeURIComponent(shareText)}`;
