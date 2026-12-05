@@ -138,7 +138,7 @@ footer { border-top: 1px solid var(--c-border); padding-block: 28px calc(28px + 
 @media (max-width: 360px) { .hero .top-act .btn { padding-inline: 10px; } }
 
 /* =====================================================================
-   Coach content (Deepak) — hero portrait, workshop, coach section,
+   Coach content (DEEPAK) — hero portrait, workshop, coach section,
    awards, testimonials, community, footer contacts
    ===================================================================== */
 #workshop-slot:empty, #coach-sec:empty, #voices:empty, #community:empty { display: none; }

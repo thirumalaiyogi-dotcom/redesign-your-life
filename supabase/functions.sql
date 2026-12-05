@@ -1,5 +1,5 @@
 -- =====================================================================
--- Deepak's Redesign Your Life — functions.sql  (run after schema.sql)
+-- DEEPAK'S Redesign Your Life — functions.sql  (run after schema.sql)
 -- Every SECURITY DEFINER function pins search_path = '' and qualifies
 -- every object, and each one checks the caller's role itself.
 -- =====================================================================

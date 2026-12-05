@@ -1,5 +1,5 @@
 -- =====================================================================
--- Deepak's Redesign Your Life — policies.sql  (run after functions.sql)
+-- DEEPAK'S Redesign Your Life — policies.sql  (run after functions.sql)
 -- Row Level Security on every table + column-level grants.
 -- Members never write check-ins or scores directly: only through
 -- mark_activity() and the admin_* functions.

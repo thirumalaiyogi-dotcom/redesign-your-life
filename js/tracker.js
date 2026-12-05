@@ -447,7 +447,7 @@ async function renderDetail() {
       <span>Pick one of your trackers.</span><a class="btn btn-gold btn-sm" href="${app('member/trackers.html')}">See all trackers</a></div>`;
     return;
   }
-  document.title = `${cat.name} · Deepak's 10X Life`;
+  document.title = `${cat.name} · DEEPAK'S 10X Life`;
   const { data, error } = await supabase.from('activities').select('id, number, default_name, description, image_path, icon, points')
     .eq('category_id', cat.id).eq('is_active', true).order('number');
   if (error) return errorPanel(main, error, renderDetail);
@@ -473,7 +473,7 @@ async function renderDetail() {
     </header>
     <nav class="t-switch" aria-label="Trackers">${cats.map((c) => `<a href="${app('member/tracker-detail.html?t=' + encodeURIComponent(c.slug))}" ${c.slug === cat.slug ? 'aria-current="page"' : ''} style="--tc:${tColor(c.slug)}"><i></i>${esc(c.name)}</a>`).join('')}</nav>
     <button class="card t-notes" id="t-notes" type="button"><span class="tn-ic">${icon('book-open')}</span>
-      <span class="tn-tx"><b>${KEYNOTES[cat.slug] ? 'Key notes · Audio · Ask' : 'Notes · Audio · Ask'}</b><small id="tn-sub">${KEYNOTES[cat.slug] ? "Deepak sir's full key notes, your real-life notes and questions" : `Coach's notes for all ${acts.length} habits, your real-life notes and questions`}</small></span>
+      <span class="tn-tx"><b>${KEYNOTES[cat.slug] ? 'Key notes · Audio · Ask' : 'Notes · Audio · Ask'}</b><small id="tn-sub">${KEYNOTES[cat.slug] ? "DEEPAK sir's full key notes, your real-life notes and questions" : `Coach's notes for all ${acts.length} habits, your real-life notes and questions`}</small></span>
       <i class="dot" id="tn-dot" hidden aria-label="Coach added notes"></i>${icon('chevron-right')}</button>
     <div class="today-bar" id="today-bar"></div>
     <div id="t-energy"></div>

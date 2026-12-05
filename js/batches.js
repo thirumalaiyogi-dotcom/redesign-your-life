@@ -78,7 +78,7 @@ export function loginMessage(name, email, pw) {
 }
 // one message for the whole WhatsApp group: everyone with a Gmail just taps "Continue with Google"
 export function groupMessage() {
-  return `Deepak's 10X Life app ready 🙏\n\nLink: ${shareLink('login.html')}\n\n"Continue with Google" click panni, coach kitta kudutha Gmail select pannunga. Udane ulla poidalam.\n\nGmail illathavangalukku email, password thaniya anuppurom.\nPhone la open panni "Add to Home screen" pannina app maari use pannalam.`;
+  return `DEEPAK'S 10X Life app ready 🙏\n\nLink: ${shareLink('login.html')}\n\n"Continue with Google" click panni, coach kitta kudutha Gmail select pannunga. Udane ulla poidalam.\n\nGmail illathavangalukku email, password thaniya anuppurom.\nPhone la open panni "Add to Home screen" pannina app maari use pannalam.`;
 }
 
 const B = { tab: 'batches', programs: [], steps: [], stepTrackers: [], batches: [], done: [], trackers: [], habits: [], open: null, prog: null, trk: null, added: [], signup: null };

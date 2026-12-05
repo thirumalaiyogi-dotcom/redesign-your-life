@@ -1,5 +1,5 @@
 // Coach's full key notes for a tracker, shown at the top of Notes → Learn (point.js).
-// The tick lines are short; everything Deepak sir wrote stays here to open and read.
+// The tick lines are short; everything DEEPAK sir wrote stays here to open and read.
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 export const KEYNOTES = {

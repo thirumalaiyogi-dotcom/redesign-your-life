@@ -1,4 +1,4 @@
-// NOW — The One & Only Secret (Deepak's 21 lines). Not a habit tracker: no ticks, no points, not in the
+// NOW — The One & Only Secret (DEEPAK'S 21 lines). Not a habit tracker: no ticks, no points, not in the
 // daily totals. Home and Track show a red wax seal first; tapping it breaks the seal and plays the 21 lines
 // as full-screen stories. At the end the member can press "I was in the NOW today" (private, no points).
 // Open / closed comes from the server (now_state): the coach opens the 'onlysecret' tracker per batch.
@@ -69,7 +69,7 @@ export async function mountNow(root) {
     root.dataset.wired = '1';
     root.addEventListener('click', (e) => {
       if (!e.target.closest('[data-now]')) return;
-      if (!state.open) return toast('NOW opens soon. Deepak sir will open it for you.', 'info');
+      if (!state.open) return toast('NOW opens soon. DEEPAK sir will open it for you.', 'info');
       openNow(() => { root.innerHTML = nowCardHTML(state); });
     });
   }

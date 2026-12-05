@@ -32,7 +32,7 @@ const movement = (n, hasPrev) => n === undefined ? '' : !hasPrev ? '<span class=
   : n > 0 ? `<span class="mv up">${icon('arrow-up')}${n}</span>` : n < 0 ? `<span class="mv down">${icon('arrow-down')}${-n}</span>` : '<span class="mv same">–</span>';
 
 function scopeHTML() {
-  // Members always see everyone (Deepak sir: newcomers should see the top people and want to be like them).
+  // Members always see everyone (DEEPAK sir: newcomers should see the top people and want to be like them).
   // Only coaches can look at one batch.
   if (!isAdminPage || !batches.length) return '';
   const b = batches.find((x) => x.id === batchId) || batches[0];

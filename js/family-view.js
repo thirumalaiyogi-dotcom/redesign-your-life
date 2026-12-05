@@ -18,7 +18,7 @@ function errorPanel(err, retry) {
 }
 
 const familyLink = () => S.fam?.token ? shareLink(`family.html#${S.fam.token}`) : '';
-const inviteText = () => `*${S.fam.name}* · Deepak's 10X Life 🙏\n\nIndha link open panni unga peyar type pannunga (first time mattum). Adutha thadava unga peyar mela tap panna podhum:\n${familyLink()}`;
+const inviteText = () => `*${S.fam.name}* · DEEPAK'S 10X Life 🙏\n\nIndha link open panni unga peyar type pannunga (first time mattum). Adutha thadava unga peyar mela tap panna podhum:\n${familyLink()}`;
 
 async function render() {
   const main = $('#main');

@@ -1,6 +1,6 @@
 // Coach "Daily report": a ready-to-paste WhatsApp message built from real data (admin_daily_report):
 // who never logged in, who has not ticked today, who has not opened the app for 3+ days, time in the app,
-// and today's top members. Two versions: one for Deepak sir (full detail) and one for the batch group (friendly).
+// and today's top members. Two versions: one for DEEPAK sir (full detail) and one for the batch group (friendly).
 import { shareLink, supabase, app } from './supabase.js';
 import { friendlyError } from './auth.js';
 import { $, icon, esc, toast } from './ui.js';
@@ -30,7 +30,7 @@ function coachText() {
   const time = rows.reduce((a, r) => a + r.app_seconds, 0), used = rows.filter((r) => r.app_seconds >= 30).length;
   const top = [...ticked].sort((a, b) => b.points - a.points || b.done - a.done).slice(0, 5);
   const L = [];
-  L.push(`*Deepak's 10X Life – Daily report*${R.batch ? ` (${R.batch})` : ''}`);
+  L.push(`*DEEPAK'S 10X Life – Daily report*${R.batch ? ` (${R.batch})` : ''}`);
   L.push(`📅 ${longDate(R.day)}${isToday ? ` · till ${nowTime()}` : ''}`);
   L.push('');
   L.push(`👥 Members: ${rows.length}`);
@@ -64,7 +64,7 @@ function groupText() {
   const waiting = rows.filter((r) => r.done === 0 && !r.never_logged_in);
   const never = rows.filter((r) => r.never_logged_in);
   const L = [];
-  L.push(`*Deepak's 10X Life – ${isToday ? "Today's" : longDate(R.day)} board* 🔥${R.batch ? `\n${R.batch}` : ''}`);
+  L.push(`*DEEPAK'S 10X Life – ${isToday ? "Today's" : longDate(R.day)} board* 🔥${R.batch ? `\n${R.batch}` : ''}`);
   L.push('');
   if (ticked.length) {
     L.push(`👏 *Great going (${ticked.length})*`);
@@ -122,7 +122,7 @@ export async function reportCard(root) {
     <div class="panel-h"><h3 id="rep-h">${icon('file-chart-column')}Daily report</h3><small class="muted">Copy and paste in WhatsApp</small></div>
     <div class="rep-ctl">
       <div class="seg" role="tablist" aria-label="Report for">
-        <button type="button" role="tab" data-who="coach" aria-selected="true">For Deepak sir</button>
+        <button type="button" role="tab" data-who="coach" aria-selected="true">For DEEPAK sir</button>
         <button type="button" role="tab" data-who="group" aria-selected="false">For the group</button></div>
       <select id="rep-day" aria-label="Day"><option value="0">Today</option><option value="-1">Yesterday</option></select>
       <select id="rep-batch" aria-label="Batch"><option value="">All batches</option></select>

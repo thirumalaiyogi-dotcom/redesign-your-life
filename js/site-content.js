@@ -1,23 +1,23 @@
 // =====================================================================
-// Coach & program content — the ONE place to edit Deepak's details.
+// Coach & program content — the ONE place to edit DEEPAK'S details.
 // Used by the landing page, the sign-in screens, Home and Profile.
 // After editing, push to GitHub; the site updates in 1–2 minutes.
 // =====================================================================
 
 // Landing page (index.html) on/off.
 //   false → the site opens straight on the login screen; program/coach details are hidden.
-//   true  → the full landing page with Deepak's details comes back. Nothing else to change.
+//   true  → the full landing page with DEEPAK'S details comes back. Nothing else to change.
 export const LANDING_PAGE = false;
 
 export const COACH = {
-  name: 'Deepak Rajkumar',
+  name: 'DEEPAK Rajkumar',
   title: 'Certified EFT Tapping Specialist',
   org: 'SKSCA Billionaire Research Foundation',
   photo: 'assets/coach/deepak-portrait.webp',
   face: 'assets/coach/deepak-face.webp',
   tagline_ta: 'சிந்தனையை மாற்று, வாழ்க்கையை மாற்று.',
   tagline_en: 'Transform your thinking. Transform your life.',
-  intro: 'Deepak helps people stop overthinking, laziness, procrastination and stress, scientifically, with simple tools you can use every day.',
+  intro: 'DEEPAK helps people stop overthinking, laziness, procrastination and stress, scientifically, with simple tools you can use every day.',
   successStories: '8872+',
   pillars: [
     ['crown', 'Millionaire Mindset', 'Think and act like the person you want to become.'],
@@ -38,7 +38,7 @@ export const CONTACT = {
   whatsapp: '919566664565'          // country code + number, no "+"
 };
 
-// What members said (shared by Deepak; shown on the landing page).
+// What members said (shared by DEEPAK; shown on the landing page).
 export const TESTIMONIALS = [
   ['Bala', 'assets/coach/t-bala.webp', 'Scientific approach is amazing… I broke all my limitations in just 7 days!'],
   ['Ponraj', 'assets/coach/t-ponraj.webp', 'You helped me to identify what has been stopping me all these years.'],
@@ -92,9 +92,9 @@ export const workshopDate = () => new Date(WORKSHOP.start + 'T00:00:00Z').toLoca
 // app setting open_registrations, or the form says it is closed. Coaches download the list in Admin → Members.
 export const FORMS = {
   'secret-1012': {
-    title: "Deepak's The One & Only Secret",
+    title: "DEEPAK'S The One & Only Secret",
     tag: 'Your Search for 10X Growth Ends here!',
-    posters: ['assets/events/secret-1012-1.webp', 'assets/events/secret-1012-2.webp', 'assets/events/secret-1012-3.webp'],
+    posters: ['assets/events/secret-1012-0.webp', 'assets/events/secret-1012-2.webp', 'assets/events/secret-1012-1.webp', 'assets/events/secret-1012-3.webp'],
     facts: [
       ['👨🏻‍💻', 'Zoom Online Workshop'],
       ['🗓️', '10 Dec 2026 · Thursday'],

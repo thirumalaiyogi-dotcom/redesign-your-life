@@ -44,7 +44,6 @@ root.innerHTML = `
         ${F.timings.map((t, i) => `<label class="ap-opt"><input type="radio" name="f-time" value="${esc(t)}"${i ? '' : ' checked'}><span>${esc(t)}</span></label>`).join('')}
         <span class="err" aria-live="polite"></span></fieldset>` : ''}
       <button class="btn btn-gold btn-block ap-go" type="submit" id="ap-btn">Register now</button>
-      <p class="ap-small">Your details go only to Deepak's team, for this program.</p>
     </form>
     <section id="ap-done" class="ap-done" hidden>
       <div class="ap-tick" aria-hidden="true">✓</div>

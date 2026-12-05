@@ -1,5 +1,5 @@
 -- =====================================================================
--- Deepak's Redesign Your Life — schema.sql
+-- DEEPAK'S Redesign Your Life — schema.sql
 -- Run order: schema.sql → functions.sql → policies.sql → seed.sql
 --
 -- Scoring model (agreed with client, Nov 2026):

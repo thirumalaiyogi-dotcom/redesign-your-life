@@ -119,7 +119,7 @@ const mins = (sec) => { const m = Math.floor((sec || 0) / 60); return m < 60 ? `
 const idleDue = (p) => timeKnown && p.role === 'member' && p.is_active && (!p.time?.last_at || Date.now() - new Date(p.time.last_at) > 3 * 864e5);
 // app installed + notifications on? (only for members; coach calls the ones still to do)
 const setupDue = (p) => setupKnown && p.role === 'member' && p.is_active && (!p.app_installed || !p.phones);
-const setupText = (p) => `Hi ${String(p.full_name || '').split(' ')[0]}, Deepak's 10X Life app la ${!p.app_installed ? 'app install' : ''}${!p.app_installed && !p.phones ? ' um ' : ''}${!p.phones ? 'notifications on' : ''} pannala nu kaatudhu. Indha guide la padam oda step by step irukku:\n${shareLink('guide.html#install')}\n\nApp open panna Home la "Finish setting up" card varum, adhula Install, Allow tap pannunga. Doubt na call pannunga 🙏`;
+const setupText = (p) => `Hi ${String(p.full_name || '').split(' ')[0]}, DEEPAK'S 10X Life app la ${!p.app_installed ? 'app install' : ''}${!p.app_installed && !p.phones ? ' um ' : ''}${!p.phones ? 'notifications on' : ''} pannala nu kaatudhu. Indha guide la padam oda step by step irukku:\n${shareLink('guide.html#install')}\n\nApp open panna Home la "Finish setting up" card varum, adhula Install, Allow tap pannunga. Doubt na call pannunga 🙏`;
 async function loadPeople() {
   const [ppl, cats, asg, mem, setup, tm] = await Promise.all([
     supabase.rpc('admin_list_people'),
@@ -527,7 +527,7 @@ function sentDialog(a) {
 // ---------------- FAMILY LINKS (family.html) ----------------
 let families = [];
 const familyLink = (f) => shareLink(`family.html#${f.token}`);
-const familyText = (f) => `*${f.name}* · Deepak's 10X Life 🙏\n\nIndha link-a open panni unga peyar type pannunga (first time mattum). Adutha thadava unga peyar mela tap panna podhum, app open aagidum.\n${familyLink(f)}\n\nPhone la "Add to Home screen" pannina app maari use pannalam.`;
+const familyText = (f) => `*${f.name}* · DEEPAK'S 10X Life 🙏\n\nIndha link-a open panni unga peyar type pannunga (first time mattum). Adutha thadava unga peyar mela tap panna podhum, app open aagidum.\n${familyLink(f)}\n\nPhone la "Add to Home screen" pannina app maari use pannalam.`;
 async function loadFamilies() {
   const box = $('#fam-list'); if (!box) return;
   const { data, error } = await supabase.from('families')

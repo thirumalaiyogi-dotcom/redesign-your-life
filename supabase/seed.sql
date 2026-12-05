@@ -1,5 +1,5 @@
 -- =====================================================================
--- Deepak's Redesign Your Life — seed.sql  (run last)
+-- DEEPAK'S Redesign Your Life — seed.sql  (run last)
 -- Production reference data only: trackers, the 58 activities with the
 -- client's original names, badges and point settings.
 -- No members or scores are seeded. Safe to run more than once.
@@ -104,14 +104,14 @@ on conflict (code) do update set name = excluded.name, description = excluded.de
 
 -- ---------------------------------------------------------------------
 -- Assigned trackers (Nov 2026): only members the coach picks see these.
--- Names are Deepak's wording from his tracker posters. No pictures yet:
+-- Names are DEEPAK'S wording from his tracker posters. No pictures yet:
 -- the coach can add them in Coach console → Activities.
 -- ---------------------------------------------------------------------
 insert into public.tracker_categories(slug, name, tagline, color, icon, sort_order, audience) values
   ('couple', 'Conscious Couple', 'Husband & Wife Relationship Tracker', '#d9465f', 'heart-handshake', 5, 'assigned'),
   ('mugilan', 'Mugilan''s Habits', 'Get 1% Better Everyday', '#7a5cd6', 'rocket', 6, 'assigned'),
   ('nithilla', 'Nithilla''s Habits', 'Get 1% Better Everyday', '#d6559a', 'flower-2', 7, 'assigned'),
-  ('secret', 'The Secret - 16 Basics', 'Deepak''s Science & Psychology of 10X', '#9b4dca', 'sparkles', 8, 'assigned')
+  ('secret', 'The Secret - 16 Basics', 'DEEPAK''S Science & Psychology of 10X', '#9b4dca', 'sparkles', 8, 'assigned')
 on conflict (slug) do nothing;
 
 insert into public.activities(category_id, number, default_name, description, icon, image_path, points)
@@ -212,7 +212,7 @@ from public.tracker_categories c where c.id = a.category_id and c.slug = 'nithil
 update public.activities a set image_path = 'secret-' || lpad(a.number::text, 2, '0') || '.webp'
 from public.tracker_categories c where c.id = a.category_id and c.slug = 'secret' and a.image_path is null;
 
--- 16 Manifestation Techniques (Nov 2026): Deepak's poster wording; pictures cut from his poster
+-- 16 Manifestation Techniques (Nov 2026): DEEPAK'S poster wording; pictures cut from his poster
 insert into public.tracker_categories(slug, name, tagline, color, icon, sort_order, audience, show_locked) values
   ('manifest', 'Manifestation - 16 Techniques', 'Transform your Thinking, Transform your Life!', '#e07b24', 'target', 11, 'assigned', true)
 on conflict (slug) do nothing;
@@ -260,8 +260,8 @@ insert into public.tracker_categories(slug, name, tagline, color, icon, sort_ord
   ('onlysecret', 'The One & Only Secret - NOW', 'Live the Moment. Be Happy Always.', '#c0262b', 'sparkles', 0, 'assigned', true)
 on conflict (slug) do nothing;
 
--- CTC - Corporate Theri Champions (Deepak's 2-day upskill retreat, Nov 2026): 33 short lines to revise and tick
--- for 21 days ("1 minute every day"); 21 lines at first, split into 33 on 4 Dec 2026 (Deepak sir's OK).
+-- CTC - Corporate Theri Champions (DEEPAK'S 2-day upskill retreat, Nov 2026): 33 short lines to revise and tick
+-- for 21 days ("1 minute every day"); 21 lines at first, split into 33 on 4 Dec 2026 (DEEPAK sir's OK).
 -- Full key notes are in js/keynotes.js (Notes → Learn). Locked until the coach opens it.
 insert into public.tracker_categories(slug, name, tagline, color, icon, sort_order, audience, show_locked) values
   ('ctc', 'CTC - Corporate Theri Champions', 'Summa Therika Vidalaamaa? 1 minute every day for 21 days.', '#d4a017', 'trophy', 13, 'assigned', true)

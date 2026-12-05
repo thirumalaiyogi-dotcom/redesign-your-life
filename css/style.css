@@ -242,7 +242,7 @@ html.boot-hold body .boot { opacity: 1; visibility: visible; transition: none; }
 .or-line { display: flex; align-items: center; gap: 10px; color: var(--c-muted); font-size: 12.5px; }
 .or-line::before, .or-line::after { content: ""; flex: 1; height: 1px; background: var(--c-border); }
 
-/* 10X logo (Deepak's artwork) in the header crest */
+/* 10X logo (DEEPAK'S artwork) in the header crest */
 a.brand .crest { width: 42px; height: 42px; background: url("../assets/icons/logo-96-2.png") center / cover no-repeat; box-shadow: 0 2px 8px rgba(0, 0, 0, .18); border: none; border-radius: 50%; }
 a.brand .crest .icon { visibility: hidden; }
 button.link { background: none; border: 0; padding: 0; font: inherit; font-weight: 650; color: var(--c-primary); cursor: pointer; }
