@@ -147,7 +147,7 @@ function cardHTML(a) {
 
 function todayBar() {
   const done = acts.filter((a) => rows.get(`${a.id}|${today}`)?.status === 'done' && !rows.get(`${a.id}|${today}`)?.voided_at).length;
-  const pts = acts.reduce((s, a) => { const r = rows.get(`${a.id}|${today}`); return s + (r?.status === 'done' && !r.voided_at ? a.points : 0); }, 0);
+  const pts = acts.reduce((s, a) => { const r = rows.get(`${a.id}|${today}`); if (!r || r.voided_at) return s; return s + (r.status === 'done' ? a.points : r.status === 'not_done' ? notDonePts(a) : 0); }, 0);
   const pct = acts.length ? Math.round(100 * done / acts.length) : 0;
   return `${ringHTML(pct, { size: 44, stroke: 5, mid: `${pct}%` })}<div class="txt"><span><b>${done}</b>/${acts.length} done today</span>
       <div class="progress"><i style="width:${pct}%"></i></div></div>
