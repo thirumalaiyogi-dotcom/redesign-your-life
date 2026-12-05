@@ -27,6 +27,7 @@ export function openEvent(e) {
     <button class="ev-x" type="button" data-close aria-label="Close">${icon('x')}</button>
     ${e.poster ? `<img src="${esc(app(e.poster))}" alt="${esc(e.title)}">` : `<div class="ev-noposter"><img src="${esc(app(COACH.face))}" alt=""><b>${esc(e.title)}</b><span>${esc(e.sub)}</span></div>`}
     <div class="ev-act">${e.soon ? `<p><b>Coming soon.</b> Dates will be shared in your group.</p>` : ''}
+      ${e.link && !e.soon ? `<a class="btn btn-gold btn-block" href="${esc(app(e.link))}">${esc(e.cta || 'Register now')}</a>` : ''}
       ${e.whatsappText && !e.soon ? `<a class="btn btn-wa btn-block" href="${esc(waLink(e.whatsappText))}" target="_blank" rel="noopener">${icon('message-square')}${esc(e.cta || 'Book on WhatsApp')}</a>` : ''}
       <button class="btn btn-ghost btn-block" type="button" data-close>Close</button></div></div>`;
   const close = () => { scrim.remove(); document.removeEventListener('keydown', onKey); };

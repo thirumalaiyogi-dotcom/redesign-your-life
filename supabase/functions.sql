@@ -1948,3 +1948,43 @@ end;
 $$;
 revoke all on function public.mark_now() from public, anon;
 grant execute on function public.mark_now() to authenticated;
+
+-- Program registration form (migration ryl_49_event_registrations)
+-- PUBLIC: anyone with the link can register. Only programs listed in the setting open_registrations are accepted,
+-- so a coach closes a form by taking its name out of that list.
+create or replace function public.submit_event_registration(p_event text, p_name text, p_city text, p_phone text, p_email text, p_timing text default null)
+returns text language plpgsql security definer set search_path = '' as $$
+declare v_event text := lower(trim(coalesce(p_event, '')));
+        v_name  text := left(regexp_replace(trim(coalesce(p_name, '')), '\s+', ' ', 'g'), 80);
+        v_city  text := nullif(left(trim(coalesce(p_city, '')), 60), '');
+        v_phone text := regexp_replace(coalesce(p_phone, ''), '[^0-9+]', '', 'g');
+        v_email text := nullif(lower(trim(coalesce(p_email, ''))), '');
+        v_time  text := nullif(left(trim(coalesce(p_timing, '')), 40), '');
+        v_open  jsonb;
+        v_new   boolean;
+begin
+  select value into v_open from public.app_settings where key = 'open_registrations';
+  if v_open is null or jsonb_typeof(v_open) <> 'array' or not (v_open ? v_event) then
+    raise exception 'Registration for this program is closed.' using errcode = '22023';
+  end if;
+  if char_length(v_name) < 2 then raise exception 'Please enter your name.' using errcode = '22023'; end if;
+  if v_city is null then raise exception 'Please enter your city.' using errcode = '22023'; end if;
+  if v_phone ~ '^[0-9]{10}$' then v_phone := '+91' || v_phone; end if;
+  if v_phone ~ '^91[0-9]{10}$' then v_phone := '+' || v_phone; end if;
+  if v_phone !~ '^\+?[0-9]{7,15}$' then raise exception 'Please enter your WhatsApp number.' using errcode = '22023'; end if;
+  if v_email is null or v_email !~ '^[^@\s]+@[^@\s]+\.[^@\s]+$' or char_length(v_email) > 254 then
+    raise exception 'Please enter a valid email.' using errcode = '22023';
+  end if;
+  if (select count(*) from public.event_registrations where event = v_event) >= 20000 then
+    raise exception 'Too many registrations right now. Please WhatsApp us.' using errcode = '53400';
+  end if;
+  insert into public.event_registrations(event, full_name, city, phone, email, timing)
+  values (v_event, v_name, v_city, v_phone, v_email, v_time)
+  on conflict (event, phone) do update
+    set full_name = excluded.full_name, city = excluded.city, email = excluded.email,
+        timing = coalesce(excluded.timing, public.event_registrations.timing), updated_at = now()
+  returning (xmax = 0) into v_new;
+  return case when v_new then 'registered' else 'updated' end;
+end $$;
+revoke all on function public.submit_event_registration(text, text, text, text, text, text) from public;
+grant execute on function public.submit_event_registration(text, text, text, text, text, text) to anon, authenticated;

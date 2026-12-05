@@ -518,6 +518,22 @@ create table if not exists public.now_moments (
   primary key (member_id, day)
 );
 
+-- Program registration forms (apply.html, e.g. /secret): anyone with the link fills Name, City, WhatsApp,
+-- Email (and a timing when the program has two). No account is made. Coaches see them and download Excel.
+create table if not exists public.event_registrations (
+  id uuid primary key default gen_random_uuid(),
+  event text not null check (event ~ '^[a-z0-9-]{2,40}$'),
+  full_name text not null check (char_length(full_name) between 2 and 80),
+  city text check (city is null or char_length(city) <= 60),
+  phone text not null check (phone ~ '^\+?[0-9]{7,15}$'),
+  email text check (email is null or char_length(email) <= 254),
+  timing text check (timing is null or char_length(timing) <= 40),
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now(),
+  unique (event, phone)                                         -- the same number again just updates the details
+);
+create index if not exists event_registrations_event_idx on public.event_registrations(event, created_at);
+
 -- =====================================================================
 -- Deepak's Redesign Your Life — functions.sql  (run after schema.sql)
 -- Every SECURITY DEFINER function pins search_path = '' and qualifies
@@ -2469,6 +2485,46 @@ $$;
 revoke all on function public.mark_now() from public, anon;
 grant execute on function public.mark_now() to authenticated;
 
+-- Program registration form (migration ryl_49_event_registrations)
+-- PUBLIC: anyone with the link can register. Only programs listed in the setting open_registrations are accepted,
+-- so a coach closes a form by taking its name out of that list.
+create or replace function public.submit_event_registration(p_event text, p_name text, p_city text, p_phone text, p_email text, p_timing text default null)
+returns text language plpgsql security definer set search_path = '' as $$
+declare v_event text := lower(trim(coalesce(p_event, '')));
+        v_name  text := left(regexp_replace(trim(coalesce(p_name, '')), '\s+', ' ', 'g'), 80);
+        v_city  text := nullif(left(trim(coalesce(p_city, '')), 60), '');
+        v_phone text := regexp_replace(coalesce(p_phone, ''), '[^0-9+]', '', 'g');
+        v_email text := nullif(lower(trim(coalesce(p_email, ''))), '');
+        v_time  text := nullif(left(trim(coalesce(p_timing, '')), 40), '');
+        v_open  jsonb;
+        v_new   boolean;
+begin
+  select value into v_open from public.app_settings where key = 'open_registrations';
+  if v_open is null or jsonb_typeof(v_open) <> 'array' or not (v_open ? v_event) then
+    raise exception 'Registration for this program is closed.' using errcode = '22023';
+  end if;
+  if char_length(v_name) < 2 then raise exception 'Please enter your name.' using errcode = '22023'; end if;
+  if v_city is null then raise exception 'Please enter your city.' using errcode = '22023'; end if;
+  if v_phone ~ '^[0-9]{10}$' then v_phone := '+91' || v_phone; end if;
+  if v_phone ~ '^91[0-9]{10}$' then v_phone := '+' || v_phone; end if;
+  if v_phone !~ '^\+?[0-9]{7,15}$' then raise exception 'Please enter your WhatsApp number.' using errcode = '22023'; end if;
+  if v_email is null or v_email !~ '^[^@\s]+@[^@\s]+\.[^@\s]+$' or char_length(v_email) > 254 then
+    raise exception 'Please enter a valid email.' using errcode = '22023';
+  end if;
+  if (select count(*) from public.event_registrations where event = v_event) >= 20000 then
+    raise exception 'Too many registrations right now. Please WhatsApp us.' using errcode = '53400';
+  end if;
+  insert into public.event_registrations(event, full_name, city, phone, email, timing)
+  values (v_event, v_name, v_city, v_phone, v_email, v_time)
+  on conflict (event, phone) do update
+    set full_name = excluded.full_name, city = excluded.city, email = excluded.email,
+        timing = coalesce(excluded.timing, public.event_registrations.timing), updated_at = now()
+  returning (xmax = 0) into v_new;
+  return case when v_new then 'registered' else 'updated' end;
+end $$;
+revoke all on function public.submit_event_registration(text, text, text, text, text, text) from public;
+grant execute on function public.submit_event_registration(text, text, text, text, text, text) to anon, authenticated;
+
 -- =====================================================================
 -- Deepak's Redesign Your Life — policies.sql  (run after functions.sql)
 -- Row Level Security on every table + column-level grants.
@@ -2896,6 +2952,13 @@ create policy now_moments_read on public.now_moments for select to authenticated
 revoke all on public.now_moments from anon, authenticated;
 grant select on public.now_moments to authenticated;
 
+-- Program registrations: only coaches read; people send through submit_event_registration()
+alter table public.event_registrations enable row level security;
+drop policy if exists event_registrations_coach_read on public.event_registrations;
+create policy event_registrations_coach_read on public.event_registrations for select to authenticated using (public.is_admin());
+revoke all on public.event_registrations from anon, authenticated;
+grant select on public.event_registrations to authenticated;
+
 -- =====================================================================
 -- Deepak's Redesign Your Life — seed.sql  (run last)
 -- Production reference data only: trackers, the 58 activities with the
@@ -2909,7 +2972,8 @@ insert into public.app_settings(key, value, description) values
   ('streak7_bonus',          '30', 'Points on every 7th day of an unbroken streak'),
   ('perfect_week_bonus',     '50', 'Points when every activity is done every day Mon-Sun'),
   ('streak_min_daily',       '1',  'Ticks needed in a day for it to count toward a streak'),
-  ('not_done_points',        '10', 'Points for an honest ✗ Not done (never more than ✓)')
+  ('not_done_points',        '10', 'Points for an honest ✗ Not done (never more than ✓)'),
+  ('open_registrations',     '["secret-1012"]', 'Program registration forms that are open (apply.html?e=<name>)')
 on conflict (key) do nothing;
 
 insert into public.tracker_categories(slug, name, tagline, color, icon, sort_order) values

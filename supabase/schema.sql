@@ -517,3 +517,19 @@ create table if not exists public.now_moments (
   created_at timestamptz not null default now(),
   primary key (member_id, day)
 );
+
+-- Program registration forms (apply.html, e.g. /secret): anyone with the link fills Name, City, WhatsApp,
+-- Email (and a timing when the program has two). No account is made. Coaches see them and download Excel.
+create table if not exists public.event_registrations (
+  id uuid primary key default gen_random_uuid(),
+  event text not null check (event ~ '^[a-z0-9-]{2,40}$'),
+  full_name text not null check (char_length(full_name) between 2 and 80),
+  city text check (city is null or char_length(city) <= 60),
+  phone text not null check (phone ~ '^\+?[0-9]{7,15}$'),
+  email text check (email is null or char_length(email) <= 254),
+  timing text check (timing is null or char_length(timing) <= 40),
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now(),
+  unique (event, phone)                                         -- the same number again just updates the details
+);
+create index if not exists event_registrations_event_idx on public.event_registrations(event, created_at);

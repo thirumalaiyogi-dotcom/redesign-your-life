@@ -70,7 +70,8 @@ export const EVENTS = [
   { id: 'ctc-2611', title: 'Corporate Theri Champions', sub: '2-day residential boot camp · Winners Hill Resort, Coimbatore',
     when: 'This weekend · Sat 28 & Sun 29 Nov', start: '2026-11-28', end: '2026-11-29',
     poster: 'assets/events/ctc-2611.webp', whatsappText: 'CTC', cta: 'WhatsApp “CTC” to block your seat', popup: true },
-  { id: 'secret', title: 'The One & Only Secret', sub: "Deepak's next program", soon: true, poster: 'assets/events/secret-soon.webp' },
+  { id: 'secret-1012', title: 'The One & Only Secret', sub: 'Zoom Live Masterclass · FREE for 25 early birds', when: 'Thu 10 Dec · 5.45 AM or 7.30 PM',
+    start: '2026-12-10', end: '2026-12-10', poster: 'assets/events/secret-1012-1.webp', link: 'apply.html?e=secret-1012', cta: 'Register now (FREE for 25 early birds)', popup: true },
   { id: '10x', title: 'The Science & Psychology of 10X', sub: '7-day online workshop · next batch', soon: true, face: true }
 ];
 
@@ -86,3 +87,26 @@ export function workshopState(today = new Date().toLocaleDateString('en-CA', { t
   return today >= WORKSHOP.start ? 'live' : 'upcoming';
 }
 export const workshopDate = () => new Date(WORKSHOP.start + 'T00:00:00Z').toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' });
+
+// Program registration forms (apply.html, short link /secret). The program's name (key) must also be in the
+// app setting open_registrations, or the form says it is closed. Coaches download the list in Admin → Members.
+export const FORMS = {
+  'secret-1012': {
+    title: "Deepak's The One & Only Secret",
+    tag: 'Your Search for 10X Growth Ends here!',
+    posters: ['assets/events/secret-1012-1.webp', 'assets/events/secret-1012-2.webp', 'assets/events/secret-1012-3.webp'],
+    facts: [
+      ['👨🏻‍💻', 'Zoom Online Workshop'],
+      ['🗓️', '10 Dec 2026 · Thursday'],
+      ['⏰', '5.45 AM to 7.30 AM <i>or</i> 7.30 PM to 9.15 PM'],
+      ['💰', 'Investment Rs 999'],
+      ['🎁', '<b>FREE</b> for the first 25 Early Birds']
+    ],
+    timings: ['5.45 AM to 7.30 AM', '7.30 PM to 9.15 PM'],
+    motto: 'STOP CHASING. START ATTRACTING',
+    blurb: 'Scientific tools for real-time results only.',
+    stories: { label: 'View 8,872+ Success Stories', url: 'https://rzp.io/l/oKIz21WC8N' },
+    group: 'https://chat.whatsapp.com/KgentBP4rdN4trKqznn3Dw',
+    path: 'secret'
+  }
+};

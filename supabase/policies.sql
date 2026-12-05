@@ -424,3 +424,10 @@ drop policy if exists now_moments_read on public.now_moments;
 create policy now_moments_read on public.now_moments for select to authenticated using (member_id = (select auth.uid()) or (select public.is_admin()));
 revoke all on public.now_moments from anon, authenticated;
 grant select on public.now_moments to authenticated;
+
+-- Program registrations: only coaches read; people send through submit_event_registration()
+alter table public.event_registrations enable row level security;
+drop policy if exists event_registrations_coach_read on public.event_registrations;
+create policy event_registrations_coach_read on public.event_registrations for select to authenticated using (public.is_admin());
+revoke all on public.event_registrations from anon, authenticated;
+grant select on public.event_registrations to authenticated;

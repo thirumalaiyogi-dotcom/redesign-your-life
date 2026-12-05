@@ -4,6 +4,7 @@ import { requireRole, signOut, friendlyError, ROLE_LABEL } from './auth.js';
 import { renderSessions, memberExtras, openPointMedia } from './coach-learn.js';
 import { renderBatches, loginMessage, waLink, loadXlsx } from './batches.js';
 import { reportCard } from './report.js';
+import { FORMS } from './site-content.js';
 import { loadEnergy, energyRowHTML, animateNeedles } from './energy.js';
 import { pushState, enablePush, syncPush, pushSheet } from './push.js';
 import { $, $$, icon, esc, toast, withBusy, confirmDialog, coachTopbar, initials,
@@ -259,6 +260,10 @@ async function renderMembers() {
       <button class="btn btn-ghost btn-sm" id="jr-xlsx">${icon('file-chart-column')}Download Excel</button></div>
     <div id="jr-list" class="stack" style="gap:8px"></div>
   </section>
+  <section class="panel panel-pad stack" style="gap:10px" id="reg-panel" aria-labelledby="reg-h">
+    <b id="reg-h">Program registrations</b><p class="muted" style="font-size:14px">Share the program link. People see the poster and fill Name, City, WhatsApp, Email and timing. Download the list as Excel any time.</p>
+    <div id="reg-list" class="stack" style="gap:8px"></div>
+  </section>
   <section class="panel panel-pad stack" style="gap:10px" id="fam-panel" aria-labelledby="fam-h">
     <div class="row" style="justify-content:space-between;gap:8px;flex-wrap:wrap"><b id="fam-h">Family links</b>
       <button class="btn btn-gold btn-sm" id="fam-new">${icon('user-plus')}New family</button></div>
@@ -281,6 +286,7 @@ async function renderMembers() {
   });
   $('#q').addEventListener('input', (e) => { query = e.target.value; renderList(); });
   loadJoinRequests();
+  loadRegistrations();
   loadFamilies();
   $('#fam-new').addEventListener('click', () => familyDialog(null));
   $('#jr-xlsx').addEventListener('click', (e) => withBusy(e.currentTarget, 'Preparing…', downloadJoinExcel));
@@ -415,6 +421,50 @@ async function loadJoinRequests() {
       <div class="row" style="gap:6px"><button class="btn btn-gold btn-sm" data-jr-ok="${r.id}">${icon('check')}Approve</button>
         <button class="btn btn-ghost btn-sm" data-jr-no="${r.id}" aria-label="Remove request">${icon('x')}</button></div>
     </div>`).join('') : '<p class="muted" style="font-size:13px">No requests waiting.</p>';
+}
+
+// ---------------- PROGRAM REGISTRATIONS (from apply.html, e.g. /secret) ----------------
+const regLink = (key) => shareLink(FORMS[key]?.path || `apply.html?e=${key}`);
+async function loadRegistrations() {
+  const box = $('#reg-list'); if (!box) return;
+  const keys = Object.keys(FORMS || {});
+  if (!keys.length) { box.innerHTML = '<p class="muted" style="font-size:13px">No program forms yet.</p>'; return; }
+  const { data, error } = await supabase.from('event_registrations').select('event, full_name, city, timing, created_at').order('created_at', { ascending: false });
+  if (error) { box.innerHTML = `<p class="muted">${esc(friendlyError(error))}</p>`; return; }
+  box.innerHTML = keys.map((k) => {
+    const F = FORMS[k], rows = (data || []).filter((r) => r.event === k), url = regLink(k);
+    const byTime = (F.timings || []).map((t) => `${esc(t)}: <b>${rows.filter((r) => r.timing === t).length}</b>`).join(' · ');
+    return `<div style="padding:12px;border:1px solid var(--c-border);border-radius:14px" class="stack">
+      <div class="row" style="justify-content:space-between;gap:8px;flex-wrap:wrap"><b>${esc(F.title)}</b><span class="chip" aria-label="${rows.length} registered">${rows.length} registered</span></div>
+      ${byTime ? `<small class="muted">${byTime}</small>` : ''}
+      <div class="invite"><code>${esc(url)}</code>
+        <button class="btn btn-ghost btn-sm" data-reg-copy="${esc(k)}">${icon('copy')}Copy link</button>
+        <a class="btn btn-ghost btn-sm" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(`*${F.title.toUpperCase()}*\n${F.tag}\n\nRegister here 👇\n${url}`)}">${icon('phone')}Share on WhatsApp</a>
+        <button class="btn btn-gold btn-sm" data-reg-xlsx="${esc(k)}">${icon('file-chart-column')}Download Excel</button></div>
+      ${rows.length ? `<small class="muted">Latest: ${rows.slice(0, 3).map((r) => esc(r.full_name) + (r.city ? ` (${esc(r.city)})` : '')).join(', ')}</small>` : ''}
+    </div>`;
+  }).join('');
+  box.onclick = async (e) => {
+    const c = e.target.closest('[data-reg-copy]');
+    if (c) { const u = regLink(c.dataset.regCopy); try { await navigator.clipboard.writeText(u); toast('Link copied'); } catch { toast(u, 'info'); } return; }
+    const x = e.target.closest('[data-reg-xlsx]');
+    if (x) withBusy(x, 'Preparing…', () => downloadRegExcel(x.dataset.regXlsx));
+  };
+}
+async function downloadRegExcel(key) {
+  const { data, error } = await supabase.from('event_registrations').select('full_name, city, phone, email, timing, created_at, updated_at').eq('event', key).order('created_at', { ascending: true });
+  if (error) return toast(friendlyError(error), 'bad');
+  if (!data?.length) return toast('No one has registered yet.', 'info');
+  let XLSX; try { XLSX = await loadXlsx(); } catch (err) { return toast(err.message, 'bad'); }
+  const when = (iso) => iso ? new Date(iso).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : '';
+  const hasTime = data.some((r) => r.timing);
+  const rows = data.map((r, i) => ({ 'No': i + 1, 'Name': r.full_name, 'City': r.city || '', 'WhatsApp Number': r.phone, 'Email Id': r.email || '',
+    ...(hasTime ? { 'Timing': r.timing || '' } : {}), 'Registered on': when(r.created_at) }));
+  const ws = XLSX.utils.json_to_sheet(rows);
+  ws['!cols'] = [{ wch: 5 }, { wch: 24 }, { wch: 16 }, { wch: 16 }, { wch: 30 }, ...(hasTime ? [{ wch: 20 }] : []), { wch: 20 }];
+  const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, 'Registrations');
+  XLSX.writeFile(wb, `${key}-registrations-${new Date().toISOString().slice(0, 10)}.xlsx`);
+  toast(`Excel downloaded (${rows.length} people)`);
 }
 
 // everyone who filled the join form (waiting, approved and removed) as an Excel file
