@@ -18,6 +18,7 @@ import { $, $$, icon, esc, toast, withBusy, setFieldError, wirePasswordToggles, 
          firstName, formatDate, formatToday, formatNumber, PHONE_RE, validatePassword,
          ringHTML, animateIn as animateRings, setRing, avatarHTML, memberTopbar } from './ui.js';
 import { getThemePref, setThemePref } from './theme.js';
+import { getLang, setLang } from './i18n.js';
 import { avatarBlob, cropAvatar, fileName } from './media.js';
 import { tickFx, notDonePts, soundOn, setSound } from './fx.js';
 import { pushState, enablePush, disablePush, syncPush, pushSheet } from './push.js';
@@ -579,6 +580,17 @@ function chrome(current) {
   document.body.insertAdjacentHTML('beforeend', memberNav(current));
 }
 
+// language: the labels are written in both languages on purpose, so anyone can find their own
+function langPickHTML() {
+  const cur = getLang();
+  return `<section class="card card-pad stack" style="gap:12px" aria-labelledby="lg-h" data-no-i18n>
+    <div class="set-h"><span class="si">${icon('languages')}</span><h2 id="lg-h">Language · மொழி</h2></div>
+    <div class="theme-pick lang-pick" role="group" aria-label="Language · மொழி">
+      ${[['en', 'English', 'Aa'], ['ta', 'தமிழ்', 'அ']].map(([v, l, g]) =>
+        `<button type="button" data-lang-pref="${v}" aria-pressed="${cur === v}"><span class="lg-g" aria-hidden="true">${g}</span>${l}</button>`).join('')}
+    </div><p class="muted" style="font-size:12.5px">${cur === 'ta' ? 'இந்த போனில் சேமிக்கப்படும். App முழுவதும் இந்த மொழிக்கு மாறும்.' : 'Saved on this phone. The whole app changes to this language.'}</p></section>`;
+}
+
 function themePickHTML() {
   const pref = getThemePref();
   return `<section class="card card-pad stack" style="gap:12px" aria-labelledby="th-h">
@@ -632,6 +644,7 @@ function renderProfile() {
         <button class="btn btn-primary" id="goals-btn" type="submit">Save goals</button>
         <small class="muted" id="goals-upd" style="font-size:12px"></small>
       </form>
+      ${langPickHTML()}
       ${themePickHTML()}
     </div>
     <div class="stack" style="gap:14px">
@@ -680,6 +693,8 @@ function renderProfile() {
   wirePasswordToggles(main);
 
   main.addEventListener('click', (e) => {
+    const lg = e.target.closest('[data-lang-pref]');
+    if (lg) { if (lg.dataset.langPref !== getLang()) setLang(lg.dataset.langPref); return; }
     const b = e.target.closest('[data-theme-pref]'); if (!b) return;
     setThemePref(b.dataset.themePref);
     $$('[data-theme-pref]', main).forEach((x) => x.setAttribute('aria-pressed', String(x === b)));

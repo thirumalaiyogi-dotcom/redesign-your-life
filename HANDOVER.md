@@ -206,3 +206,10 @@ All of Deepak's details live in one file: **`js/site-content.js`** (on GitHub: o
 ## NOW points (5 Dec 2026)
 - DEEPAK sir: watching NOW fully gives **+100 points**, once a day (setting `now_points`, editable in Coach → Settings).
 - Opening NOW calls `now_open()` (time saved in `now_opens`). "I was in the NOW today" (`mark_now()`) pays only if NOW was opened at least `now_min_seconds` (60) earlier, so skipping straight to the end gives no points ("Watch all 21 stories slowly, then tap again"). Points go to `score_history` kind `now_bonus` (one per day). Migration `ryl_51_now_points`.
+
+## English / தமிழ் (8 Dec 2026)
+- Members pick the language in **Profile → Language · மொழி** (or the English/தமிழ் switch on the login page). Saved per phone (`localStorage ryl.lang`), the page reloads in that language. Coach pages (/admin/) always stay English.
+- How it works: the app stays written in English. `js/i18n.js` (loaded first, from supabase.js) swaps visible English text, placeholders, aria-labels/titles and page titles for Tamil as they appear (MutationObserver), using `js/i18n-ta.js`: `TA` = exact English line → Tamil, `TA_PATTERNS` = lines with numbers/names. Dates (en-IN) show in Tamil too.
+- Not translated on purpose: habit names, tracker names, DEEPAK sir's own lines (NOW stories, CTC key notes `.kn`), people's names and anything members type. Add `data-no-i18n` to any element that must stay as it is.
+- New English text in the member app: add its Tamil line to `js/i18n-ta.js`, or it simply stays English.
+- Every page has `translate="no"` + `<meta name="google" content="notranslate">` so Chrome's own Google Translate does not change the app.

@@ -5,8 +5,15 @@ import { $, icon, esc, toast, withBusy, setFieldError, wirePasswordToggles, EMAI
 import { currentTheme } from './theme.js';
 import { COACH, TESTIMONIALS } from './site-content.js';
 import { stadium } from './stadium.js';
+import { getLang, setLang } from './i18n.js';
 
 const page = document.body.dataset.page;
+
+// English / தமிழ் switch on the login page
+document.querySelectorAll('[data-lang-pref]').forEach((b) => {
+  b.setAttribute('aria-pressed', String(b.dataset.langPref === getLang()));
+  b.addEventListener('click', () => { if (b.dataset.langPref !== getLang()) setLang(b.dataset.langPref); });
+});
 const params = new URLSearchParams(location.search);
 
 stadium($('#art-canvas'));

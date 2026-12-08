@@ -3,6 +3,8 @@
 // The anon key is meant to be public: every table is protected by Row Level Security
 // (see supabase/policies.sql). NEVER put the service_role key anywhere in this app.
 
+import './i18n.js';   // English / தமிழ் (Profile → Language)
+
 export const SUPABASE_URL = 'https://gcbizlnpryihrrmjwbdv.supabase.co';
 export const SUPABASE_ANON_KEY =
   'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImdjYml6bG5wcnlpaHJybWp3YmR2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTM5MjM0NjYsImV4cCI6MjEwOTQ5OTQ2Nn0.MVwEg7dP0ivSxtVyy58uV1brPfbdIGlaYhhpUTRwIHM';
