@@ -1222,7 +1222,10 @@ async function renderRegistrations() {
       <code class="rg-url">${esc(url)}</code>
       <div class="rg-btns"><button class="btn btn-gold btn-sm" id="rg-xlsx">${icon('file-chart-column')}Download Excel</button>
         <button class="btn btn-ghost btn-sm" id="rg-copy">${icon('copy')}Copy link</button>
-        <a class="btn btn-ghost btn-sm" target="_blank" rel="noopener" href="${esc(url)}">${icon('eye')}Open form</a></div>`;
+        <a class="btn btn-ghost btn-sm" target="_blank" rel="noopener" href="${esc(url)}">${icon('eye')}Open form</a></div>
+      <div class="rg-mail"><b>${icon('mail')}Copy emails</b><span class="muted">Paste in Gmail <b>Bcc</b> to send one email to all</span>
+        <div class="rg-btns">${[['all', `Everyone (${rows.filter((r) => r.email).length})`], ...times.map((t) => [t, `${t} (${rows.filter((r) => r.email && r.timing === t).length})`])].map(([v, l]) =>
+          `<button class="btn btn-ghost btn-sm" data-rg-mails="${esc(v)}">${icon('copy')}${esc(l)}</button>`).join('')}</div></div>`;
     $('#rg-chips').innerHTML = times.length > 1 ? [['all', 'All', rows.length], ...times.map((t) => [t, t, rows.filter((r) => r.timing === t).length])].map(([v, l, c]) =>
       `<button class="chip" data-tf="${esc(v)}" aria-pressed="${tf === v}">${esc(l)}<span class="c">${c}</span></button>`).join('') : '';
     const needle = q.trim().toLowerCase();
@@ -1249,6 +1252,15 @@ async function renderRegistrations() {
     const pg = e.target.closest('[data-prog]');
     if (pg) { cur = pg.dataset.prog; tf = 'all'; $$('[data-prog]').forEach((b) => b.setAttribute('aria-pressed', b === pg)); return load(); }
     const c = e.target.closest('[data-tf]'); if (c) { tf = c.dataset.tf; return draw(); }
+    const em = e.target.closest('[data-rg-mails]');
+    if (em) {
+      const list = [...new Set(rows.filter((r) => r.email && (em.dataset.rgMails === 'all' || r.timing === em.dataset.rgMails)).map((r) => r.email.trim().toLowerCase()))];
+      if (!list.length) return toast('No emails here yet', 'info');
+      const text = list.join(', ');
+      try { await navigator.clipboard.writeText(text); toast(`${list.length} emails copied. Paste them in Gmail Bcc.`); }
+      catch { prompt('Copy these emails:', text); }
+      return;
+    }
     if (e.target.closest('#rg-copy')) { const u = regLink(cur); try { await navigator.clipboard.writeText(u); toast('Link copied'); } catch { toast(u, 'info'); } return; }
     const x = e.target.closest('#rg-xlsx'); if (x) return withBusy(x, 'Preparing…', () => downloadRegExcel(cur));
     const d = e.target.closest('[data-rg-del]');

@@ -363,3 +363,5 @@ details.j-entry { border-top: 1px solid var(--c-border); }
 .rg-head .iconbtn { flex: 0 0 auto; }
 .rg-foot { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 .rg-foot small { margin-left: auto; }
+.rg-mail { display: grid; gap: 6px; padding: 10px 12px; border-radius: 12px; background: var(--c-sunken); font-size: 13px; }
+.rg-mail > b { display: flex; gap: 6px; align-items: center; } .rg-mail .icon { width: 15px; height: 15px; }
