@@ -80,6 +80,13 @@ if (strip && F.posters.length > 1) {
   }, 3500);
 }
 
+// tapping a poster takes people straight to the form, with the Name box ready to type
+strip?.addEventListener('click', () => {
+  const form = $('#ap-form'); if (!form || form.hidden) return;
+  form.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+  setTimeout(() => $('#f-name')?.focus({ preventScroll: true }), 450);
+});
+
 const shareText = `*${F.title.toUpperCase()}*\n${F.tag}\n${F.facts.map(([e, t]) => `${e} ${t.replace(/<[^>]+>/g, '')}`).join('\n')}\n\nRegister here 👇\n${link}`;
 $('#ap-share').href = `https://wa.me/?text=${encodeURIComponent(shareText)}`;
 

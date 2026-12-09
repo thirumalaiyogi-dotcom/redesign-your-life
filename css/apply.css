@@ -38,3 +38,4 @@ body[data-page="apply"] { background: #1a0a0c; color: var(--c-text); min-height:
 .ap-motto b { letter-spacing: .04em; color: #5a1218; }
 .ap-motto a { color: var(--c-accent-ink); font-weight: 600; }
 @media (prefers-reduced-motion: reduce) { .ap-dots i { transition: none; } }
+.ap-posters img { cursor: pointer; }
