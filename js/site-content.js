@@ -94,7 +94,7 @@ export const FORMS = {
   'secret-1012': {
     title: "DEEPAK'S The One & Only Secret",
     tag: 'Your Search for 10X Growth Ends here!',
-    posters: ['assets/events/secret-1012-0.webp', 'assets/events/secret-1012-4.webp', 'assets/events/secret-1012-2.webp', 'assets/events/secret-1012-1.webp', 'assets/events/secret-1012-3.webp'],
+    posters: ['assets/events/secret-1012-0.webp', 'assets/events/secret-1012-5.webp', 'assets/events/secret-1012-6.webp', 'assets/events/secret-1012-4.webp', 'assets/events/secret-1012-2.webp', 'assets/events/secret-1012-1.webp', 'assets/events/secret-1012-3.webp'],
     facts: [
       ['👨🏻‍💻', 'Zoom Online Workshop'],
       ['🗓️', '10 Dec 2026 · Thursday'],
