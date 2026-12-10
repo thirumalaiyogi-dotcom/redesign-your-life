@@ -70,8 +70,8 @@ export const EVENTS = [
   { id: 'ctc-2611', title: 'Corporate Theri Champions', sub: '2-day residential boot camp · Winners Hill Resort, Coimbatore',
     when: 'This weekend · Sat 28 & Sun 29 Nov', start: '2026-11-28', end: '2026-11-29',
     poster: 'assets/events/ctc-2611.webp', whatsappText: 'CTC', cta: 'WhatsApp “CTC” to block your seat', popup: true },
-  { id: 'secret-1012', title: 'The One & Only Secret', sub: 'Zoom Live Masterclass · FREE for 25 early birds', when: 'Thu 10 Dec · 5.45 AM or 7.30 PM',
-    start: '2026-12-10', end: '2026-12-10', poster: 'assets/events/secret-1012-1.webp', link: 'apply.html?e=secret-1012', cta: 'Register now (FREE for 25 early birds)', popup: true },
+  { id: 'secret-1012', title: 'The One & Only Secret', sub: 'Zoom Live Masterclass · FREE for 25 early birds', when: 'Today 10 Dec · 7.30 PM to 9.15 PM',
+    start: '2026-12-10', end: '2026-12-10', poster: 'assets/events/secret-1012-e2.webp', link: 'apply.html?e=secret-1012', cta: 'Register now (FREE for 25 early birds)', popup: true },
   { id: '10x', title: 'The Science & Psychology of 10X', sub: '7-day online workshop · next batch', soon: true, face: true }
 ];
 
@@ -94,15 +94,15 @@ export const FORMS = {
   'secret-1012': {
     title: "DEEPAK'S The One & Only Secret",
     tag: 'Your Search for 10X Growth Ends here!',
-    posters: ['assets/events/secret-1012-0.webp', 'assets/events/secret-1012-5.webp', 'assets/events/secret-1012-6.webp', 'assets/events/secret-1012-4.webp', 'assets/events/secret-1012-2.webp', 'assets/events/secret-1012-1.webp', 'assets/events/secret-1012-3.webp'],
+    posters: ['assets/events/secret-1012-0.webp', 'assets/events/secret-1012-e1.webp', 'assets/events/secret-1012-e2.webp', 'assets/events/secret-1012-e3.webp', 'assets/events/secret-1012-e4.webp'],
     facts: [
       ['👨🏻‍💻', 'Zoom Online Workshop'],
       ['🗓️', '10 Dec 2026 · Thursday'],
-      ['⏰', '5.45 AM to 7.30 AM <i>or</i> 7.30 PM to 9.15 PM'],
+      ['⏰', '7.30 PM to 9.15 PM (Evening)'],
       ['💰', 'Investment Rs 999'],
       ['🎁', '<b>FREE</b> for the first 25 Early Birds']
     ],
-    timings: ['5.45 AM to 7.30 AM', '7.30 PM to 9.15 PM'],
+    timings: ['7.30 PM to 9.15 PM'],
     motto: 'STOP CHASING. START ATTRACTING',
     blurb: 'Scientific tools for real-time results only.',
     stories: { label: 'View 8,872+ Success Stories', url: 'https://rzp.io/l/oKIz21WC8N' },

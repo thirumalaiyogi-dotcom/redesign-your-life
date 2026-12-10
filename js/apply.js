@@ -107,7 +107,7 @@ $('#ap-form').addEventListener('submit', async (e) => {
     err(email, EMAIL_RE.test(email.value.trim()) ? '' : 'Enter a valid email.')
   ];
   if (!ok.every(Boolean)) { $('.field.invalid input')?.focus(); return; }
-  const timing = $('input[name="f-time"]:checked')?.value || null;
+  const timing = $('input[name="f-time"]:checked')?.value || (F.timings?.length === 1 ? F.timings[0] : null);
   const btn = $('#ap-btn'), label = btn.textContent;
   btn.disabled = true; btn.textContent = 'Registering…';
   try {
