@@ -219,7 +219,8 @@ All of Deepak's details live in one file: **`js/site-content.js`** (on GitHub: o
 - `js/bgsong.js`, loaded by `js/pwa.js` on /member/ pages only. Phones allow sound only after a tap, so it starts at the first touch on each page (an installed Android app may start at once). Carries on from the same spot across pages (sessionStorage `ryl.bg.pos`). Quiet during NOW (`ryl:quiet` event from now.js), while any page audio/video plays, and in the background.
 - Coach console → Settings → **Background song**: on/off for everyone + volume (0–60%, default 15%), *Listen at this volume*. Setting `bg_song` = `{ on, vol }`; only super admins can save.
 - Member's own off switch (not shown on screens): press and hold the 10X logo for 1.5 s (again = on), or Profile → Sounds → *Play the background song*. Stored on the phone (`ryl.bg.off`).
-- To change the song: add a new file with a new name (e.g. bg-money-2.mp3) and change `SRC` in js/bgsong.js and `SONG` in js/admin.js.
+- Now `assets/audio/bg-mix-1.mp3` (4 min 46 s): "Money is Coming to Me" → "Om Namah Shivaya" → "Achamillai" (Deepak, 16 Dec), each loudness-levelled, joined with 2–2.5 s cross-fades, made with ffmpeg.
+- To change the song: add a new file with a new name (e.g. bg-mix-2.mp3) and change `SRC` in js/bgsong.js and `SONG` in js/admin.js.
 
 ### Song plays on between pages: member frame (sw ryl-v134)
 - Every member page now opens inside **member/app.html** (`js/shell.js`): `js/theme-init.js` turns member/x.html into member/app.html?p=x.html, and the page runs in a full-screen frame. The song plays in app.html, so moving between pages no longer stops or restarts it, and iPhones need only the first tap.

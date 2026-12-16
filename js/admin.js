@@ -1034,12 +1034,12 @@ const SCORE_KEYS = [
 ];
 
 // Background song on member pages (js/bgsong.js). Setting bg_song = { on, vol 0–100 }.
-const SONG = '../assets/audio/bg-money-1.mp3';
+const SONG = '../assets/audio/bg-mix-1.mp3';
 function songPanel(v, isSuper) {
   const on = v?.on !== false, vol = Number(v?.vol ?? 15);
   return `<section class="panel panel-pad stack bg-song" style="gap:10px">
     <div class="row" style="justify-content:space-between;align-items:center"><b>Background song</b>${isSuper ? '' : '<span class="pill blue">View only</span>'}</div>
-    <p class="muted" style="font-size:13px">"Money is Coming to Me" plays softly on the member app, on a loop. It starts at the member's first tap (phones need a tap before any sound) and goes quiet during NOW and class audio. A member can turn it off for themselves by pressing and holding the 10X logo for 1.5 seconds, or in Profile → Sounds.</p>
+    <p class="muted" style="font-size:13px">Three songs play softly on the member app, one after another, on a loop: "Money is Coming to Me", "Om Namah Shivaya" and "Achamillai". It starts at the member's first tap (phones need a tap before any sound) and goes quiet during NOW and class audio. A member can turn it off for themselves by pressing and holding the 10X logo for 1.5 seconds, or in Profile → Sounds.</p>
     <label class="check"><input type="checkbox" id="bg-on" ${on ? 'checked' : ''} ${isSuper ? '' : 'disabled'}>Play for all members</label>
     <label for="bg-vol" style="font-size:14px">Volume: <b id="bg-vol-n">${vol}%</b> <small class="muted">(15% is soft, 30% is medium)</small></label>
     <input type="range" id="bg-vol" min="0" max="60" step="5" value="${vol}" ${isSuper ? '' : 'disabled'} style="width:100%">

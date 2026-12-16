@@ -1,4 +1,5 @@
-// Background song on member pages (Deepak's request, Dec 2026): "Money is Coming to Me", soft, on a loop.
+// Background song on member pages (Deepak's request, Dec 2026): soft, on a loop. One file holds three songs one after another
+// ("Money is Coming to Me", "Om Namah Shivaya", "Achamillai"), joined with soft cross-fades.
 //  - The member pages open inside member/app.html (js/shell.js). The song plays THERE, so it carries on without a
 //    break while the member moves between pages. Only when a page is opened on its own (?solo=1) does the page
 //    play the song itself.
@@ -9,7 +10,7 @@
 //  - Member's own off switch, kept out of sight: press and hold the 10X logo at the top for 1.5 s (again = on),
 //    or Profile → Sounds → Background song. Stored on the phone: localStorage ryl.bg.off.
 
-const SRC = new URL('../assets/audio/bg-money-1.mp3', import.meta.url).href;
+const SRC = new URL('../assets/audio/bg-mix-1.mp3', import.meta.url).href;
 const CFG = 'ryl.bg.cfg', OFF = 'ryl.bg.off', POS = 'ryl.bg.pos';
 const get = (s, k) => { try { return s.getItem(k); } catch { return null; } };
 const put = (s, k, v) => { try { s.setItem(k, v); } catch { /* private mode */ } };
