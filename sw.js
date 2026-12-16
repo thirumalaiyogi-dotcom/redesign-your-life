@@ -1,7 +1,7 @@
 // Service worker — DEEPAK'S 10X Life
 // Caches only the public app shell (HTML/CSS/JS/images from this site).
 // Never caches Supabase requests, so private member data never lands in the cache.
-const VERSION = 'ryl-v133';
+const VERSION = 'ryl-v134';
 const SHELL = `${VERSION}-shell`;
 const PAGES = `${VERSION}-pages`;
 const IMAGES = `${VERSION}-images`;
@@ -10,12 +10,12 @@ const PRECACHE = [
   './', 'index.html', 'login.html', 'register.html', 'forgot.html', 'offline.html', 'manifest.json',
   'css/tokens.css', 'css/style.css', 'css/landing.css', 'css/components.css', 'css/responsive.css', 'css/dashboard.css', 'css/tracker.css', 'css/journal.css', 'css/progress.css', 'css/leaderboard.css', 'css/admin.css', 'css/learn.css', 'css/todo.css', 'css/family.css',
   'js/theme-init.js', 'js/theme.js', 'js/site-content.js', 'js/vendor/supabase.js', 'js/supabase.js', 'js/i18n.js', 'js/i18n-ta.js', 'js/landing.js', 'js/index.js', 'js/auth.js', 'js/ui.js', 'js/icons.js', 'js/stadium.js', 'js/pwa.js',
-  'js/auth-pages.js', 'js/dashboard.js', 'js/tracker.js', 'js/leaderboard.js', 'js/journal.js', 'js/admin.js', 'js/learn.js', 'js/media.js', 'js/coach-learn.js', 'js/push.js', 'js/point.js', 'js/batches.js', 'js/fx.js', 'js/offline.js', 'js/family-view.js', 'js/setup.js', 'js/covers.js', 'js/quotes.js', 'js/usage.js', 'js/report.js', 'js/energy.js', 'js/events.js', 'js/now.js', 'js/now-sound.js', 'js/keynotes.js', 'js/bgsong.js',
+  'js/auth-pages.js', 'js/dashboard.js', 'js/tracker.js', 'js/leaderboard.js', 'js/journal.js', 'js/admin.js', 'js/learn.js', 'js/media.js', 'js/coach-learn.js', 'js/push.js', 'js/point.js', 'js/batches.js', 'js/fx.js', 'js/offline.js', 'js/family-view.js', 'js/setup.js', 'js/covers.js', 'js/quotes.js', 'js/usage.js', 'js/report.js', 'js/energy.js', 'js/events.js', 'js/now.js', 'js/now-sound.js', 'js/keynotes.js', 'js/bgsong.js', 'js/shell.js',
   'assets/icons/icon-192-2.png', 'assets/icons/icon-512-2.png', 'assets/icons/favicon-32-2.png', 'assets/icons/logo-96-2.png', 'assets/fonts/anton-latin-400.woff2'
 ];
 
 // member pages are saved too, so the app opens with no internet (it then shows the habits saved on the phone)
-const MEMBER_PAGES = ['dashboard', 'trackers', 'tracker-detail', 'leaderboard', 'journal', 'profile', 'progress', 'todo', 'learn', 'family'].map((p) => `member/${p}.html`);
+const MEMBER_PAGES = ['app', 'dashboard', 'trackers', 'tracker-detail', 'leaderboard', 'journal', 'profile', 'progress', 'todo', 'learn', 'family'].map((p) => `member/${p}.html`);
 
 self.addEventListener('install', (event) => {
   event.waitUntil((async () => {
@@ -102,7 +102,7 @@ self.addEventListener('notificationclick', (event) => {
   if (!target.href.startsWith(self.registration.scope)) return;      // only open our own pages
   event.waitUntil((async () => {
     for (const c of await self.clients.matchAll({ type: 'window', includeUncontrolled: true })) {
-      if (c.url.startsWith(self.registration.scope) && 'focus' in c) { await c.focus(); return c.navigate ? c.navigate(target.href) : null; }
+      if (c.frameType !== 'nested' && c.url.startsWith(self.registration.scope) && 'focus' in c) { await c.focus(); return c.navigate ? c.navigate(target.href) : null; }
     }
     return self.clients.openWindow(target.href);
   })());

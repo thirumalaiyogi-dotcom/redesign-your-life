@@ -220,3 +220,11 @@ All of Deepak's details live in one file: **`js/site-content.js`** (on GitHub: o
 - Coach console → Settings → **Background song**: on/off for everyone + volume (0–60%, default 15%), *Listen at this volume*. Setting `bg_song` = `{ on, vol }`; only super admins can save.
 - Member's own off switch (not shown on screens): press and hold the 10X logo for 1.5 s (again = on), or Profile → Sounds → *Play the background song*. Stored on the phone (`ryl.bg.off`).
 - To change the song: add a new file with a new name (e.g. bg-money-2.mp3) and change `SRC` in js/bgsong.js and `SONG` in js/admin.js.
+
+### Song plays on between pages: member frame (sw ryl-v134)
+- Every member page now opens inside **member/app.html** (`js/shell.js`): `js/theme-init.js` turns member/x.html into member/app.html?p=x.html, and the page runs in a full-screen frame. The song plays in app.html, so moving between pages no longer stops or restarts it, and iPhones need only the first tap.
+- A page outside the member area (login, coach console, home) always leaves the frame (theme-init + shell.js). `?solo=1` opens a member page on its own (it then plays the song itself, as before).
+- The address bar shows app.html?p=<page>, so refresh and back keep the same page. Title and theme colour follow the page inside.
+- Safe areas (notch, home bar) are handled by app.html around the frame (env() is 0 inside a frame).
+- "Install app" is caught by app.html and shared with the page inside (js/pwa.js). Push notification clicks open the top window.
+- vercel.json now allows our own pages to frame each other (X-Frame-Options SAMEORIGIN, frame-ancestors 'self'); other sites still cannot.

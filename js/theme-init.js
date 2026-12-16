@@ -2,6 +2,22 @@
 // (no flash). External file because the Content-Security-Policy forbids inline scripts.
 // Saved choice: localStorage "ryl.theme" = "light" | "dark" | "system". Default: light.
 (function () {
+  // Member pages open inside member/app.html so the background song plays on between pages (js/shell.js).
+  // ?solo=1 opens a member page on its own. A page outside the member area never stays inside that frame.
+  try {
+    var path = location.pathname;
+    var memberPage = /\/member\/[a-z-]+\.html$/.test(path) && !/\/member\/app\.html$/.test(path);
+    if (window.top === window.self) {
+      if (memberPage && !/[?&]solo=1(&|$)/.test(location.search)) {
+        document.documentElement.style.visibility = 'hidden';
+        location.replace('app.html?p=' + encodeURIComponent(path.split('/').pop() + location.search + location.hash));
+      }
+    } else {
+      var inShell = false;
+      try { inShell = window.top.location.origin === location.origin && /\/member\/app\.html$/.test(window.top.location.pathname); } catch (e) { /* other site */ }
+      if (inShell && !memberPage) window.top.location.replace(location.href);
+    }
+  } catch (e) { /* never block the page */ }
   var KEY = 'ryl.theme';
   var COLORS = { light: '#F7F8F5', dark: '#101713' };
   function saved() { try { return localStorage.getItem(KEY) || 'light'; } catch (e) { return 'light'; } }
