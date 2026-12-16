@@ -1,7 +1,7 @@
 // Service worker — DEEPAK'S 10X Life
 // Caches only the public app shell (HTML/CSS/JS/images from this site).
 // Never caches Supabase requests, so private member data never lands in the cache.
-const VERSION = 'ryl-v134';
+const VERSION = 'ryl-v135';
 const SHELL = `${VERSION}-shell`;
 const PAGES = `${VERSION}-pages`;
 const IMAGES = `${VERSION}-images`;
@@ -35,6 +35,15 @@ self.addEventListener('activate', (event) => {
   })());
 });
 
+// Member pages open inside member/app.html: let our own pages frame them even if a saved copy says otherwise.
+function frameable(res) {
+  if (!res || !res.headers || (!res.headers.has('x-frame-options') && !/frame-ancestors 'none'/.test(res.headers.get('content-security-policy') || ''))) return res;
+  const h = new Headers(res.headers);
+  h.set('x-frame-options', 'SAMEORIGIN');
+  const csp = h.get('content-security-policy'); if (csp) h.set('content-security-policy', csp.replace("frame-ancestors 'none'", "frame-ancestors 'self'"));
+  return new Response(res.body, { status: res.status, statusText: res.statusText, headers: h });
+}
+
 const sameOrigin = (url) => url.origin === self.location.origin;
 const inScope = (url) => url.href.startsWith(self.registration.scope);
 
@@ -54,8 +63,8 @@ self.addEventListener('fetch', (event) => {
       const cache = await caches.open(PAGES);
       const hit = await cache.match(key, { ignoreSearch: true });
       const fresh = fetch(req).then((res) => { if (res.ok) cache.put(key, res.clone()); return res; });
-      if (hit) { event.waitUntil(fresh.catch(() => {})); return hit; }
-      try { return await fresh; }
+      if (hit) { event.waitUntil(fresh.catch(() => {})); return frameable(hit); }
+      try { return frameable(await fresh); }
       catch { return (await caches.match('offline.html', { ignoreSearch: true })) || Response.error(); }
     })());
     return;
