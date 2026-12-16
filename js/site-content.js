@@ -94,7 +94,7 @@ export const FORMS = {
   'secret-2312': {
     title: "DEEPAK'S The One & Only Secret",
     tag: 'கனவு மெய்ப்பட · Your Search for 10X Growth Ends here!',
-    posters: ['assets/events/secret-1012-0.webp', ...['1', '2b', '3', '4', '5', '6', '7', '8', '9'].map((n) => `assets/events/secret-2312-${n}.webp`)],
+    posters: ['assets/events/secret-1012-0.webp', ...['1', '8', '2b', '3', '4', '5', '6', '7', '9'].map((n) => `assets/events/secret-2312-${n}.webp`)],
     facts: [
       ['👨🏻‍💻', '2 Days Zoom Live Masterclass'],
       ['🗓️', '23 & 24 Dec 2026 · Wednesday & Thursday'],
