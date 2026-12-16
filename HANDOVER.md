@@ -213,3 +213,10 @@ All of Deepak's details live in one file: **`js/site-content.js`** (on GitHub: o
 - Not translated on purpose: habit names, tracker names, DEEPAK sir's own lines (NOW stories, CTC key notes `.kn`), people's names and anything members type. Add `data-no-i18n` to any element that must stay as it is.
 - New English text in the member app: add its Tamil line to `js/i18n-ta.js`, or it simply stays English.
 - Every page has `translate="no"` + `<meta name="google" content="notranslate">` so Chrome's own Google Translate does not change the app.
+
+## Background song (sw ryl-v133, migration ryl_53_bg_song)
+- Deepak's request: "Money is Coming to Me" plays softly on every member page, on a loop (`assets/audio/bg-money-1.mp3`, 96 kbps, loudness-levelled; from the YouTube lyric video Deepak sent, he chose to use it).
+- `js/bgsong.js`, loaded by `js/pwa.js` on /member/ pages only. Phones allow sound only after a tap, so it starts at the first touch on each page (an installed Android app may start at once). Carries on from the same spot across pages (sessionStorage `ryl.bg.pos`). Quiet during NOW (`ryl:quiet` event from now.js), while any page audio/video plays, and in the background.
+- Coach console → Settings → **Background song**: on/off for everyone + volume (0–60%, default 15%), *Listen at this volume*. Setting `bg_song` = `{ on, vol }`; only super admins can save.
+- Member's own off switch (not shown on screens): press and hold the 10X logo for 1.5 s (again = on), or Profile → Sounds → *Play the background song*. Stored on the phone (`ryl.bg.off`).
+- To change the song: add a new file with a new name (e.g. bg-money-2.mp3) and change `SRC` in js/bgsong.js and `SONG` in js/admin.js.

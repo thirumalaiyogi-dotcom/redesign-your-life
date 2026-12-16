@@ -12,6 +12,9 @@ if ('serviceWorker' in navigator && location.protocol !== 'file:') {
   });
 }
 
+// background song (member pages only; see js/bgsong.js)
+if (/\/member\//.test(location.pathname)) import('./bgsong.js').catch(() => {});
+
 const standalone = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
 const isIOS = () => /iphone|ipad|ipod/i.test(navigator.userAgent) && !/crios|fxios/i.test(navigator.userAgent);
 const dismissed = () => { try { return Number(localStorage.getItem('ryl.install.dismissed') || 0) > Date.now() - 7 * 864e5; } catch { return false; } };

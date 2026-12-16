@@ -13,6 +13,7 @@ insert into public.app_settings(key, value, description) values
   ('streak_min_daily',       '1',  'Ticks needed in a day for it to count toward a streak'),
   ('not_done_points',        '10', 'Points for an honest ✗ Not done (never more than ✓)'),
   ('now_points',             '100', 'Points for watching NOW fully, once a day'),
+  ('bg_song',                '{"on": true, "vol": 15}', 'Background song on member pages: on/off and volume 0-100'),
   ('now_min_seconds',        '60', 'NOW must be open at least this long before I was in the NOW gives points'),
   ('open_registrations',     '["secret-1012"]', 'Program registration forms that are open (apply.html?e=<name>)')
 on conflict (key) do nothing;

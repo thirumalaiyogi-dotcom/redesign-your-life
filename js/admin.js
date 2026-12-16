@@ -1033,6 +1033,43 @@ const SCORE_KEYS = [
   ['streak_min_daily', 'Ticks needed for a streak day', 'How many habits a member must tick for the day to count toward a streak.']
 ];
 
+// Background song on member pages (js/bgsong.js). Setting bg_song = { on, vol 0–100 }.
+const SONG = '../assets/audio/bg-money-1.mp3';
+function songPanel(v, isSuper) {
+  const on = v?.on !== false, vol = Number(v?.vol ?? 15);
+  return `<section class="panel panel-pad stack bg-song" style="gap:10px">
+    <div class="row" style="justify-content:space-between;align-items:center"><b>Background song</b>${isSuper ? '' : '<span class="pill blue">View only</span>'}</div>
+    <p class="muted" style="font-size:13px">"Money is Coming to Me" plays softly on the member app, on a loop. It starts at the member's first tap (phones need a tap before any sound) and goes quiet during NOW and class audio. A member can turn it off for themselves by pressing and holding the 10X logo for 1.5 seconds, or in Profile → Sounds.</p>
+    <label class="check"><input type="checkbox" id="bg-on" ${on ? 'checked' : ''} ${isSuper ? '' : 'disabled'}>Play for all members</label>
+    <label for="bg-vol" style="font-size:14px">Volume: <b id="bg-vol-n">${vol}%</b> <small class="muted">(15% is soft, 30% is medium)</small></label>
+    <input type="range" id="bg-vol" min="0" max="60" step="5" value="${vol}" ${isSuper ? '' : 'disabled'} style="width:100%">
+    <div class="row" style="gap:8px;flex-wrap:wrap">
+      <button class="btn btn-ghost btn-sm" id="bg-test" type="button">${icon('play')}Listen at this volume</button>
+      ${isSuper ? '<button class="btn btn-gold btn-sm" id="bg-save" type="button" disabled>Save</button>' : ''}
+    </div>
+  </section>`;
+}
+function songWire(v, isSuper) {
+  const on = $('#bg-on'), vol = $('#bg-vol'), save = $('#bg-save'), test = $('#bg-test');
+  if (!vol) return;
+  const first = JSON.stringify({ on: v?.on !== false, vol: Number(v?.vol ?? 15) });
+  const now = () => ({ on: on.checked, vol: Number(vol.value) });
+  let el = null;
+  const sync = () => { $('#bg-vol-n').textContent = vol.value + '%'; if (save) save.disabled = JSON.stringify(now()) === first; if (el) el.volume = Number(vol.value) / 100; };
+  on.addEventListener('change', sync); vol.addEventListener('input', sync);
+  test.addEventListener('click', () => {
+    if (el && !el.paused) { el.pause(); test.innerHTML = `${icon('play')}Listen at this volume`; return; }
+    el = el || new Audio(SONG); el.volume = Number(vol.value) / 100; el.play().catch(() => toast("Can't play the song on this phone.", 'bad'));
+    test.innerHTML = `${icon('pause')}Stop`;
+  });
+  if (!isSuper) return;
+  save.addEventListener('click', () => withBusy(save, 'Saving…', async () => {
+    const { error } = await supabase.rpc('admin_update_setting', { p_key: 'bg_song', p_value: now() });
+    if (error) return toast(friendlyError(error), 'bad');
+    el?.pause(); toast('Background song saved. Members get it the next time they open a page.'); renderSettings();
+  }));
+}
+
 async function renderSettings() {
   const main = $('#main');
   const isSuper = me.profile.role === 'super_admin';
@@ -1056,6 +1093,7 @@ async function renderSettings() {
       <p class="muted" id="score-err" style="padding:0 16px 14px;font-size:13px;color:var(--bad-soft)"></p>
     </form>
     <div class="stack" style="gap:14px">
+      ${songPanel(val.bg_song, isSuper)}
       <section class="panel"><div class="panel-h"><h3>How scoring works</h3></div>
         <ul class="rules">
           <li>✓ Done adds the habit's points (20) instantly. ✗ Not done gives 10 for being honest (never more than ✓). Not marked gives 0. Points never go negative.</li>
@@ -1082,6 +1120,7 @@ async function renderSettings() {
       toast(error ? friendlyError(error) : data, error ? 'bad' : 'ok');
     });
   });
+  songWire(val.bg_song, isSuper);
   if (!isSuper) return;
   const form = $('#score-form'), save = $('#save-scores');
   form.addEventListener('input', (e) => {

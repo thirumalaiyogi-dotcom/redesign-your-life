@@ -21,6 +21,7 @@ import { getThemePref, setThemePref } from './theme.js';
 import { getLang, setLang } from './i18n.js';
 import { avatarBlob, cropAvatar, fileName } from './media.js';
 import { tickFx, notDonePts, soundOn, setSound } from './fx.js';
+import { bgOff, setBgOff, bgAvailable } from './bgsong.js';
 import { pushState, enablePush, disablePush, syncPush, pushSheet } from './push.js';
 import { LANDING_PAGE, COACH, WORKSHOP, waLink, workshopState, workshopDate } from './site-content.js';
 
@@ -662,6 +663,7 @@ function renderProfile() {
       <section class="card card-pad stack" style="gap:10px" aria-labelledby="snd-h">
         <div class="set-h"><span class="si">${icon('sparkles')}</span><h2 id="snd-h">Tick sound</h2></div>
         <label class="check"><input type="checkbox" id="snd-on" ${soundOn() ? 'checked' : ''}>Play a small sound and buzz when I tick a habit</label>
+        ${bgAvailable() ? `<label class="check"><input type="checkbox" id="bg-on" ${bgOff() ? '' : 'checked'}>Play the background song</label>` : ''}
       </section>
       <section class="card coach-mini" aria-label="Your coach">
         <img src="${app(COACH.face)}" alt="" width="56" height="56">
@@ -793,6 +795,7 @@ function renderProfile() {
 
   // ---- profile photo: square-cropped, small WebP in the avatars bucket ----
   $('#snd-on')?.addEventListener('change', (e) => { setSound(e.target.checked); toast(e.target.checked ? 'Tick sound on' : 'Tick sound off'); });
+  $('#bg-on')?.addEventListener('change', (e) => { setBgOff(!e.target.checked); toast(e.target.checked ? 'Song on 🔊' : 'Song off 🔇'); });
   $('#dp-file').addEventListener('change', async (e) => {
     const file = e.target.files?.[0]; e.target.value = '';
     if (!file) return;

@@ -572,6 +572,10 @@ begin
   if p_key = 'open_signup' and jsonb_typeof(p_value) <> 'boolean' then
     raise exception 'Choose open or closed.' using errcode = '22023';
   end if;
+  if p_key = 'bg_song' and not (jsonb_typeof(p_value) = 'object' and jsonb_typeof(p_value -> 'on') = 'boolean'
+       and jsonb_typeof(p_value -> 'vol') = 'number' and (p_value ->> 'vol')::numeric between 0 and 100) then
+    raise exception 'Song volume must be 0 to 100.' using errcode = '22023';
+  end if;
   update public.app_settings set value = p_value, updated_at = now(), updated_by = auth.uid() where key = p_key;
   perform public._audit('settings.update', 'app_settings', p_key, jsonb_build_object('from', v_old, 'to', p_value));
 end; $$;

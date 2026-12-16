@@ -87,10 +87,11 @@ export function openNow(onClose) {
     <div class="nw-leaf l"></div><div class="nw-leaf r"></div><img class="nw-seal1" src="${esc(SEAL())}" alt=""></div>`;   // the seal stays whole
   document.body.appendChild(el);
   document.body.style.overflow = 'hidden';
+  document.dispatchEvent(new CustomEvent('ryl:quiet', { detail: { who: 'now', on: true } }));   // background song waits
   crack();                                   // the doors opening (sound follows Profile → Sounds)
   startMusic();                              // must start inside the tap, or phones block it
   let i = 0, timer = 0, held = false;
-  const close = () => { clearTimeout(timer); stopMusic(); el.remove(); document.body.style.overflow = ''; document.removeEventListener('keydown', onKey); onClose?.(); };
+  const close = () => { clearTimeout(timer); stopMusic(); el.remove(); document.body.style.overflow = ''; document.removeEventListener('keydown', onKey); document.dispatchEvent(new CustomEvent('ryl:quiet', { detail: { who: 'now', on: false } })); onClose?.(); };
   const onKey = (e) => { if (e.key === 'Escape') close(); else if (e.key === 'ArrowRight') go(i + 1); else if (e.key === 'ArrowLeft') go(i - 1); };
   document.addEventListener('keydown', onKey);
 
