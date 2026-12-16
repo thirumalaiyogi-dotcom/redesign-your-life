@@ -70,8 +70,8 @@ export const EVENTS = [
   { id: 'ctc-2611', title: 'Corporate Theri Champions', sub: '2-day residential boot camp · Winners Hill Resort, Coimbatore',
     when: 'This weekend · Sat 28 & Sun 29 Nov', start: '2026-11-28', end: '2026-11-29',
     poster: 'assets/events/ctc-2611.webp', whatsappText: 'CTC', cta: 'WhatsApp “CTC” to block your seat', popup: true },
-  { id: 'secret-1012', title: 'The One & Only Secret', sub: 'Zoom Live Masterclass · FREE for 25 early birds', when: 'Today 10 Dec · 7.30 PM to 9.15 PM',
-    start: '2026-12-10', end: '2026-12-10', poster: 'assets/events/secret-1012-e2.webp', link: 'apply.html?e=secret-1012', cta: 'Register now (FREE for 25 early birds)', popup: true },
+  { id: 'secret-2312', title: 'The One & Only Secret', sub: '2 Days Zoom Live Masterclass · Rs 999', when: 'Wed 23 & Thu 24 Dec · 5.45 AM to 7.30 AM',
+    start: '2026-12-23', end: '2026-12-24', poster: 'assets/events/secret-2312-1.webp', link: 'apply.html?e=secret-2312', cta: 'Register now', popup: true },
   { id: '10x', title: 'The Science & Psychology of 10X', sub: '7-day online workshop · next batch', soon: true, face: true }
 ];
 
@@ -91,6 +91,26 @@ export const workshopDate = () => new Date(WORKSHOP.start + 'T00:00:00Z').toLoca
 // Program registration forms (apply.html, short link /secret). The program's name (key) must also be in the
 // app setting open_registrations, or the form says it is closed. Coaches download the list in Admin → Members.
 export const FORMS = {
+  'secret-2312': {
+    title: "DEEPAK'S The One & Only Secret",
+    tag: 'கனவு மெய்ப்பட · Your Search for 10X Growth Ends here!',
+    posters: [1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => `assets/events/secret-2312-${n}.webp`),
+    facts: [
+      ['👨🏻‍💻', '2 Days Zoom Live Masterclass'],
+      ['🗓️', '23 & 24 Dec 2026 · Wednesday & Thursday'],
+      ['⏰', '5.45 AM to 7.30 AM'],
+      ['💰', 'Investment Rs 999'],
+      ['🎁', '<b>10X Gift</b> for all YES members'],
+      ['🛡️', "Deepak's Promise: 100% Guaranteed Results"]
+    ],
+    timings: ['5.45 AM to 7.30 AM'],
+    motto: 'STOP CHASING. START ATTRACTING',
+    blurb: 'Scientific tools for real-time results only.',
+    stories: { label: 'View 8,872+ Success Stories', url: 'https://rzp.io/l/oKIz21WC8N' },
+    group: 'https://chat.whatsapp.com/LrFGG7YvXNP3ZX0p9vwTQr',
+    path: 'secret'
+  },
+  // 10 Dec 2026 masterclass (over) — kept so its registration list stays in Admin
   'secret-1012': {
     title: "DEEPAK'S The One & Only Secret",
     tag: 'Your Search for 10X Growth Ends here!',
@@ -107,6 +127,6 @@ export const FORMS = {
     blurb: 'Scientific tools for real-time results only.',
     stories: { label: 'View 8,872+ Success Stories', url: 'https://rzp.io/l/oKIz21WC8N' },
     group: 'https://chat.whatsapp.com/KgentBP4rdN4trKqznn3Dw',
-    path: 'secret'
+    path: 'apply.html?e=secret-1012'
   }
 };

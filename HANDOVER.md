@@ -229,3 +229,9 @@ All of Deepak's details live in one file: **`js/site-content.js`** (on GitHub: o
 - Safe areas (notch, home bar) are handled by app.html around the frame (env() is 0 inside a frame).
 - "Install app" is caught by app.html and shared with the page inside (js/pwa.js). Push notification clicks open the top window.
 - vercel.json now allows our own pages to frame each other (X-Frame-Options SAMEORIGIN, frame-ancestors 'self'); other sites still cannot.
+
+## The One & Only Secret — 23 & 24 Dec 2026 (event secret-2312)
+- 2 Days Zoom Live Masterclass, 5.45 AM to 7.30 AM, Rs 999. Form: FORMS['secret-2312'] in js/site-content.js, 9 posters assets/events/secret-2312-1..9.webp, link preview secret-2312-og.jpg.
+- **/secret now opens this event** (ALIAS in js/apply.js). Shown on a QR code at Deepak's Madurai event. WhatsApp group: https://chat.whatsapp.com/LrFGG7YvXNP3ZX0p9vwTQr
+- open_registrations = ["secret-2312"]; the 10 Dec event (secret-1012) is closed, its list stays in Admin → Registrations (chip per program), its form is apply.html?e=secret-1012.
+- The form only collects details; payment of Rs 999 is taken separately.
