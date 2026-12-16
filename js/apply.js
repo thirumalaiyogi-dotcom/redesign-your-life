@@ -49,7 +49,7 @@ root.innerHTML = `
       <div class="ap-tick" aria-hidden="true">✓</div>
       <h2 tabindex="-1">You are registered! 🙏</h2>
       <p id="ap-done-msg"></p>
-      <a class="btn btn-wa btn-block" href="${esc(F.group)}" target="_blank" rel="noopener">Join 10X Community Group</a>
+      <a class="btn btn-wa btn-block" href="${esc(F.group)}" target="_blank" rel="noopener">Join DEEPAK'S 10X Community Group</a>
       <p class="ap-small">Join the group to receive the Zoom link and all further updates.</p>
       <a class="btn btn-ghost btn-block" id="ap-share" target="_blank" rel="noopener">Invite your friends</a>
     </section>

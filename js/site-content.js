@@ -100,7 +100,7 @@ export const FORMS = {
       ['🗓️', '23 & 24 Dec 2026 · Wednesday & Thursday'],
       ['⏰', '5.45 AM to 7.30 AM'],
       ['💰', 'Investment Rs 999'],
-      ['🎁', '<b>10X Gift</b> for all YES members'],
+      ['🎁', '<b>10X GIFT</b> - FREE for all YES Members'],
       ['🛡️', "Deepak's Promise: 100% Guaranteed Results"]
     ],
     timings: ['5.45 AM to 7.30 AM'],
