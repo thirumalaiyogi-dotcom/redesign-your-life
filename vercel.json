@@ -45,6 +45,10 @@
     {
       "source": "/secret",
       "destination": "/apply.html"
+    },
+    {
+      "source": "/madurai",
+      "destination": "/madurai.html"
     }
   ]
 }

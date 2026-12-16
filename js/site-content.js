@@ -71,7 +71,7 @@ export const EVENTS = [
     when: 'This weekend · Sat 28 & Sun 29 Nov', start: '2026-11-28', end: '2026-11-29',
     poster: 'assets/events/ctc-2611.webp', whatsappText: 'CTC', cta: 'WhatsApp “CTC” to block your seat', popup: true },
   { id: 'secret-2312', title: 'The One & Only Secret', sub: '2 Days Zoom Live Masterclass · Rs 999', when: 'Wed 23 & Thu 24 Dec · 5.45 AM to 7.30 AM',
-    start: '2026-12-23', end: '2026-12-24', poster: 'assets/events/secret-2312-1.webp', link: 'apply.html?e=secret-2312', cta: 'Register now', popup: true },
+    start: '2026-12-23', end: '2026-12-24', poster: 'assets/events/secret-2312-1.webp', link: 'madurai', cta: 'Register now', popup: true },
   { id: '10x', title: 'The Science & Psychology of 10X', sub: '7-day online workshop · next batch', soon: true, face: true }
 ];
 
@@ -108,9 +108,9 @@ export const FORMS = {
     blurb: 'Scientific tools for real-time results only.',
     stories: { label: 'View 8,872+ Success Stories', url: 'https://rzp.io/l/oKIz21WC8N' },
     group: 'https://chat.whatsapp.com/LrFGG7YvXNP3ZX0p9vwTQr',
-    path: 'secret'
+    path: 'madurai'
   },
-  // 10 Dec 2026 masterclass (over) — kept so its registration list stays in Admin
+  // The 10 Dec 2026 masterclass form — still the short link /secret
   'secret-1012': {
     title: "DEEPAK'S The One & Only Secret",
     tag: 'Your Search for 10X Growth Ends here!',
@@ -127,6 +127,6 @@ export const FORMS = {
     blurb: 'Scientific tools for real-time results only.',
     stories: { label: 'View 8,872+ Success Stories', url: 'https://rzp.io/l/oKIz21WC8N' },
     group: 'https://chat.whatsapp.com/KgentBP4rdN4trKqznn3Dw',
-    path: 'apply.html?e=secret-1012'
+    path: 'secret'
   }
 };

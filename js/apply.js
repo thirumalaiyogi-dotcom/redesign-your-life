@@ -4,8 +4,8 @@
 import { supabase, shareLink } from './supabase.js';
 import { FORMS } from './site-content.js';
 
-// short links: /secret → the current Secret masterclass (vercel.json rewrites /secret to this page)
-const ALIAS = { secret: 'secret-2312' };
+// short links (vercel.json): /secret → apply.html (10 Dec form), /madurai → madurai.html (23-24 Dec form, own link preview)
+const ALIAS = { secret: 'secret-1012', madurai: 'secret-2312' };
 
 const $ = (s, r = document) => r.querySelector(s);
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));

@@ -232,6 +232,6 @@ All of Deepak's details live in one file: **`js/site-content.js`** (on GitHub: o
 
 ## The One & Only Secret — 23 & 24 Dec 2026 (event secret-2312)
 - 2 Days Zoom Live Masterclass, 5.45 AM to 7.30 AM, Rs 999. Form: FORMS['secret-2312'] in js/site-content.js, 9 posters assets/events/secret-2312-1..9.webp, link preview secret-2312-og.jpg.
-- **/secret now opens this event** (ALIAS in js/apply.js). Shown on a QR code at Deepak's Madurai event. WhatsApp group: https://chat.whatsapp.com/LrFGG7YvXNP3ZX0p9vwTQr
-- open_registrations = ["secret-2312"]; the 10 Dec event (secret-1012) is closed, its list stays in Admin → Registrations (chip per program), its form is apply.html?e=secret-1012.
+- Own short link **/madurai** → madurai.html (a copy of apply.html with this event's link preview; keep the two in step). Shown on a QR code at Deepak's Madurai event. The seal image (secret-1012-0) is the first poster. WhatsApp group: https://chat.whatsapp.com/LrFGG7YvXNP3ZX0p9vwTQr
+- /secret still opens the 10 Dec form (secret-1012), as Deepak asked. open_registrations = ["secret-1012", "secret-2312"]. Admin → Registrations has a chip per program.
 - The form only collects details; payment of Rs 999 is taken separately.
