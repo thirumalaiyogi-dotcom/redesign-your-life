@@ -90,6 +90,25 @@ strip?.addEventListener('click', () => {
 const shareText = `*${F.title.toUpperCase()}*\n${F.tag}\n${F.facts.map(([e, t]) => `${e} ${t.replace(/<[^>]+>/g, '')}`).join('\n')}\n\nRegister here 👇\n${link}`;
 $('#ap-share').href = `https://wa.me/?text=${encodeURIComponent(shareText)}`;
 
+// Background song (F.song): phones play sound only after a tap, so it starts at the first touch on the page and
+// loops. The round 🔊 button at the top right turns it off / on (remembered on this phone).
+if (F.song) {
+  const KEY = 'ryl.apsong.off';
+  const isOff = () => { try { return localStorage.getItem(KEY) === '1'; } catch { return false; } };
+  const setOff = (v) => { try { localStorage.setItem(KEY, v ? '1' : '0'); } catch { /* private mode */ } };
+  const el = new Audio(F.song); el.loop = true; el.preload = 'auto'; el.volume = 0.6;
+  const btn = document.createElement('button');
+  btn.type = 'button'; btn.className = 'ap-song';
+  const show = () => { const on = !el.paused; btn.textContent = on ? '🔊' : '🔇'; btn.setAttribute('aria-label', on ? 'Turn the song off' : 'Play the song'); };
+  el.addEventListener('play', show); el.addEventListener('pause', show);
+  const play = (e) => { if (e?.target?.closest?.('.ap-song') || isOff() || !el.paused || document.hidden) return; el.play().catch(() => {}); };
+  btn.addEventListener('click', () => { if (el.paused) { setOff(false); el.play().catch(() => {}); } else { setOff(true); el.pause(); } });
+  document.body.appendChild(btn); show();
+  play();
+  ['pointerdown', 'touchend', 'keydown'].forEach((t) => addEventListener(t, play, true));
+  document.addEventListener('visibilitychange', () => { if (document.hidden) el.pause(); else play(); });
+}
+
 function err(input, msg) {
   const f = input.closest('.field'); f.classList.toggle('invalid', !!msg);
   f.querySelector('.err').textContent = msg || ''; return !msg;

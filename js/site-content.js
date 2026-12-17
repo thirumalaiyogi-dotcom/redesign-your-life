@@ -108,6 +108,7 @@ export const FORMS = {
     blurb: 'Scientific tools for real-time results only.',
     stories: { label: 'View 8,872+ Success Stories', url: 'https://rzp.io/l/oKIz21WC8N' },
     group: 'https://chat.whatsapp.com/LrFGG7YvXNP3ZX0p9vwTQr',
+    song: 'assets/audio/madurai-1.mp3',          // "எண்ணம் போல் வாழ்க்கை" (two versions), plays on a loop (js/apply.js)
     path: 'madurai'
   },
   // The 10 Dec 2026 masterclass form — still the short link /secret

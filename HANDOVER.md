@@ -235,3 +235,4 @@ All of Deepak's details live in one file: **`js/site-content.js`** (on GitHub: o
 - Own short link **/madurai** → madurai.html (a copy of apply.html with this event's link preview; keep the two in step). Shown on a QR code at Deepak's Madurai event. The seal image (secret-1012-0) is the first poster. WhatsApp group: https://chat.whatsapp.com/LrFGG7YvXNP3ZX0p9vwTQr
 - /secret still opens the 10 Dec form (secret-1012), as Deepak asked. open_registrations = ["secret-1012", "secret-2312"]. Admin → Registrations has a chip per program.
 - The form only collects details; payment of Rs 999 is taken separately.
+- /madurai plays a song on a loop (FORMS['secret-2312'].song = assets/audio/madurai-1.mp3: two versions of "எண்ணம் போல் வாழ்க்கை", 29 s, cross-faded). Starts at the first touch; the round 🔊 button at the top right turns it off/on (localStorage ryl.apsong.off). Any form can get a song the same way (`song:` in FORMS).
