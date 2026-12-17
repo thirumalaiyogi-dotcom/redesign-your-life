@@ -2,7 +2,7 @@
 import { icon } from './icons.js';
 import { app, supabase } from './supabase.js';
 import { toggleTheme, currentTheme } from './theme.js';
-import { setBgOff } from './bgsong.js';
+import { setBgOff, setBgSong, bgSong, SONGS } from './bgsong.js';
 export { icon };
 
 export const $ = (sel, root = document) => root.querySelector(sel);
@@ -237,22 +237,39 @@ function songState() {
 }
 function songBtnHTML() {
   const s = songState(); if (!s.shown) return '';
-  return `<button class="iconbtn song-btn" id="song-btn" type="button" aria-pressed="${s.off ? 'false' : 'true'}" aria-label="${s.off ? 'Play the background song' : 'Mute the background song'}" title="${s.off ? 'Song off' : 'Song on'}">${icon(s.off ? 'volume-x' : 'volume-2')}</button>`;
+  return `<button class="iconbtn song-btn" id="song-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Background song" title="${s.off ? 'Song off' : 'Song on'}">${icon(s.off ? 'volume-x' : 'volume-2')}</button>`;
 }
 function songBtnSync() {
   const b = $('#song-btn'); if (!b) return;
   const s = songState();
   b.hidden = !s.shown;
   b.innerHTML = icon(s.off ? 'volume-x' : 'volume-2');
-  b.setAttribute('aria-pressed', s.off ? 'false' : 'true');
-  b.setAttribute('aria-label', s.off ? 'Play the background song' : 'Mute the background song');
   b.title = s.off ? 'Song off' : 'Song on';
 }
+// The 🔊 button opens a short list: every song, or no song. The pick is saved on the phone.
+function songMenuClose() { $('#song-menu')?.remove(); $('#song-btn')?.setAttribute('aria-expanded', 'false'); }
+function songMenuOpen() {
+  const s = songState(), cur = s.off ? 'off' : bgSong();
+  const item = (id, title, sub, ic) => `<button type="button" role="menuitemradio" aria-checked="${cur === id}" data-song="${id}">
+      <span class="sm-dot" aria-hidden="true"></span><span class="sm-t">${ic ? `<span aria-hidden="true">${ic}</span> ` : ''}<span>${esc(title)}</span>${sub ? `<small>${esc(sub)}</small>` : ''}</span></button>`;
+  const m = document.createElement('div');
+  m.className = 'song-menu'; m.id = 'song-menu'; m.setAttribute('role', 'menu'); m.setAttribute('aria-label', 'Background song');
+  m.innerHTML = `<p class="sm-h">🎵 Background song</p>
+    ${SONGS.map((x) => item(x.id, x.title, x.sub)).join('')}
+    ${item('off', 'No song', '', '🔇')}`;
+  document.body.appendChild(m);
+  $('#song-btn')?.setAttribute('aria-expanded', 'true');
+  m.querySelector('[aria-checked="true"]')?.focus();
+}
+document.addEventListener('pointerdown', (e) => { if ($('#song-menu') && !e.target.closest('#song-menu, #song-btn')) songMenuClose(); }, true);
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && $('#song-menu')) { songMenuClose(); $('#song-btn')?.focus(); } });
 document.addEventListener('click', (e) => {
-  if (!e.target.closest('#song-btn')) return;
-  const off = !songState().off;
-  setBgOff(off);                       // straight away, inside the tap, so phones allow the song to start
-  songBtnSync(); toast(off ? 'Song off 🔇' : 'Song on 🔊');
+  if (e.target.closest('#song-btn')) { if ($('#song-menu')) songMenuClose(); else songMenuOpen(); return; }
+  const pick = e.target.closest('#song-menu [data-song]'); if (!pick) return;
+  const id = pick.dataset.song;
+  if (id === 'off') setBgOff(true); else setBgSong(id);   // straight away, inside the tap, so phones allow the song to start
+  songMenuClose(); songBtnSync();
+  toast(id === 'off' ? 'Song off 🔇' : `🎵 ${SONGS.find((x) => x.id === id)?.title || ''}`);
 });
 document.addEventListener('ryl:bgchange', songBtnSync);
 document.addEventListener('themechange', () => {

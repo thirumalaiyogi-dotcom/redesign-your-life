@@ -5,6 +5,7 @@ import { renderSessions, memberExtras, openPointMedia } from './coach-learn.js';
 import { renderBatches, loginMessage, waLink, loadXlsx } from './batches.js';
 import { reportCard } from './report.js';
 import { FORMS } from './site-content.js';
+import { SONGS, songSrc } from './bgsong.js';
 import { loadEnergy, energyRowHTML, animateNeedles } from './energy.js';
 import { pushState, enablePush, syncPush, pushSheet } from './push.js';
 import { $, $$, icon, esc, toast, withBusy, confirmDialog, coachTopbar, initials,
@@ -1033,14 +1034,15 @@ const SCORE_KEYS = [
   ['streak_min_daily', 'Ticks needed for a streak day', 'How many habits a member must tick for the day to count toward a streak.']
 ];
 
-// Background song on member pages (js/bgsong.js). Setting bg_song = { on, vol 0–100 }.
-const SONG = '../assets/audio/bg-mix-1.mp3';
+// Background song on member pages (js/bgsong.js). Setting bg_song = { on, vol 0–100, song: default song id }.
 function songPanel(v, isSuper) {
-  const on = v?.on !== false, vol = Number(v?.vol ?? 15);
+  const on = v?.on !== false, vol = Number(v?.vol ?? 15), def = SONGS.some((x) => x.id === v?.song) ? v.song : 'all';
   return `<section class="panel panel-pad stack bg-song" style="gap:10px">
     <div class="row" style="justify-content:space-between;align-items:center"><b>Background song</b>${isSuper ? '' : '<span class="pill blue">View only</span>'}</div>
-    <p class="muted" style="font-size:13px">Three songs play softly on the member app, one after another, on a loop: "Money is Coming to Me", "Om Namah Shivaya" and "Achamillai". It starts at the member's first tap (phones need a tap before any sound) and goes quiet during NOW and class audio. A member can turn it off for themselves by pressing and holding the 10X logo for 1.5 seconds, or in Profile → Sounds.</p>
+    <p class="muted" style="font-size:13px">Plays softly on the member app, on a loop. It starts at the member's first tap (phones need a tap before any sound) and goes quiet during NOW and class audio. Each member can pick another song, or no song, from the 🔊 button at the top of the app. Members who have not picked one hear the song chosen here.</p>
     <label class="check"><input type="checkbox" id="bg-on" ${on ? 'checked' : ''} ${isSuper ? '' : 'disabled'}>Play for all members</label>
+    <div class="field"><label for="bg-song">Song for members who have not picked one</label>
+    <select id="bg-song" ${isSuper ? '' : 'disabled'}>${SONGS.map((x) => `<option value="${x.id}" ${x.id === def ? 'selected' : ''}>${esc(x.title)}${x.sub ? ` (${esc(x.sub.toLowerCase())})` : ''}</option>`).join('')}</select></div>
     <label for="bg-vol" style="font-size:14px">Volume: <b id="bg-vol-n">${vol}%</b> <small class="muted">(15% is soft, 30% is medium)</small></label>
     <input type="range" id="bg-vol" min="0" max="60" step="5" value="${vol}" ${isSuper ? '' : 'disabled'} style="width:100%">
     <div class="row" style="gap:8px;flex-wrap:wrap">
@@ -1050,17 +1052,20 @@ function songPanel(v, isSuper) {
   </section>`;
 }
 function songWire(v, isSuper) {
-  const on = $('#bg-on'), vol = $('#bg-vol'), save = $('#bg-save'), test = $('#bg-test');
+  const on = $('#bg-on'), vol = $('#bg-vol'), song = $('#bg-song'), save = $('#bg-save'), test = $('#bg-test');
   if (!vol) return;
-  const first = JSON.stringify({ on: v?.on !== false, vol: Number(v?.vol ?? 15) });
-  const now = () => ({ on: on.checked, vol: Number(vol.value) });
+  const now = () => ({ on: on.checked, vol: Number(vol.value), song: song.value });
+  const first = JSON.stringify(now());
   let el = null;
+  const label = () => { test.innerHTML = el && !el.paused ? `${icon('pause')}Stop` : `${icon('play')}Listen at this volume`; };
   const sync = () => { $('#bg-vol-n').textContent = vol.value + '%'; if (save) save.disabled = JSON.stringify(now()) === first; if (el) el.volume = Number(vol.value) / 100; };
   on.addEventListener('change', sync); vol.addEventListener('input', sync);
+  song.addEventListener('change', () => { sync(); if (el && !el.paused) { el.src = songSrc(song.value); el.play().catch(() => {}); } });
   test.addEventListener('click', () => {
-    if (el && !el.paused) { el.pause(); test.innerHTML = `${icon('play')}Listen at this volume`; return; }
-    el = el || new Audio(SONG); el.volume = Number(vol.value) / 100; el.play().catch(() => toast("Can't play the song on this phone.", 'bad'));
-    test.innerHTML = `${icon('pause')}Stop`;
+    if (el && !el.paused) { el.pause(); return label(); }
+    if (!el) el = new Audio();
+    if (el.src !== songSrc(song.value)) el.src = songSrc(song.value);
+    el.volume = Number(vol.value) / 100; el.play().then(label, () => toast("Can't play the song on this phone.", 'bad'));
   });
   if (!isSuper) return;
   save.addEventListener('click', () => withBusy(save, 'Saving…', async () => {
