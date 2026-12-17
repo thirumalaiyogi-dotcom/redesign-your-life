@@ -16,6 +16,7 @@ export const SONGS = [
   { id: 'all', title: 'All songs', sub: 'One after another', file: 'bg-mix-2.mp3' },
   { id: 'money', title: 'Money is Coming to Me', file: 'song-money-1.mp3' },
   { id: 'om', title: 'Om Namah Shivaya', file: 'song-om-1.mp3' },
+  { id: 'om21', title: 'Aum Namah Shivaya', sub: 'Sadhguru · 21 minutes', file: 'song-om-21min-1.mp3' },
   { id: 'achamillai', title: 'Achamillai', file: 'song-achamillai-1.mp3' },
   { id: 'ennam', title: 'Ennam Pol Vazhkai', file: 'song-ennam-1.mp3' }
 ];
@@ -43,7 +44,7 @@ function makePlayer() {
 
   function setup() {
     if (el) return;
-    el = new Audio(); el.loop = true; el.preload = 'auto';
+    el = new Audio(); el.loop = true; el.preload = 'metadata';   // streams: the 21-minute song is 10 MB
     let pos = null; try { pos = JSON.parse(get(sessionStorage, POS)); } catch { /* none */ }
     load(bgSong(), pos && pos.id === bgSong() ? Number(pos.t) : 0);
     const C = window.AudioContext || window.webkitAudioContext;

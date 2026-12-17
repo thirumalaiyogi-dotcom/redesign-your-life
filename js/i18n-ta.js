@@ -235,6 +235,8 @@ export const TA = {
   'All songs': 'எல்லா பாட்டும்',
   'One after another': 'ஒன்றன் பின் ஒன்றாக',
   'Om Namah Shivaya': 'ஓம் நமசிவாய',
+  'Aum Namah Shivaya': 'ஓம் நமசிவாய (முழு)',
+  'Sadhguru · 21 minutes': 'சத்குரு · 21 நிமிடம்',
   'Achamillai': 'அச்சமில்லை',
   'Ennam Pol Vazhkai': 'எண்ணம் போல் வாழ்க்கை',
   'No song': 'பாட்டு வேண்டாம்',
