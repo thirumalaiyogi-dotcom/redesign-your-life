@@ -2,6 +2,7 @@
 import { icon } from './icons.js';
 import { app, supabase } from './supabase.js';
 import { toggleTheme, currentTheme } from './theme.js';
+import { setBgOff } from './bgsong.js';
 export { icon };
 
 export const $ = (sel, root = document) => root.querySelector(sel);
@@ -221,12 +222,39 @@ export function memberTopbar(profile, email, extraHTML = '') {
   const dark = currentTheme() === 'dark';
   const coach = profile?.role === 'admin' || profile?.role === 'super_admin';
   return `${coach ? `<div class="preview-bar">${icon('eye')}<span>Member view: this is what members see</span><a href="${app('admin/dashboard.html')}">${icon('arrow-left')}Coach console</a></div>` : ''}<div class="dash-top">${brandHTML(app('member/dashboard.html'))}
-    <div class="actions">${extraHTML}
+    <div class="actions">${extraHTML}${songBtnHTML()}
       <button class="iconbtn theme-btn" id="theme-btn" type="button" aria-label="${dark ? 'Switch to light mode' : 'Switch to dark mode'}" title="${dark ? 'Light mode' : 'Dark mode'}">${icon(dark ? 'sun' : 'moon')}</button>
       <a class="avatar-link" href="${app('member/profile.html')}" aria-label="My profile">${avatarHTML(profile, email)}</a>
     </div></div>`;
 }
 document.addEventListener('click', (e) => { if (e.target.closest('#theme-btn')) toggleTheme(); });
+
+// Background song on/off button in the member top bar (js/bgsong.js). Shown only while the coach has the song on.
+const lsGet = (k) => { try { return localStorage.getItem(k); } catch { return null; } };
+function songState() {
+  let c = { on: true, vol: 15 }; try { c = JSON.parse(lsGet('ryl.bg.cfg')) || c; } catch { /* default */ }
+  return { shown: !!c.on && Number(c.vol) > 0, off: lsGet('ryl.bg.off') === '1' };
+}
+function songBtnHTML() {
+  const s = songState(); if (!s.shown) return '';
+  return `<button class="iconbtn song-btn" id="song-btn" type="button" aria-pressed="${s.off ? 'false' : 'true'}" aria-label="${s.off ? 'Play the background song' : 'Mute the background song'}" title="${s.off ? 'Song off' : 'Song on'}">${icon(s.off ? 'volume-x' : 'volume-2')}</button>`;
+}
+function songBtnSync() {
+  const b = $('#song-btn'); if (!b) return;
+  const s = songState();
+  b.hidden = !s.shown;
+  b.innerHTML = icon(s.off ? 'volume-x' : 'volume-2');
+  b.setAttribute('aria-pressed', s.off ? 'false' : 'true');
+  b.setAttribute('aria-label', s.off ? 'Play the background song' : 'Mute the background song');
+  b.title = s.off ? 'Song off' : 'Song on';
+}
+document.addEventListener('click', (e) => {
+  if (!e.target.closest('#song-btn')) return;
+  const off = !songState().off;
+  setBgOff(off);                       // straight away, inside the tap, so phones allow the song to start
+  songBtnSync(); toast(off ? 'Song off 🔇' : 'Song on 🔊');
+});
+document.addEventListener('ryl:bgchange', songBtnSync);
 document.addEventListener('themechange', () => {
   const b = $('#theme-btn'); if (!b) return;
   const dark = currentTheme() === 'dark';

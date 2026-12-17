@@ -68,7 +68,7 @@ function makePlayer() {
   // Listen on a page: taps start the song, NOW and page audio/video make it wait.
   function listen(win) {
     const doc = win.document;
-    const tap = () => { if (want() && !playing()) start(); };
+    const tap = (e) => { if (e?.target?.closest?.('#song-btn')) return; if (want() && !playing()) start(); };
     ['pointerdown', 'touchend', 'keydown'].forEach((t) => win.addEventListener(t, tap, true));
     doc.addEventListener('ryl:quiet', (e) => hush(e.detail?.who || 'now', !!e.detail?.on));
     const busy = () => [...doc.querySelectorAll('audio, video')].some((m) => !m.paused && !m.ended);
@@ -89,7 +89,7 @@ function makePlayer() {
 let local = null;                           // this page's own player (app.html, or a page opened on its own)
 const player = () => shellSong() || local;
 
-export function setBgOff(off) { put(localStorage, OFF, off ? '1' : '0'); player()?.apply(); }
+export function setBgOff(off) { put(localStorage, OFF, off ? '1' : '0'); player()?.apply(); document.dispatchEvent(new Event('ryl:bgchange')); }
 
 if (HOST) {
   local = makePlayer();
@@ -107,6 +107,7 @@ if (HOST) {
       const v = data?.value; if (!v || typeof v !== 'object') return;
       put(localStorage, CFG, JSON.stringify({ on: !!v.on, vol: Number(v.vol) || 0 }));
       player()?.apply();
+      document.dispatchEvent(new Event('ryl:bgchange'));
     }).catch(() => {});
 
   // hidden switch: press and hold the 10X logo at the top
