@@ -15,8 +15,8 @@
 export const SONGS = [
   { id: 'all', title: 'All songs', sub: 'One after another', file: 'bg-mix-2.mp3' },
   { id: 'money', title: 'Money is Coming to Me', file: 'song-money-1.mp3' },
-  { id: 'om', title: 'Om Namah Shivaya', file: 'song-om-1.mp3' },
-  { id: 'om21', title: 'GRATITUDE', sub: 'Aum Namah Shivaya · 21 minutes', file: 'song-om-21min-1.mp3' },
+  { id: 'om', title: 'GRATITUDE', file: 'song-om-1.mp3' },                                   // the 1-minute Om Namah Shivaya short
+  { id: 'om21', title: 'Aum Namah Shivaya', sub: '21 minutes', file: 'song-om-21min-1.mp3' },     // Sadhguru, Reprise
   { id: 'achamillai', title: 'Achamillai', file: 'song-achamillai-1.mp3' },
   { id: 'ennam', title: 'Ennam Pol Vazhkai', file: 'song-ennam-1.mp3' }
 ];
