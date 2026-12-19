@@ -130,6 +130,7 @@ export const FORMS = {
     blurb: 'Scientific tools for real-time results only.',
     stories: { label: 'View 8,872+ Success Stories', url: 'https://rzp.io/l/oKIz21WC8N' },
     group: 'https://chat.whatsapp.com/LrFGG7YvXNP3ZX0p9vwTQr',
+    song: 'assets/audio/song-ennam-1.mp3',          // same song as /madurai
     path: 'secret'
   },
   // The 10 Dec 2026 masterclass form (over) — kept so its list stays in Admin
