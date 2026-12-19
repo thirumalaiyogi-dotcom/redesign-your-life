@@ -47,3 +47,5 @@ body[data-page="apply"] { background: #1a0a0c; color: var(--c-text); min-height:
   -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); box-shadow: 0 2px 10px rgba(0, 0, 0, .35); }
 .ap-facts a { color: #9a3412; font-weight: 700; text-decoration: underline; }
 .ap-facts s { opacity: .65; }
+.ap-after { margin: 4px 0 0; padding: 10px 12px; background: #fbf4e6; border: 1px solid #efdfbd; border-radius: 12px; font-size: 15px; }
+.ap-after a { color: #9a3412; font-weight: 700; text-decoration: underline; }

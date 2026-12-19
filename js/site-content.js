@@ -122,7 +122,6 @@ export const FORMS = {
       ['🗓️', '23 & 24 Dec 2026 · Wednesday & Thursday'],
       ['⏰', '5.45 AM to 7.30 AM'],
       ['🎟️', '<s>Rs 999</s> <b>FREE</b> for the first 25 Early Birds'],
-      ['📲', 'WhatsApp <b>“10X”</b> to <a href="https://wa.me/919566664565?text=10X" target="_blank" rel="noopener">95666 64565</a> to block your seat now!'],
       ['🛡️', "Deepak's Promise: 100% Guaranteed Results"]
     ],
     timings: ['5.45 AM to 7.30 AM'],
@@ -131,6 +130,8 @@ export const FORMS = {
     stories: { label: 'View 8,872+ Success Stories', url: 'https://rzp.io/l/oKIz21WC8N' },
     group: 'https://chat.whatsapp.com/LrFGG7YvXNP3ZX0p9vwTQr',
     song: 'assets/audio/song-ennam-1.mp3',          // same song as /madurai
+    // shown only after they register (Deepak, 19 Dec)
+    after: '📲 For more details, WhatsApp <b>“10X”</b> to <a href="https://wa.me/919566664565?text=10X" target="_blank" rel="noopener">95666 64565</a>',
     path: 'secret'
   },
   // The 10 Dec 2026 masterclass form (over) — kept so its list stays in Admin
