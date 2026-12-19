@@ -70,8 +70,8 @@ export const EVENTS = [
   { id: 'ctc-2611', title: 'Corporate Theri Champions', sub: '2-day residential boot camp · Winners Hill Resort, Coimbatore',
     when: 'This weekend · Sat 28 & Sun 29 Nov', start: '2026-11-28', end: '2026-11-29',
     poster: 'assets/events/ctc-2611.webp', whatsappText: 'CTC', cta: 'WhatsApp “CTC” to block your seat', popup: true },
-  { id: 'secret-2312', title: 'The One & Only Secret', sub: '2 Days Zoom Live Masterclass · Rs 999', when: 'Wed 23 & Thu 24 Dec · 5.45 AM to 7.30 AM',
-    start: '2026-12-23', end: '2026-12-24', poster: 'assets/events/secret-2312-1.webp', link: 'madurai', cta: 'Register now', popup: true },
+  { id: 'secret-2312', title: 'The One & Only Secret', sub: '2 Days Zoom Live Masterclass · FREE for first 25 early birds', when: 'Wed 23 & Thu 24 Dec · 5.45 AM to 7.30 AM',
+    start: '2026-12-23', end: '2026-12-24', poster: 'assets/events/secret-2312-free1.webp', link: 'secret', cta: 'Register now (FREE for 25 early birds)', popup: true },
   { id: '10x', title: 'The Science & Psychology of 10X', sub: '7-day online workshop · next batch', soon: true, face: true }
 ];
 
@@ -94,7 +94,8 @@ export const FORMS = {
   'secret-2312': {
     title: "DEEPAK'S The One & Only Secret",
     tag: 'கனவு மெய்ப்பட · Your Search for 10X Growth Ends here!',
-    posters: ['assets/events/secret-1012-0.webp', ...['1', '2b', '8', '3', '4', '5', '6', '7', '9'].map((n) => `assets/events/secret-2312-${n}.webp`)],
+    // first: Deepak at the YES stall (Deepak, 19 Dec: "as first picture in YES Registration form only")
+    posters: ['assets/events/secret-2312-yes.webp', 'assets/events/secret-1012-0.webp', ...['1', '2b', '8', '3', '4', '5', '6', '7', '9'].map((n) => `assets/events/secret-2312-${n}.webp`)],
     facts: [
       ['👨🏻‍💻', '2 Days Zoom Live Masterclass'],
       ['🗓️', '23 & 24 Dec 2026 · Wednesday & Thursday'],
@@ -111,7 +112,27 @@ export const FORMS = {
     song: 'assets/audio/song-ennam-1.mp3',          // "எண்ணம் போல் வாழ்க்கை" (two versions), plays on a loop (js/apply.js)
     path: 'madurai'
   },
-  // The 10 Dec 2026 masterclass form — still the short link /secret
+  // Same 23 & 24 Dec masterclass for everyone: FREE for the first 25 early birds. Short link /secret (Deepak, 19 Dec).
+  'secret-2312f': {
+    title: "DEEPAK'S The One & Only Secret",
+    tag: 'கனவு மெய்ப்பட · Your Search for 10X Growth Ends here!',
+    posters: ['assets/events/secret-1012-0.webp', ...['free1', 'free2', '8', '3', '4', '5', '6', '7', '9'].map((n) => `assets/events/secret-2312-${n}.webp`)],
+    facts: [
+      ['👨🏻‍💻', '2 Days Zoom Live Masterclass'],
+      ['🗓️', '23 & 24 Dec 2026 · Wednesday & Thursday'],
+      ['⏰', '5.45 AM to 7.30 AM'],
+      ['🎟️', '<s>Rs 999</s> <b>FREE</b> for the first 25 Early Birds'],
+      ['📲', 'WhatsApp <b>“10X”</b> to <a href="https://wa.me/919566664565?text=10X" target="_blank" rel="noopener">95666 64565</a> to block your seat now!'],
+      ['🛡️', "Deepak's Promise: 100% Guaranteed Results"]
+    ],
+    timings: ['5.45 AM to 7.30 AM'],
+    motto: 'STOP CHASING. START ATTRACTING',
+    blurb: 'Scientific tools for real-time results only.',
+    stories: { label: 'View 8,872+ Success Stories', url: 'https://rzp.io/l/oKIz21WC8N' },
+    group: 'https://chat.whatsapp.com/LrFGG7YvXNP3ZX0p9vwTQr',
+    path: 'secret'
+  },
+  // The 10 Dec 2026 masterclass form (over) — kept so its list stays in Admin
   'secret-1012': {
     title: "DEEPAK'S The One & Only Secret",
     tag: 'Your Search for 10X Growth Ends here!',
@@ -128,6 +149,6 @@ export const FORMS = {
     blurb: 'Scientific tools for real-time results only.',
     stories: { label: 'View 8,872+ Success Stories', url: 'https://rzp.io/l/oKIz21WC8N' },
     group: 'https://chat.whatsapp.com/KgentBP4rdN4trKqznn3Dw',
-    path: 'secret'
+    path: 'apply.html?e=secret-1012'
   }
 };
