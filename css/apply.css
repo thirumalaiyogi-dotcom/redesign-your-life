@@ -49,3 +49,14 @@ body[data-page="apply"] { background: #1a0a0c; color: var(--c-text); min-height:
 .ap-facts s { opacity: .65; }
 .ap-after { margin: 4px 0 0; padding: 10px 12px; background: #fbf4e6; border: 1px solid #efdfbd; border-radius: 12px; font-size: 15px; }
 .ap-after a { color: #9a3412; font-weight: 700; text-decoration: underline; }
+
+/* extra sections from FORMS[...].extra: Why attend, mentor, promise */
+.ap-why, .ap-mentor { margin-top: 16px; }
+.ap-why h2, .ap-mentor h2 { margin: 0 0 6px; font-size: 17px; letter-spacing: .04em; color: #7a1f1f; }
+.ap-why-lead { margin: 0 0 8px; font-weight: 700; }
+.ap-why ul, .ap-mentor ul { margin: 0; padding-left: 20px; display: grid; gap: 6px; font-size: 15px; line-height: 1.45; }
+.ap-mentor p { margin: 0 0 6px; font-size: 16px; }
+.ap-promise { margin-top: 16px; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 12px; text-align: center;
+  background: linear-gradient(135deg, #fff4d6, #f3d88a); border: 1px solid #e2bf62; border-radius: 14px; color: #5a1414; }
+.ap-promise b { font-size: 17px; letter-spacing: .04em; }
+.ap-promise span { font-size: 14px; font-weight: 600; }

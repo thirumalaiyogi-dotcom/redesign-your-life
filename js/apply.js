@@ -29,6 +29,7 @@ root.innerHTML = `
     <h1>${esc(F.title)}</h1>
     <p class="ap-tag">${esc(F.tag)}</p>
     <ul class="ap-facts">${F.facts.map(([e, t]) => `<li><span aria-hidden="true">${e}</span><span>${t}</span></li>`).join('')}</ul>
+    ${F.extra || ''}
     <form class="form" id="ap-form" novalidate>
       <h2>Registration form</h2>
       <div id="notice" hidden></div>

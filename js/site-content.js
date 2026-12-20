@@ -121,14 +121,23 @@ export const FORMS = {
       ['👨🏻‍💻', '2 Days Zoom Live Masterclass'],
       ['🗓️', '23 & 24 Dec 2026 · Wednesday & Thursday'],
       ['⏰', '5.45 AM to 7.30 AM'],
-      ['🎟️', '<s>Rs 999</s> <b>FREE</b> for the first 25 Early Birds'],
-      ['🛡️', "Deepak's Promise: 100% Guaranteed Results"]
+      ['🎟️', '<s>Rs 999</s> <b>FREE</b> for the first 25 Early Birds']
     ],
+    // Deepak's text, 20 Dec 2026 (shown under the details, above the form)
+    extra: `<section class="ap-why"><h2>WHY ATTEND</h2>
+      <p class="ap-why-lead">Not Growing 10X? This program is for you!</p>
+      <ul><li>Scientific Mind Mastery Techniques to develop <b>Lazer Sharp Focus, Creativity &amp; Problem Solving Skills</b></li>
+        <li>Achieve <b>10X Growth &amp; Wealth</b> to Manifest your Dream Life effortlessly</li>
+        <li><b>Stop</b> Overthinking, Laziness, Procrastination &amp; Stress <b>permanently</b></li></ul></section>
+      <section class="ap-mentor"><h2>10X MENTOR</h2>
+      <p><b>DEEPAK RAJKUMAR</b></p>
+      <ul><li>Certified EFT Tapping MINDSET Specialist</li><li>India's First 10X LIFE COACH</li><li>Ex Marketing Manager: TATA, FIAT &amp; ENFIELD</li></ul></section>
+      <section class="ap-promise"><b>🛡️ DEEPAK'S PROMISE</b><span>8,872+ Success Stories</span></section>`,
     timings: ['5.45 AM to 7.30 AM'],
     motto: 'STOP CHASING. START ATTRACTING',
     blurb: 'Scientific tools for real-time results only.',
     stories: { label: 'View 8,872+ Success Stories', url: 'https://rzp.io/l/oKIz21WC8N' },
-    group: 'https://chat.whatsapp.com/LrFGG7YvXNP3ZX0p9vwTQr',
+    group: 'https://chat.whatsapp.com/KgentBP4rdN4trKqznn3Dw',   // Deepak, 20 Dec
     song: 'assets/audio/song-ennam-1.mp3',          // same song as /madurai
     // shown only after they register (Deepak, 19 Dec)
     after: '📲 For more details, WhatsApp <b>“10X”</b> to <a href="https://wa.me/919566664565?text=10X" target="_blank" rel="noopener">95666 64565</a>',
