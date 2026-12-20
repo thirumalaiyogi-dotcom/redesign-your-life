@@ -60,3 +60,17 @@ body[data-page="apply"] { background: #1a0a0c; color: var(--c-text); min-height:
   background: linear-gradient(135deg, #fff4d6, #f3d88a); border: 1px solid #e2bf62; border-radius: 14px; color: #5a1414; }
 .ap-promise b { font-size: 17px; letter-spacing: .04em; }
 .ap-promise span { font-size: 14px; font-weight: 600; }
+
+/* Deepak, 20 Dec: the whole registration page in CAPITAL letters (not what people type) */
+.ap-card, .ap-done, .ap-motto { text-transform: uppercase; }
+.ap-card input, .ap-card textarea { text-transform: none; }
+.ap-card input::placeholder { text-transform: uppercase; }
+/* bigger Rs 999 / FREE */
+.ap-facts .ap-old { font-size: 22px; font-weight: 700; opacity: .75; }
+.ap-facts .ap-free { font-size: 24px; color: #b91c1c; }
+/* award photos under 10X MENTOR */
+.ap-photos { margin-top: 12px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.ap-photos img { width: 100%; height: 100%; object-fit: cover; border-radius: 12px; display: block; background: #eee; }
+.ap-photos .wide { grid-column: 1 / -1; height: auto; }
+.ap-card .btn, .ap-done .btn { text-transform: uppercase; }
+.ap-facts .ap-big { font-size: 24px; color: #7a1f1f; }
