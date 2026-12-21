@@ -129,3 +129,6 @@ body.ap-locked { overflow: hidden; }
 /* buttons on the form page wrap instead of widening the page (the "Registered · Join…" button did on small phones) */
 .ap-card .btn { white-space: normal; line-height: 1.3; height: auto; }
 .ap-card > * { min-width: 0; }
+/* the crossed-out 999 still easy to read (Deepak, 21 Dec) */
+.ap-facts .ap-old { font-size: 26px; font-weight: 800; color: #1f1f1f; }
+.ap-facts .ap-old::after { height: 2.5px; background: rgba(220, 38, 38, .85); transform: rotate(-10deg); }

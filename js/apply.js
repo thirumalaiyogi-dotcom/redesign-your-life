@@ -63,7 +63,7 @@ root.innerHTML = `
      </div>
     </section>
     <button type="button" class="btn btn-wa btn-block ap-reopen" id="ap-reopen" hidden>✅ Registered · Join the WhatsApp group</button>
-    <div class="ap-motto"><b>${esc(F.motto)}</b><span>${esc(F.blurb)}</span>
+    <div class="ap-motto">${F.motto ? `<b>${esc(F.motto)}</b>` : ''}<span>${esc(F.blurb)}</span>
       <a href="${esc(F.stories.url)}" target="_blank" rel="noopener">${esc(F.stories.label)} →</a></div>
   </section>`;
 

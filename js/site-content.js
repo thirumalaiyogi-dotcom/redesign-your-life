@@ -141,7 +141,7 @@ export const FORMS = {
         <img class="wide" src="assets/events/deepak-award-3.webp" alt="Deepak receiving an award at Rise of 4IR" loading="lazy" width="760" height="760">
       </div></section>`,
     timings: ['5.45 AM to 7.30 AM'],
-    motto: 'STOP CHASING. START ATTRACTING',
+    motto: '',                                      // already at the top of WHY ATTEND? (Deepak, 21 Dec)
     blurb: 'Scientific tools for real-time results only.',
     stories: { label: 'View 8,872+ Success Stories', url: 'https://rzp.io/l/oKIz21WC8N' },
     group: 'https://chat.whatsapp.com/KgentBP4rdN4trKqznn3Dw',   // Deepak, 20 Dec
