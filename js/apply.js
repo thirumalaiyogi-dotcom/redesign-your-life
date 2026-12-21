@@ -46,19 +46,23 @@ root.innerHTML = `
         <span class="err" aria-live="polite"></span></fieldset>` : ''}
       <button class="btn btn-gold btn-block ap-go" type="submit" id="ap-btn">Register now</button>
     </form>
-    <section id="ap-done" class="ap-done" hidden>
+    <section id="ap-done" class="ap-pop" hidden role="dialog" aria-modal="true" aria-labelledby="ap-done-h">
+     <div class="ap-pop-card ap-done">
+      <button type="button" class="ap-pop-x" id="ap-pop-x" aria-label="Close">✕</button>
       <ol class="ap-steps" aria-label="Two steps">
         <li class="done"><span aria-hidden="true">✓</span>Registered</li>
         <li class="now"><span aria-hidden="true">2</span>Join WhatsApp group</li>
       </ol>
-      <h2 tabindex="-1">Almost done! One more step 👇</h2>
+      <h2 tabindex="-1" id="ap-done-h">Almost done! One more step 👇</h2>
       <p id="ap-done-msg"></p>
-      <p class="ap-must">⚠️ The Zoom link is shared <b>only</b> in the WhatsApp group. Join now, or you will miss the class.</p>
-      <a class="btn btn-wa btn-block ap-join" id="ap-join" href="${esc(F.group)}" target="_blank" rel="noopener"><span class="ap-hand" aria-hidden="true">👉</span> Join WhatsApp group now</a>
+      <div class="ap-ticker"><p><span>⚠️ Join the group to receive the Zoom link and all further updates.&nbsp;&nbsp;&nbsp;⚠️ The Zoom link is shared only in the WhatsApp group.&nbsp;&nbsp;&nbsp;</span><span aria-hidden="true">⚠️ Join the group to receive the Zoom link and all further updates.&nbsp;&nbsp;&nbsp;⚠️ The Zoom link is shared only in the WhatsApp group.&nbsp;&nbsp;&nbsp;</span></p></div>
+      <a class="btn btn-wa btn-block ap-join" id="ap-join" href="${esc(F.group)}" target="_blank" rel="noopener"><span class="ap-hand" aria-hidden="true">👉</span> <span>Join DEEPAK'S 10X Community Group</span></a>
       <p class="ap-auto" id="ap-auto" hidden>Opening WhatsApp in <b id="ap-count">5</b>… <button type="button" class="ap-stay" id="ap-stay">Stay here</button></p>
       ${F.after ? `<p class="ap-after">${F.after}</p>` : ''}
-      <a class="btn btn-ghost btn-block" id="ap-share" target="_blank" rel="noopener">Invite your friends</a>
+      <a class="btn btn-gold btn-block" id="ap-share" target="_blank" rel="noopener">🎁 Gift your friends! Share link</a>
+     </div>
     </section>
+    <button type="button" class="btn btn-wa btn-block ap-reopen" id="ap-reopen" hidden>✅ Registered · Join the WhatsApp group</button>
     <div class="ap-motto"><b>${esc(F.motto)}</b><span>${esc(F.blurb)}</span>
       <a href="${esc(F.stories.url)}" target="_blank" rel="noopener">${esc(F.stories.label)} →</a></div>
   </section>`;
@@ -143,10 +147,9 @@ $('#ap-form').addEventListener('submit', async (e) => {
       return;
     }
     $('#ap-form').hidden = true;
-    $('#ap-done-msg').textContent = (data === 'updated' ? 'Your details were updated. ' : '') +
-      `Thank you, ${name.value.trim().split(' ')[0]}! Your seat is saved.${timing ? ` Your timing: ${timing}.` : ''}`;
-    $('#ap-done').hidden = false;
-    $('#ap-done').scrollIntoView({ block: 'start', behavior: 'smooth' });
+    $('#ap-done-msg').textContent = `Thank you, ${name.value.trim().split(' ')[0]}! Your seat is saved.${timing ? ` Your timing: ${timing}.` : ''}`;
+    $('#ap-done').hidden = false;                 // a pop-up over the page (Deepak, 21 Dec)
+    document.body.classList.add('ap-locked');
     $('#ap-done h2').focus({ preventScroll: true });
     joinCountdown();
   } catch {
@@ -157,6 +160,12 @@ $('#ap-form').addEventListener('submit', async (e) => {
 // Many people registered but never joined the WhatsApp group (Deepak, 21 Dec): after registering, the join button
 // pulses and WhatsApp opens by itself after 5 seconds, unless they tap it first or choose "Stay here".
 let joinTimer = 0;
+// closing the pop-up shows the page again, with a small "you are registered" note where the form was
+$('#ap-pop-x').addEventListener('click', () => {
+  clearInterval(joinTimer); $('#ap-auto').hidden = true;
+  $('#ap-done').hidden = true; document.body.classList.remove('ap-locked');
+  $('#ap-reopen').hidden = false;
+});
 function joinCountdown() {
   const box = $('#ap-auto'), count = $('#ap-count'), join = $('#ap-join');
   let n = 5;
@@ -171,6 +180,8 @@ function joinCountdown() {
   $('#ap-stay').onclick = stop;
   join.onclick = () => { stop(); joined(); };
 }
+document.addEventListener('click', (e) => { if (e.target.closest('#ap-reopen')) { $('#ap-done').hidden = false; document.body.classList.add('ap-locked'); $('#ap-reopen').hidden = true; } });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('#ap-done').hidden) $('#ap-pop-x').click(); });
 function joined() {
   const join = $('#ap-join');
   join.classList.add('tapped');

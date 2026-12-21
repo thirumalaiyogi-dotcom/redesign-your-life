@@ -121,24 +121,25 @@ export const FORMS = {
       ['👨🏻‍💻', '2 Days Zoom Live Masterclass'],
       ['🗓️', '23 & 24 Dec 2026 · Wednesday & Thursday'],
       ['⏰', '5.45 AM to 7.30 AM'],
-      ['🎟️', '<s class="ap-old">Rs 999</s> <b class="ap-free">FREE</b> for the first 25 Early Birds']
+      ['🎟️', '<s class="ap-old">Rs 999/-</s> <span class="ap-slash">/</span> <b class="ap-free">FREE!</b> for the first 25 Early Birds']
     ],
     // Deepak's text, 20 Dec 2026 (shown under the details, above the form)
-    extra: `<section class="ap-why"><h2>WHY ATTEND</h2>
-      <p class="ap-why-lead">Not Growing 10X? This program is for you!</p>
+    extra: `<section class="ap-why"><h2>WHY ATTEND?</h2>
+      <p class="ap-why-top">STOP CHASING. START ATTRACTING</p>
       <ul><li>Scientific Mind Mastery Techniques to develop <b>Lazer Sharp Focus, Creativity &amp; Problem Solving Skills</b></li>
         <li>Achieve <b>10X Growth &amp; Wealth</b> to Manifest your Dream Life effortlessly</li>
-        <li><b>Stop</b> Overthinking, Laziness, Procrastination &amp; Stress <b>permanently</b></li></ul></section>
+        <li><b>Stop</b> Overthinking, Laziness, Procrastination &amp; Stress <b>permanently</b></li></ul>
+      <p class="ap-why-lead">Not Growing 10X? This program is for you!</p></section>
       <section class="ap-mentor"><h2>10X MENTOR</h2>
-      <p><b>DEEPAK RAJKUMAR</b></p>
+      <p><b>DEEPAK RAJKUMAR</b>, BE, MBA</p>
       <ul><li>Certified EFT Tapping MINDSET Specialist</li><li>India's First 10X LIFE COACH</li><li>Ex Marketing Manager: TATA, FIAT &amp; ENFIELD</li></ul>
+      <div class="ap-promise"><b>🛡️ DEEPAK'S PROMISE</b><strong>100% GUARANTEED RESULTS</strong><span>8,872+ Success Stories</span></div>
       <div class="ap-photos">
         <img class="wide" src="assets/events/deepak-award-1.webp" alt="Deepak receiving an award on stage" loading="lazy" width="760" height="506">
         <img src="assets/events/deepak-award-2.webp" alt="Deepak with an award shield" loading="lazy" width="360" height="498">
         <img src="assets/events/deepak-award-4.webp" alt="Deepak at the YES event stall" loading="lazy" width="700" height="716">
         <img class="wide" src="assets/events/deepak-award-3.webp" alt="Deepak receiving an award at Rise of 4IR" loading="lazy" width="760" height="760">
-      </div></section>
-      <section class="ap-promise"><b>🛡️ DEEPAK'S PROMISE</b><span>8,872+ Success Stories</span></section>`,
+      </div></section>`,
     timings: ['5.45 AM to 7.30 AM'],
     motto: 'STOP CHASING. START ATTRACTING',
     blurb: 'Scientific tools for real-time results only.',
@@ -146,7 +147,7 @@ export const FORMS = {
     group: 'https://chat.whatsapp.com/KgentBP4rdN4trKqznn3Dw',   // Deepak, 20 Dec
     song: 'assets/audio/song-ennam-1.mp3',          // same song as /madurai
     // shown only after they register (Deepak, 19 Dec)
-    after: '📲 For more details, WhatsApp <b>“10X”</b> to <a href="https://wa.me/919566664565?text=10X" target="_blank" rel="noopener">95666 64565</a>',
+    after: '📲 For more details, WhatsApp <b>“10X”</b> @ <a href="https://wa.me/919566664565?text=10X" target="_blank" rel="noopener">95666 64565</a>',
     path: 'secret'
   },
   // The 10 Dec 2026 masterclass form (over) — kept so its list stays in Admin
