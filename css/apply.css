@@ -91,3 +91,8 @@ body[data-page="apply"] { background: #1a0a0c; color: var(--c-text); min-height:
 .ap-auto { font-size: 14px; color: #555; }
 .ap-stay { margin-left: 6px; padding: 4px 10px; border: 1px solid #ccc; border-radius: 999px; background: #fff; font: inherit; font-size: 13px; text-transform: uppercase; cursor: pointer; }
 @media (prefers-reduced-motion: reduce) { .ap-join, .ap-hand { animation: none; } }
+/* keep the step-2 screen inside the phone width (long button text wrapped; the pulse never widens the page) */
+.ap, .ap-card { overflow-x: clip; }
+.ap-done > * { min-width: 0; max-width: 100%; }
+.ap-done .btn { white-space: normal; line-height: 1.3; height: auto; min-height: 52px; }
+.ap-steps li { white-space: nowrap; }

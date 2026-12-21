@@ -174,5 +174,5 @@ function joinCountdown() {
 function joined() {
   const join = $('#ap-join');
   join.classList.add('tapped');
-  join.innerHTML = '✅ Opened WhatsApp · tap <b>Join group</b> there';
+  join.innerHTML = '<span>✅ WhatsApp opened. Tap <b>Join group</b> there</span>';
 }
