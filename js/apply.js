@@ -47,11 +47,15 @@ root.innerHTML = `
       <button class="btn btn-gold btn-block ap-go" type="submit" id="ap-btn">Register now</button>
     </form>
     <section id="ap-done" class="ap-done" hidden>
-      <div class="ap-tick" aria-hidden="true">✓</div>
-      <h2 tabindex="-1">You are registered! 🙏</h2>
+      <ol class="ap-steps" aria-label="Two steps">
+        <li class="done"><span aria-hidden="true">✓</span>Registered</li>
+        <li class="now"><span aria-hidden="true">2</span>Join WhatsApp group</li>
+      </ol>
+      <h2 tabindex="-1">Almost done! One more step 👇</h2>
       <p id="ap-done-msg"></p>
-      <a class="btn btn-wa btn-block" href="${esc(F.group)}" target="_blank" rel="noopener">Join DEEPAK'S 10X Community Group</a>
-      <p class="ap-small">Join the group to receive the Zoom link and all further updates.</p>
+      <p class="ap-must">⚠️ The Zoom link is shared <b>only</b> in the WhatsApp group. Join now, or you will miss the class.</p>
+      <a class="btn btn-wa btn-block ap-join" id="ap-join" href="${esc(F.group)}" target="_blank" rel="noopener"><span class="ap-hand" aria-hidden="true">👉</span> Join WhatsApp group now</a>
+      <p class="ap-auto" id="ap-auto" hidden>Opening WhatsApp in <b id="ap-count">5</b>… <button type="button" class="ap-stay" id="ap-stay">Stay here</button></p>
       ${F.after ? `<p class="ap-after">${F.after}</p>` : ''}
       <a class="btn btn-ghost btn-block" id="ap-share" target="_blank" rel="noopener">Invite your friends</a>
     </section>
@@ -140,9 +144,35 @@ $('#ap-form').addEventListener('submit', async (e) => {
     }
     $('#ap-form').hidden = true;
     $('#ap-done-msg').textContent = (data === 'updated' ? 'Your details were updated. ' : '') +
-      `See you on Zoom, ${name.value.trim().split(' ')[0]}!${timing ? ` Your timing: ${timing}.` : ''}`;
-    $('#ap-done').hidden = false; $('#ap-done h2').focus();
+      `Thank you, ${name.value.trim().split(' ')[0]}! Your seat is saved.${timing ? ` Your timing: ${timing}.` : ''}`;
+    $('#ap-done').hidden = false;
+    $('#ap-done').scrollIntoView({ block: 'start', behavior: 'smooth' });
+    $('#ap-done h2').focus({ preventScroll: true });
+    joinCountdown();
   } catch {
     notice("Can't reach the server. Check your internet and try again.");
   } finally { btn.disabled = false; btn.textContent = label; }
 });
+
+// Many people registered but never joined the WhatsApp group (Deepak, 21 Dec): after registering, the join button
+// pulses and WhatsApp opens by itself after 5 seconds, unless they tap it first or choose "Stay here".
+let joinTimer = 0;
+function joinCountdown() {
+  const box = $('#ap-auto'), count = $('#ap-count'), join = $('#ap-join');
+  let n = 5;
+  const stop = () => { clearInterval(joinTimer); joinTimer = 0; box.hidden = true; };
+  box.hidden = false; count.textContent = n;
+  clearInterval(joinTimer);
+  joinTimer = setInterval(() => {
+    if (document.hidden) return stop();
+    n -= 1; count.textContent = n;
+    if (n <= 0) { stop(); joined(); location.href = join.href; }
+  }, 1000);
+  $('#ap-stay').onclick = stop;
+  join.onclick = () => { stop(); joined(); };
+}
+function joined() {
+  const join = $('#ap-join');
+  join.classList.add('tapped');
+  join.innerHTML = '✅ Opened WhatsApp · tap <b>Join group</b> there';
+}
