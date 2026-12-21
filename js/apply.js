@@ -46,20 +46,25 @@ root.innerHTML = `
         <span class="err" aria-live="polite"></span></fieldset>` : ''}
       <button class="btn btn-gold btn-block ap-go" type="submit" id="ap-btn">Register now</button>
     </form>
+    ${F.after ? `<p class="ap-after">${F.after}</p>` : ''}
     <section id="ap-done" class="ap-pop" hidden role="dialog" aria-modal="true" aria-labelledby="ap-done-h">
      <div class="ap-pop-card ap-done">
       <button type="button" class="ap-pop-x" id="ap-pop-x" aria-label="Close">✕</button>
-      <ol class="ap-steps" aria-label="Two steps">
-        <li class="done"><span aria-hidden="true">✓</span>Registered</li>
-        <li class="now"><span aria-hidden="true">2</span>Join WhatsApp group</li>
-      </ol>
-      <h2 tabindex="-1" id="ap-done-h">Almost done! One more step 👇</h2>
-      <p id="ap-done-msg"></p>
+      <div class="ap-tick" aria-hidden="true">✓</div>
+      <h2 tabindex="-1" id="ap-done-h" class="ap-big-h">Registered!</h2>
       <div class="ap-ticker"><p><span>⚠️ Join the group to receive the Zoom link and all further updates.&nbsp;&nbsp;&nbsp;⚠️ The Zoom link is shared only in the WhatsApp group.&nbsp;&nbsp;&nbsp;</span><span aria-hidden="true">⚠️ Join the group to receive the Zoom link and all further updates.&nbsp;&nbsp;&nbsp;⚠️ The Zoom link is shared only in the WhatsApp group.&nbsp;&nbsp;&nbsp;</span></p></div>
       <a class="btn btn-wa btn-block ap-join" id="ap-join" href="${esc(F.group)}" target="_blank" rel="noopener"><span class="ap-hand" aria-hidden="true">👉</span> <span>Join DEEPAK'S 10X Community Group</span></a>
       <p class="ap-auto" id="ap-auto" hidden>Opening WhatsApp in <b id="ap-count">5</b>… <button type="button" class="ap-stay" id="ap-stay">Stay here</button></p>
-      ${F.after ? `<p class="ap-after">${F.after}</p>` : ''}
-      <a class="btn btn-gold btn-block" id="ap-share" target="_blank" rel="noopener">🎁 Gift your friends! Share link</a>
+     </div>
+    </section>
+    <!-- after they joined the group and came back: the share pop-up (Deepak, 21 Dec) -->
+    <section id="ap-gift" class="ap-pop" hidden role="dialog" aria-modal="true" aria-labelledby="ap-gift-h">
+     <div class="ap-pop-card ap-done">
+      <button type="button" class="ap-pop-x" id="ap-gift-x" aria-label="Close">✕</button>
+      <div class="ap-gift-ic" aria-hidden="true">🎁</div>
+      <h2 tabindex="-1" id="ap-gift-h" class="ap-big-h">Gift your friends!</h2>
+      <p>Share this masterclass with your friends &amp; family. Let them grow 10X too.</p>
+      <a class="btn btn-gold btn-block" id="ap-share" target="_blank" rel="noopener">📲 Share link on WhatsApp</a>
      </div>
     </section>
     <button type="button" class="btn btn-wa btn-block ap-reopen" id="ap-reopen" hidden>✅ Registered · Join the WhatsApp group</button>
@@ -147,7 +152,6 @@ $('#ap-form').addEventListener('submit', async (e) => {
       return;
     }
     $('#ap-form').hidden = true;
-    $('#ap-done-msg').textContent = `Thank you, ${name.value.trim().split(' ')[0]}! Your seat is saved.${timing ? ` Your timing: ${timing}.` : ''}`;
     $('#ap-done').hidden = false;                 // a pop-up over the page (Deepak, 21 Dec)
     document.body.classList.add('ap-locked');
     $('#ap-done h2').focus({ preventScroll: true });
@@ -181,8 +185,24 @@ function joinCountdown() {
   join.onclick = () => { stop(); joined(); };
 }
 document.addEventListener('click', (e) => { if (e.target.closest('#ap-reopen')) { $('#ap-done').hidden = false; document.body.classList.add('ap-locked'); $('#ap-reopen').hidden = true; } });
-document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('#ap-done').hidden) $('#ap-pop-x').click(); });
+document.addEventListener('keydown', (e) => { if (e.key !== 'Escape') return; if (!$('#ap-done').hidden) $('#ap-pop-x').click(); else if (!$('#ap-gift').hidden) $('#ap-gift-x').click(); });
+// After the join button opened WhatsApp, coming back to this page shows the share pop-up.
+// (sessionStorage: the auto-open leaves the page, and the browser may reload it on the way back.)
+const GIFT = `ryl.apgift.${key}`;
+const giftWaiting = () => { try { return sessionStorage.getItem(GIFT) === '1'; } catch { return false; } };
+function showGift() {
+  try { sessionStorage.removeItem(GIFT); } catch { /* ignore */ }
+  clearInterval(joinTimer);
+  $('#ap-done').hidden = true; $('#ap-reopen').hidden = false;
+  $('#ap-form').hidden = true;
+  $('#ap-gift').hidden = false; document.body.classList.add('ap-locked');
+  $('#ap-gift h2').focus({ preventScroll: true });
+}
+document.addEventListener('visibilitychange', () => { if (!document.hidden && giftWaiting()) showGift(); });
+addEventListener('pageshow', () => { if (giftWaiting()) showGift(); });
+$('#ap-gift-x').addEventListener('click', () => { $('#ap-gift').hidden = true; document.body.classList.remove('ap-locked'); });
 function joined() {
+  try { sessionStorage.setItem(GIFT, '1'); } catch { /* ignore */ }
   const join = $('#ap-join');
   join.classList.add('tapped');
   join.innerHTML = '<span>✅ WhatsApp opened. Tap <b>Join group</b> there</span>';

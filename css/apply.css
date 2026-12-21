@@ -132,3 +132,10 @@ body.ap-locked { overflow: hidden; }
 /* the crossed-out 999 still easy to read (Deepak, 21 Dec) */
 .ap-facts .ap-old { font-size: 26px; font-weight: 800; color: #1f1f1f; }
 .ap-facts .ap-old::after { height: 2.5px; background: rgba(220, 38, 38, .85); transform: rotate(-10deg); }
+
+/* 21 Dec (3): big REGISTERED in the first pop-up; enquiry line under the form; share pop-up after joining */
+.ap-big-h { font-size: 30px !important; color: #15803d; letter-spacing: .02em; }
+.ap-pop-card .ap-tick { width: 72px; height: 72px; font-size: 40px; }
+.ap-card > .ap-after { margin: 12px 0 0; text-align: center; }
+.ap-gift-ic { font-size: 54px; line-height: 1; }
+#ap-gift .ap-big-h { color: #9a3412; }
