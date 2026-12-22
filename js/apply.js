@@ -5,7 +5,7 @@ import { supabase, shareLink } from './supabase.js';
 import { FORMS } from './site-content.js';
 
 // short links (vercel.json): /secret → apply.html (23-24 Dec, FREE for 25), /madurai → madurai.html (23-24 Dec form, own link preview)
-const ALIAS = { secret: 'secret-2312f', madurai: 'secret-2312' };
+const ALIAS = { secret: 'secret-2312f', madurai: 'secret-2312', '10x': 'camp-2201', '10x.html': 'camp-2201' };
 
 const $ = (s, r = document) => r.querySelector(s);
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -30,7 +30,10 @@ root.innerHTML = `
     <p class="ap-tag">${esc(F.tag)}</p>
     <ul class="ap-facts">${F.facts.map(([e, t]) => `<li><span aria-hidden="true">${e}</span><span>${t}</span></li>`).join('')}</ul>
     ${F.extra || ''}
-    <form class="form" id="ap-form" novalidate>
+    ${F.pay ? `<div class="ap-pay" id="ap-paybox">
+      <a class="btn btn-block ap-paybtn" id="ap-pay" href="${esc(F.pay.url)}" target="_blank" rel="noopener"><span aria-hidden="true">👉</span> <span>${esc(F.pay.label)}</span></a>
+      <p class="ap-small">🔒 ${esc(F.pay.note)}</p></div>` : ''}
+    <form class="form" id="ap-form" novalidate${F.pay ? ' hidden' : ''}>
       <h2>Registration form</h2>
       <div id="notice" hidden></div>
       <div class="field"><label for="f-name">Name</label>
@@ -52,6 +55,7 @@ root.innerHTML = `
       <button type="button" class="ap-pop-x" id="ap-pop-x" aria-label="Close">✕</button>
       <div class="ap-tick" aria-hidden="true">✓</div>
       <h2 tabindex="-1" id="ap-done-h" class="ap-big-h">Registered!</h2>
+      ${F.pay ? `<p class="ap-sub" id="ap-done-sub" hidden>Not paid yet? <a href="${esc(F.pay.url)}" target="_blank" rel="noopener">Pay ₹99 now</a></p>` : ''}
       <div class="ap-ticker"><p><span>⚠️ Join the group to receive the Zoom link and all further updates.&nbsp;&nbsp;&nbsp;⚠️ The Zoom link is shared only in the WhatsApp group.&nbsp;&nbsp;&nbsp;</span><span aria-hidden="true">⚠️ Join the group to receive the Zoom link and all further updates.&nbsp;&nbsp;&nbsp;⚠️ The Zoom link is shared only in the WhatsApp group.&nbsp;&nbsp;&nbsp;</span></p></div>
       <a class="btn btn-wa btn-block ap-join" id="ap-join" href="${esc(F.group)}" target="_blank" rel="noopener"><span class="ap-hand" aria-hidden="true">👉</span> <span>Join DEEPAK'S 10X Community Group</span></a>
       <p class="ap-auto" id="ap-auto" hidden>Opening WhatsApp in <b id="ap-count">5</b>… <button type="button" class="ap-stay" id="ap-stay">Stay here</button></p>
@@ -207,6 +211,33 @@ function showGift() {
 document.addEventListener('visibilitychange', () => { if (!document.hidden && giftWaiting()) showGift(); });
 addEventListener('pageshow', () => { if (giftWaiting()) showGift(); });
 $('#ap-gift-x').addEventListener('click', () => { $('#ap-gift').hidden = true; document.body.classList.remove('ap-locked'); });
+// Pay mode (F.pay): Razorpay takes the details and the payment. Razorpay can send them back to /10x?paid=1
+// ("REGISTERED!" + WhatsApp opens in 5 s). If they just come back to this tab, ask "Payment done?" with the join button.
+if (F.pay) {
+  const PAY = `ryl.appay.${key}`;
+  const sp = new URLSearchParams(location.search);
+  const openDone = (paid) => {
+    $('#ap-done-h').textContent = paid ? 'Registered!' : 'Payment done? 🎉';
+    $('#ap-done-sub').hidden = paid;
+    $('#ap-done').hidden = false; document.body.classList.add('ap-locked');
+    $('#ap-done h2').focus({ preventScroll: true });
+    if (paid) joinCountdown();
+  };
+  $('#ap-pay').addEventListener('click', () => { try { sessionStorage.setItem(PAY, '1'); } catch { /* ignore */ } });
+  const back = () => {
+    let w = false; try { w = sessionStorage.getItem(PAY) === '1'; } catch { /* ignore */ }
+    if (!w || !$('#ap-done').hidden || !$('#ap-gift').hidden) return;
+    try { sessionStorage.removeItem(PAY); } catch { /* ignore */ }
+    openDone(false);
+  };
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) back(); });
+  addEventListener('pageshow', back);
+  if (sp.has('paid') || sp.has('razorpay_payment_id') || sp.has('payment_id')) {
+    history.replaceState(null, '', location.pathname + (qs ? `?e=${encodeURIComponent(qs)}` : ''));
+    openDone(true);
+  }
+}
+
 function joined() {
   try { sessionStorage.setItem(GIFT, '1'); } catch { /* ignore */ }
   const join = $('#ap-join');

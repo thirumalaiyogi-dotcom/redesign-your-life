@@ -49,6 +49,10 @@
     {
       "source": "/madurai",
       "destination": "/madurai.html"
+    },
+    {
+      "source": "/10x",
+      "destination": "/10x.html"
     }
   ]
 }

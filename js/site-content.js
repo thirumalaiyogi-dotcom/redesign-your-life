@@ -73,6 +73,8 @@ export const EVENTS = [
   // link: the full page name (short links like /secret work only on Vercel, not on the old github.io address)
   { id: 'secret-2312', title: 'The One & Only Secret', sub: '2 Days Zoom Live Masterclass · FREE for first 25 early birds', when: 'Wed 23 & Thu 24 Dec · 5.45 AM to 7.30 AM',
     start: '2026-12-23', end: '2026-12-24', poster: 'assets/events/secret-2312-free1.webp', link: 'apply.html?e=secret-2312f', cta: 'Register now (FREE for 25 early birds)', popup: true },
+  { id: 'camp-2201', title: 'Science & Psychology of 10X', sub: '7 Days Zoom Online Workshop · Early Bird ₹99', when: 'From Fri 22 Jan 2027 · 5.45 AM to 7.30 AM',
+    start: '2027-01-22', end: '2027-01-28', poster: 'assets/events/camp-2201-5.webp', link: 'apply.html?e=camp-2201', cta: 'Register now · Early Bird ₹99', popup: true },
   { id: '10x', title: 'The Science & Psychology of 10X', sub: '7-day online workshop · next batch', soon: true, face: true }
 ];
 
@@ -92,6 +94,38 @@ export const workshopDate = () => new Date(WORKSHOP.start + 'T00:00:00Z').toLoca
 // Program registration forms (apply.html, short link /secret). The program's name (key) must also be in the
 // app setting open_registrations, or the form says it is closed. Coaches download the list in Admin → Members.
 export const FORMS = {
+  // 7 Days Zoom workshop (Deepak, 22 Dec). No form: the Razorpay page takes the details and the ₹99 (pay below).
+  // Short link /10x (10x.html: apply.html with this program's link preview).
+  'camp-2201': {
+    title: 'SCIENCE & PSYCHOLOGY OF 10X',
+    tag: 'Your Search for 10X GROWTH ends here',
+    posters: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map((n) => `assets/events/camp-2201-${n}.webp`),
+    facts: [
+      ['👨🏻‍💻', '7 Days Zoom Online Workshop'],
+      ['🗓️', '22/01/27 · Friday Onwards'],
+      ['⏰', '5.45 AM to 7.30 AM'],
+      ['🎟️', 'Investment <s class="ap-old">Rs 4,999</s> <span class="ap-slash">/</span> Early Bird <b class="ap-free">Rs 99</b>']
+    ],
+    extra: `<section class="ap-why"><h2>WHY ATTEND?</h2>
+      <p class="ap-why-top">STOP CHASING. START ATTRACTING!</p>
+      <p class="ap-why-sub"><b>7 Scientific 10X Tools in 7 Days!</b></p>
+      <ol class="ap-tools"><li>Millionaire Mindset</li><li>Peak Performance Blueprint</li><li>Neuroscientific Law of Attraction</li>
+        <li>Billionaire Money Psychology</li><li>Profit First Habits</li><li>Wealth Multiplier EFT Tapping</li><li>Energy Healing Zen Meditation</li></ol>
+      <p class="ap-why-lead">Not Growing 10X? This program is for you!</p></section>
+      <section class="ap-mentor"><h2>10X MENTOR</h2>
+      <p><b>DEEPAK RAJKUMAR</b>, BE, MBA</p>
+      <ul><li>Certified EFT Tapping MINDSET Specialist</li><li>India's First 10X LIFE COACH</li><li>Ex Marketing Manager: TATA, FIAT &amp; ENFIELD</li></ul>
+      <div class="ap-promise"><b>🛡️ DEEPAK'S PROMISE</b><strong>100% GUARANTEED RESULTS</strong><span>8,872+ Success Stories</span></div></section>`,
+    // the big button opens Deepak's Razorpay page; coming back (or Razorpay's redirect to /10x?paid=1) opens the join pop-up
+    pay: { url: 'https://rzp.io/rzp/4cOo5Sq', label: 'Register now · Early Bird ₹99', note: 'Secure payment by Razorpay · UPI / GPay / Card' },
+    motto: '',
+    blurb: 'Scientific tools for real-time results only.',
+    stories: { label: 'View 8,872+ Success Stories', url: 'https://rzp.io/l/oKIz21WC8N' },
+    group: 'https://chat.whatsapp.com/KgentBP4rdN4trKqznn3Dw',
+    song: 'assets/audio/song-ennam-1.mp3',
+    after: '📲 For enquiries, WhatsApp <b>“10X”</b> @ <a href="https://wa.me/919566664565?text=10X" target="_blank" rel="noopener">95666 64565</a>',
+    path: '10x'
+  },
   'secret-2312': {
     title: "DEEPAK'S The One & Only Secret",
     tag: 'கனவு மெய்ப்பட · Your Search for 10X Growth Ends here!',
