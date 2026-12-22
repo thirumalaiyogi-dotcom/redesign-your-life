@@ -70,8 +70,9 @@ export const EVENTS = [
   { id: 'ctc-2611', title: 'Corporate Theri Champions', sub: '2-day residential boot camp · Winners Hill Resort, Coimbatore',
     when: 'This weekend · Sat 28 & Sun 29 Nov', start: '2026-11-28', end: '2026-11-29',
     poster: 'assets/events/ctc-2611.webp', whatsappText: 'CTC', cta: 'WhatsApp “CTC” to block your seat', popup: true },
+  // link: the full page name (short links like /secret work only on Vercel, not on the old github.io address)
   { id: 'secret-2312', title: 'The One & Only Secret', sub: '2 Days Zoom Live Masterclass · FREE for first 25 early birds', when: 'Wed 23 & Thu 24 Dec · 5.45 AM to 7.30 AM',
-    start: '2026-12-23', end: '2026-12-24', poster: 'assets/events/secret-2312-free1.webp', link: 'apply.html?e=secret-2312f',   // full page name: short links like /secret work only on Vercel, not on the old github.io address cta: 'Register now (FREE for 25 early birds)', popup: true },
+    start: '2026-12-23', end: '2026-12-24', poster: 'assets/events/secret-2312-free1.webp', link: 'apply.html?e=secret-2312f', cta: 'Register now (FREE for 25 early birds)', popup: true },
   { id: '10x', title: 'The Science & Psychology of 10X', sub: '7-day online workshop · next batch', soon: true, face: true }
 ];
 
