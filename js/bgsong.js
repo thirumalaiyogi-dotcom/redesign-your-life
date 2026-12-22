@@ -91,7 +91,7 @@ function makePlayer() {
   function listen(win) {
     const doc = win.document;
     const tap = (e) => { if (e?.target?.closest?.('#song-btn, .song-menu')) return; if (want() && !playing()) start(); };
-    ['pointerdown', 'touchend', 'keydown'].forEach((t) => win.addEventListener(t, tap, true));
+    ['pointerdown', 'pointerup', 'touchend', 'click', 'keydown'].forEach((t) => win.addEventListener(t, tap, true));
     doc.addEventListener('ryl:quiet', (e) => hush(e.detail?.who || 'now', !!e.detail?.on));
     const busy = () => [...doc.querySelectorAll('audio, video')].some((m) => !m.paused && !m.ended);
     doc.addEventListener('play', (e) => { if (e.target instanceof win.HTMLMediaElement) hush('media', true); }, true);

@@ -114,13 +114,19 @@ if (F.song) {
   const el = new Audio(F.song); el.loop = true; el.preload = 'auto'; el.volume = 0.6;
   const btn = document.createElement('button');
   btn.type = 'button'; btn.className = 'ap-song';
-  const show = () => { const on = !el.paused; btn.textContent = on ? '🔊' : '🔇'; btn.setAttribute('aria-label', on ? 'Turn the song off' : 'Play the song'); };
+  const hint = document.createElement('span');
+  hint.className = 'ap-song-hint'; hint.textContent = '🎵 Tap for music';
+  const show = () => {
+    const on = !el.paused; btn.textContent = on ? '🔊' : '🔇'; btn.setAttribute('aria-label', on ? 'Turn the song off' : 'Play the song');
+    hint.hidden = on || isOff();
+  };
   el.addEventListener('play', show); el.addEventListener('pause', show);
   const play = (e) => { if (e?.target?.closest?.('.ap-song') || isOff() || !el.paused || document.hidden) return; el.play().catch(() => {}); };
   btn.addEventListener('click', () => { if (el.paused) { setOff(false); el.play().catch(() => {}); } else { setOff(true); el.pause(); } });
-  document.body.appendChild(btn); show();
+  document.body.append(btn, hint); show();
+  hint.addEventListener('click', () => { setOff(false); el.play().catch(() => {}); });
   play();
-  ['pointerdown', 'touchend', 'keydown'].forEach((t) => addEventListener(t, play, true));
+  ['pointerdown', 'pointerup', 'touchend', 'click', 'keydown'].forEach((t) => addEventListener(t, play, true));
   document.addEventListener('visibilitychange', () => { if (document.hidden) el.pause(); else play(); });
 }
 
