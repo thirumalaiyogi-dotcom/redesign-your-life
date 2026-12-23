@@ -98,7 +98,9 @@ export const FORMS = {
   // Short link /10x (10x.html: apply.html with this program's link preview).
   'camp-2201': {
     title: "DEEPAK'S SCIENCE & PSYCHOLOGY OF 10X",
-    tag: 'Your Search for 10X GROWTH ends here',
+    tag: 'Your Search for 10X GROWTH ends here!',
+    // Deepak 23 Dec: "Top most... Bold, Big & Stylish Title" above the posters (the card no longer repeats the tag)
+    headline: 'Your Search for <b>10X Growth</b> Ends Here!',
     posters: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map((n) => `assets/events/camp-2201-${n}.webp`),
     facts: [
       ['👨🏻‍💻', '7 Days Zoom Online Workshop'],

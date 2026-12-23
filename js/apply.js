@@ -20,6 +20,7 @@ const link = shareLink(F.path || `apply.html?e=${key}`);
 const root = $('#ap');
 root.innerHTML = `
   <section class="ap-hero">
+    ${F.headline ? `<p class="ap-headline">${F.headline}</p>` : ''}
     <div class="ap-posters" id="posters" tabindex="0" aria-label="Posters, swipe to see more">
       ${F.posters.map((p, i) => `<img src="${esc(p)}" alt="${i ? '' : esc(F.title + ' poster')}" ${i ? 'loading="lazy"' : 'fetchpriority="high"'}>`).join('')}
     </div>
@@ -27,7 +28,7 @@ root.innerHTML = `
   </section>
   <section class="ap-card">
     <h1>${esc(F.title)}</h1>
-    <p class="ap-tag">${esc(F.tag)}</p>
+    ${F.headline ? '' : `<p class="ap-tag">${esc(F.tag)}</p>`}
     <ul class="ap-facts">${F.facts.map(([e, t]) => `<li><span aria-hidden="true">${e}</span><span>${t}</span></li>`).join('')}</ul>
     ${F.extra || ''}
     ${F.pay ? `<div class="ap-pay" id="ap-paybox">

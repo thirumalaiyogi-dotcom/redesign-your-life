@@ -174,3 +174,10 @@ body.ap-has-sticky .ap { padding-bottom: 96px; }
 .ap-sticky-b { display: block; width: 100%; max-width: 420px; padding: 11px 12px; border-radius: 10px; background: #facc15; color: #111;
   font-weight: 800; font-size: 16px; letter-spacing: .02em; text-decoration: none; text-transform: uppercase; }
 @media (prefers-reduced-motion: reduce) { .ap-sticky { transition: none; } }
+
+/* big top title above the posters (F.headline, Deepak 23 Dec) */
+.ap-headline { margin: 0; padding: 62px 18px 18px; text-align: center; text-transform: uppercase; font-family: "Plus Jakarta Sans", Inter, system-ui, sans-serif;
+  font-weight: 800; font-size: clamp(28px, 8.4vw, 40px); line-height: 1.08; letter-spacing: -.01em; color: #fff3d6; text-wrap: balance;
+  text-shadow: 0 2px 14px rgba(233, 184, 79, .35); }
+.ap-headline b { display: block; font-size: 1.45em; line-height: 1.02; margin: 4px 0; background: linear-gradient(180deg, #fff1b8 0%, #f5c84c 45%, #b8801e 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: none; filter: drop-shadow(0 3px 10px rgba(233, 184, 79, .45)); }
