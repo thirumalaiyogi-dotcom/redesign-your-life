@@ -130,7 +130,7 @@ if (F.song) {
   // video is paused or ends; only the 🔊 button brings it back
   let vidSeen = false;
   const play = (e) => { if (e?.target?.closest?.('.ap-song, video') || isOff() || vidSeen || !el.paused || document.hidden) return; el.play().catch(() => {}); };
-  const quiet = (e) => { if (e.target.tagName === 'VIDEO') { vidSeen = true; el.pause(); } };
+  const quiet = (e) => { if (e.target.tagName === 'VIDEO') { vidSeen = true; el.pause(); document.querySelectorAll('video').forEach((v) => { if (v !== e.target) v.pause(); }); } };
   document.addEventListener('play', quiet, true); document.addEventListener('playing', quiet, true);
   btn.addEventListener('click', () => {
     if (el.paused) { setOff(false); document.querySelectorAll('video').forEach((v) => v.pause()); el.play().catch(() => {}); } else { setOff(true); el.pause(); }

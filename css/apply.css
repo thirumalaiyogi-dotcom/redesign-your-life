@@ -161,4 +161,5 @@ body.ap-locked { overflow: hidden; }
 
 /* Deepak's promo video (camp-2201, 23 Dec), above 10X MENTOR */
 .ap-video { margin: 18px 0 0; }
-.ap-video video { display: block; width: 100%; max-height: 78vh; aspect-ratio: 9 / 16; object-fit: contain; background: #000; border-radius: 16px; box-shadow: 0 8px 24px rgba(0, 0, 0, .25); }
+.ap-video { display: grid; gap: 14px; }
+.ap-video video { display: block; width: 100%; height: auto; max-height: 78vh; object-fit: contain; background: #000; border-radius: 16px; box-shadow: 0 8px 24px rgba(0, 0, 0, .25); }

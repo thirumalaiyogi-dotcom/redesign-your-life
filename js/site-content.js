@@ -51,7 +51,7 @@ export const TESTIMONIALS = [
 // Next workshop. Shown from today until the last day, then hidden automatically.
 // Set to null to hide it. registerUrl: paste the Razorpay page link here when you have it.
 export const WORKSHOP = {
-  title: 'The Science & Psychology of 10X',
+  title: "DEEPAK'S Science & Psychology of 10X",
   title_ta: 'ஏன் கடினமாக உழைத்தும் எதிர்பார்த்த வளர்ச்சி கிடைப்பதில்லை?',
   days: 7,
   start: '',                        // yyyy-mm-dd (first day). Empty = no dates yet (Nov 18 batch is over; shown as "Coming soon" in EVENTS)
@@ -73,9 +73,9 @@ export const EVENTS = [
   // link: the full page name (short links like /secret work only on Vercel, not on the old github.io address)
   { id: 'secret-2312', title: 'The One & Only Secret', sub: '2 Days Zoom Live Masterclass · FREE for first 25 early birds', when: 'Wed 23 & Thu 24 Dec · 5.45 AM to 7.30 AM',
     start: '2026-12-23', end: '2026-12-24', poster: 'assets/events/secret-2312-free1.webp', link: 'apply.html?e=secret-2312f', cta: 'Register now (FREE for 25 early birds)', popup: true },
-  { id: 'camp-2201', title: 'Science & Psychology of 10X', sub: '7 Days Zoom Online Workshop · Early Bird ₹99', when: 'From Fri 22 Jan 2027 · 5.45 AM to 7.30 AM',
+  { id: 'camp-2201', title: "DEEPAK'S Science & Psychology of 10X", sub: '7 Days Zoom Online Workshop · Early Bird ₹99', when: 'From Fri 22 Jan 2027 · 5.45 AM to 7.30 AM',
     start: '2027-01-22', end: '2027-01-28', poster: 'assets/events/camp-2201-5.webp', link: 'apply.html?e=camp-2201', cta: 'Register now · Early Bird ₹99', popup: true },
-  { id: '10x', title: 'The Science & Psychology of 10X', sub: '7-day online workshop · next batch', soon: true, face: true }
+  { id: '10x', title: "DEEPAK'S Science & Psychology of 10X", sub: '7-day online workshop · next batch', soon: true, face: true }
 ];
 
 // ---- helpers ----
@@ -97,7 +97,7 @@ export const FORMS = {
   // 7 Days Zoom workshop (Deepak, 22 Dec). No form: the Razorpay page takes the details and the ₹99 (pay below).
   // Short link /10x (10x.html: apply.html with this program's link preview).
   'camp-2201': {
-    title: 'SCIENCE & PSYCHOLOGY OF 10X',
+    title: "DEEPAK'S SCIENCE & PSYCHOLOGY OF 10X",
     tag: 'Your Search for 10X GROWTH ends here',
     posters: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map((n) => `assets/events/camp-2201-${n}.webp`),
     facts: [
@@ -112,7 +112,8 @@ export const FORMS = {
       <ol class="ap-tools"><li>Millionaire Mindset</li><li>Peak Performance Blueprint</li><li>Neuroscientific Law of Attraction</li>
         <li>Billionaire Money Psychology</li><li>Profit First Habits</li><li>Wealth Multiplier EFT Tapping</li><li>Energy Healing Zen Meditation</li></ol>
       <p class="ap-why-lead">Not Growing 10X? This program is for you!</p></section>
-      <section class="ap-video"><video controls playsinline preload="metadata" poster="assets/events/camp-2201-video.webp" src="assets/events/camp-2201-video-2.mp4"></video></section>
+      <section class="ap-video"><video controls playsinline preload="metadata" width="720" height="1280" poster="assets/events/camp-2201-video.webp" src="assets/events/camp-2201-video-2.mp4"></video>
+        <video controls playsinline preload="metadata" width="478" height="850" poster="assets/events/camp-2201-video-b.webp" src="assets/events/camp-2201-video-b.mp4"></video></section>
       <section class="ap-mentor"><h2>10X MENTOR</h2>
       <p><b>DEEPAK RAJKUMAR</b>, BE, MBA</p>
       <ul><li>Certified EFT Tapping MINDSET Specialist</li><li>India's First 10X LIFE COACH</li><li>Ex Marketing Manager: TATA, FIAT &amp; ENFIELD</li></ul>
@@ -122,7 +123,8 @@ export const FORMS = {
         <img src="assets/events/deepak-award-2.webp" alt="Deepak with an award shield" loading="lazy" width="360" height="498">
         <img src="assets/events/deepak-award-4.webp" alt="Deepak at the YES event stall" loading="lazy" width="700" height="716">
         <img class="wide" src="assets/events/deepak-award-3.webp" alt="Deepak receiving an award at Rise of 4IR" loading="lazy" width="760" height="760">
-      </div></section>`,
+      </div></section>
+      <section class="ap-video"><video controls playsinline preload="metadata" width="960" height="540" poster="assets/events/camp-2201-video-secret.webp" src="assets/events/camp-2201-video-secret.mp4"></video></section>`,
     // the big button opens Deepak's Razorpay page; coming back (or Razorpay's redirect to /10x?paid=1) opens the join pop-up
     pay: { url: 'https://rzp.io/rzp/4cOo5Sq', label: 'Register now · Early Bird ₹99', note: 'Secure payment by Razorpay · UPI / GPay / Card' },
     motto: '',
