@@ -231,7 +231,29 @@ if (F.pay) {
     $('#ap-done h2').focus({ preventScroll: true });
     if (paid) joinCountdown();
   };
-  $('#ap-pay').addEventListener('click', () => { try { sessionStorage.setItem(PAY, '1'); } catch { /* ignore */ } });
+  const mark = () => { try { sessionStorage.setItem(PAY, '1'); } catch { /* ignore */ } };
+  $('#ap-pay').addEventListener('click', mark);
+  // Sticky Register bar (Deepak 23 Dec, like his reference page): not on arrival; it slides up from the bottom once they
+  // have scrolled past the top, and hides again at the very top, while the big Register button is on screen, while a
+  // pop-up is open and while a video plays (so it never covers what they are reading or watching).
+  const bar = document.createElement('div');
+  bar.className = 'ap-sticky'; bar.setAttribute('aria-hidden', 'true');
+  bar.innerHTML = `<span class="ap-sticky-t">${esc(F.pay.bar || 'Early Bird Offer')}</span>
+    <a class="ap-sticky-b" href="${esc(F.pay.url)}" target="_blank" rel="noopener" tabindex="-1">${esc(F.pay.label)}</a>`;
+  bar.querySelector('a').addEventListener('click', mark);
+  document.body.append(bar); document.body.classList.add('ap-has-sticky');
+  let payOnScreen = false;
+  new IntersectionObserver((es) => { payOnScreen = es[0].isIntersecting; place(); }).observe($('#ap-paybox'));
+  function place() {
+    const vid = [...document.querySelectorAll('video')].some((v) => !v.paused && !v.ended);
+    const pop = !$('#ap-done').hidden || !$('#ap-gift').hidden;
+    const on = scrollY > innerHeight * 0.6 && !payOnScreen && !pop && !vid;
+    bar.classList.toggle('on', on); bar.setAttribute('aria-hidden', on ? 'false' : 'true');
+    bar.querySelector('a').tabIndex = on ? 0 : -1;
+  }
+  addEventListener('scroll', place, { passive: true });
+  ['play', 'pause', 'ended'].forEach((t) => document.addEventListener(t, place, true));
+  new MutationObserver(place).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['hidden'] });
   const back = () => {
     let w = false; try { w = sessionStorage.getItem(PAY) === '1'; } catch { /* ignore */ }
     if (!w || !$('#ap-done').hidden || !$('#ap-gift').hidden) return;
