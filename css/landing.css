@@ -192,7 +192,7 @@ footer { border-top: 1px solid var(--c-border); padding-block: 28px calc(28px + 
 
 .community .comm { position: relative; margin: 0; border-radius: var(--r-xl); overflow: hidden; box-shadow: var(--shadow-2); }
 .comm img { width: 100%; aspect-ratio: 16 / 8; max-height: 460px; object-fit: cover; display: block; }
-.comm figcaption { position: absolute; inset: auto 0 0 0; padding: 40px 20px 18px; background: linear-gradient(180deg, transparent, rgba(8, 22, 17, .88)); color: #fff; display: flex; flex-direction: column; gap: 2px; }
+.comm figcaption { position: absolute; inset: auto 0 0 0; padding: 40px 20px 18px; background: linear-gradient(180deg, transparent, rgba(28, 3, 4, .88)); color: #fff; display: flex; flex-direction: column; gap: 2px; }
 .comm figcaption b { font-family: var(--f-display); font-size: 20px; font-weight: 800; }
 .comm figcaption span { font-size: 13.5px; color: #E0CFCC; }
 
