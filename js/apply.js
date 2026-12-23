@@ -240,7 +240,7 @@ if (F.pay) {
   const bar = document.createElement('div');
   bar.className = 'ap-sticky'; bar.setAttribute('aria-hidden', 'true');
   bar.innerHTML = `<span class="ap-sticky-t">${esc(F.pay.bar || 'Early Bird Offer')}</span>
-    <a class="ap-sticky-b" href="${esc(F.pay.url)}" target="_blank" rel="noopener" tabindex="-1">${esc(F.pay.label)}</a>`;
+    <a class="ap-sticky-b" href="${esc(F.pay.url)}" target="_blank" rel="noopener" tabindex="-1">${esc(F.pay.short || F.pay.label)}</a>`;
   bar.querySelector('a').addEventListener('click', mark);
   document.body.append(bar); document.body.classList.add('ap-has-sticky');
   let payOnScreen = false;

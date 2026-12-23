@@ -100,7 +100,7 @@ export const FORMS = {
     title: "DEEPAK'S SCIENCE & PSYCHOLOGY OF 10X",
     tag: 'Your Search for 10X GROWTH ends here!',
     // Deepak 23 Dec: "Top most... Bold, Big & Stylish Title" above the posters (the card no longer repeats the tag)
-    headline: 'Your Search for <b>10X Growth</b> Ends Here!',
+    headline: '<span class="ap-script">Your Search for</span><b>10X Growth</b><span class="ap-script">Ends Here!</span>',
     posters: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map((n) => `assets/events/camp-2201-${n}.webp`),
     facts: [
       ['👨🏻‍💻', '7 Days Zoom Online Workshop'],
@@ -128,7 +128,7 @@ export const FORMS = {
       </div></section>
       <section class="ap-video"><video controls playsinline preload="metadata" width="960" height="540" poster="assets/events/camp-2201-video-secret.webp" src="assets/events/camp-2201-video-secret.mp4"></video></section>`,
     // the big button opens Deepak's Razorpay page; coming back (or Razorpay's redirect to /10x?paid=1) opens the join pop-up
-    pay: { url: 'https://rzp.io/rzp/4cOo5Sq', label: 'Register now · Early Bird ₹99', bar: '🗓️ From 22 Jan · 7 Days Zoom Workshop', note: 'Secure payment by Razorpay · UPI / GPay / Card' },
+    pay: { url: 'https://rzp.io/rzp/4cOo5Sq', label: 'Register now · Early Bird ₹99', short: 'Register now · ₹99', bar: '🗓️ From 22 Jan · 7 Days Zoom Workshop', note: 'Secure payment by Razorpay · UPI / GPay / Card' },
     motto: '',
     blurb: 'Scientific tools for real-time results only.',
     stories: { label: 'View 8,872+ Success Stories', url: 'https://rzp.io/l/oKIz21WC8N' },
