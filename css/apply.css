@@ -134,7 +134,7 @@ body.ap-locked { overflow: hidden; }
 .ap-facts .ap-old::after { height: 2.5px; background: rgba(220, 38, 38, .85); transform: rotate(-10deg); }
 
 /* 21 Dec (3): big REGISTERED in the first pop-up; enquiry line under the form; share pop-up after joining */
-.ap-big-h { font-size: 30px !important; color: #15803d; letter-spacing: .02em; }
+.ap-big-h { font-size: 30px !important; color: #9e1014; letter-spacing: .02em; }
 .ap-pop-card .ap-tick { width: 72px; height: 72px; font-size: 40px; }
 .ap-card > .ap-after { margin: 12px 0 0; text-align: center; }
 .ap-gift-ic { font-size: 54px; line-height: 1; }
@@ -187,3 +187,11 @@ body.ap-has-sticky .ap { padding-bottom: 96px; }
 .ap-headline b::before, .ap-headline b::after { content: ""; position: absolute; left: 10%; right: 10%; height: 3px; border-radius: 3px;
   background: linear-gradient(90deg, transparent, #f5c04a 30%, #fff2b0 50%, #f5c04a 70%, transparent); }
 .ap-headline b::before { top: 0; } .ap-headline b::after { bottom: 0; }
+
+/* Deepak 23 Dec: brand red instead of green in the pop-ups (tick/? circle, heading, blinking join button) */
+.ap-tick { background: linear-gradient(135deg, #d4141b, #7e0b0f); box-shadow: 0 8px 22px rgba(158, 16, 20, .4); }
+.ap-big-h { color: #9e1014; }
+.ap-done .btn-wa { background: #b5121b; color: #fff; }
+@keyframes ap-pulse { 0% { box-shadow: 0 0 0 0 rgba(212, 20, 27, .7); transform: scale(1); }
+  60% { box-shadow: 0 0 0 16px rgba(212, 20, 27, 0); transform: scale(1.035); } 100% { box-shadow: 0 0 0 0 rgba(212, 20, 27, 0); transform: scale(1); } }
+@keyframes ap-blink { 0%, 100% { background: #b5121b; color: #fff; } 50% { background: #e2232b; color: #fff; } }

@@ -54,7 +54,7 @@ root.innerHTML = `
     <section id="ap-done" class="ap-pop" hidden role="dialog" aria-modal="true" aria-labelledby="ap-done-h">
      <div class="ap-pop-card ap-done">
       <button type="button" class="ap-pop-x" id="ap-pop-x" aria-label="Close">✕</button>
-      <div class="ap-tick" aria-hidden="true">✓</div>
+      <div class="ap-tick" id="ap-tick" aria-hidden="true">✓</div>
       <h2 tabindex="-1" id="ap-done-h" class="ap-big-h">Registered!</h2>
       ${F.pay ? `<p class="ap-sub" id="ap-done-sub" hidden>Not paid yet? <a href="${esc(F.pay.url)}" target="_blank" rel="noopener">Pay ₹99 now</a></p>` : ''}
       <div class="ap-ticker"><p><span>⚠️ Join the group to receive the Zoom link and all further updates.&nbsp;&nbsp;&nbsp;⚠️ The Zoom link is shared only in the WhatsApp group.&nbsp;&nbsp;&nbsp;</span><span aria-hidden="true">⚠️ Join the group to receive the Zoom link and all further updates.&nbsp;&nbsp;&nbsp;⚠️ The Zoom link is shared only in the WhatsApp group.&nbsp;&nbsp;&nbsp;</span></p></div>
@@ -226,7 +226,8 @@ if (F.pay) {
   const PAY = `ryl.appay.${key}`;
   const sp = new URLSearchParams(location.search);
   const openDone = (paid) => {
-    $('#ap-done-h').textContent = paid ? 'Registered!' : 'Payment done? 🎉';
+    $('#ap-done-h').textContent = paid ? 'Registered!' : 'Payment done?';
+    $('#ap-tick').textContent = paid ? '✓' : '?';             // Deepak 23 Dec: "?" while we don't know they paid
     $('#ap-done-sub').hidden = paid;
     $('#ap-done').hidden = false; document.body.classList.add('ap-locked');
     $('#ap-done h2').focus({ preventScroll: true });
