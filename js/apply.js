@@ -122,15 +122,19 @@ if (F.song) {
   hint.className = 'ap-song-hint'; hint.textContent = '🎵 Tap for music';
   const show = () => {
     const on = !el.paused; btn.textContent = on ? '🔊' : '🔇'; btn.setAttribute('aria-label', on ? 'Turn the song off' : 'Play the song');
-    hint.hidden = on || isOff();
+    hint.hidden = on || isOff() || vidSeen;
   };
   el.addEventListener('play', show); el.addEventListener('pause', show);
   // a video on the page (Deepak's promo) has its own sound: the song waits while it plays and comes back after
-  const vidOn = () => [...document.querySelectorAll('video')].some((v) => !v.paused && !v.ended);
-  const play = (e) => { if (e?.target?.closest?.('.ap-song, video') || isOff() || !el.paused || document.hidden || vidOn()) return; el.play().catch(() => {}); };
-  document.addEventListener('play', (e) => { if (e.target.tagName === 'VIDEO') el.pause(); }, true);
-  ['pause', 'ended'].forEach((t) => document.addEventListener(t, (e) => { if (e.target.tagName === 'VIDEO') play(); }, true));
-  btn.addEventListener('click', () => { if (el.paused) { setOff(false); el.play().catch(() => {}); } else { setOff(true); el.pause(); } });
+  // (Deepak 23 Dec: no mixing at all) once the video has been started, the song stays off for this visit, even when the
+  // video is paused or ends; only the 🔊 button brings it back
+  let vidSeen = false;
+  const play = (e) => { if (e?.target?.closest?.('.ap-song, video') || isOff() || vidSeen || !el.paused || document.hidden) return; el.play().catch(() => {}); };
+  const quiet = (e) => { if (e.target.tagName === 'VIDEO') { vidSeen = true; el.pause(); } };
+  document.addEventListener('play', quiet, true); document.addEventListener('playing', quiet, true);
+  btn.addEventListener('click', () => {
+    if (el.paused) { setOff(false); document.querySelectorAll('video').forEach((v) => v.pause()); el.play().catch(() => {}); } else { setOff(true); el.pause(); }
+  });
   document.body.append(btn, hint); show();
   hint.addEventListener('click', () => { setOff(false); el.play().catch(() => {}); });
   play();
