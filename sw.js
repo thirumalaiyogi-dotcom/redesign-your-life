@@ -1,7 +1,7 @@
 // Service worker — DEEPAK'S 10X Life
 // Caches only the public app shell (HTML/CSS/JS/images from this site).
 // Never caches Supabase requests, so private member data never lands in the cache.
-const VERSION = 'ryl-v165';
+const VERSION = 'ryl-v166';
 const SHELL = `${VERSION}-shell`;
 const PAGES = `${VERSION}-pages`;
 const IMAGES = `${VERSION}-images`;
@@ -53,7 +53,7 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(req.url);
   if (!sameOrigin(url) || !inScope(url)) return;          // Supabase, fonts, CDNs: straight to network
   if (url.pathname.endsWith('/sw.js')) return;
-  if (/\.(mp3|m4a)$/.test(url.pathname)) return;           // songs: the browser streams them (range requests)
+  if (/\.(mp3|m4a|mp4)$/.test(url.pathname)) return;       // songs, videos: the browser streams them (range requests)
 
   // Pages: open instantly from this version's cache and refresh it in the background.
   // Every deploy bumps VERSION, so the first visit after an update always comes from the network.

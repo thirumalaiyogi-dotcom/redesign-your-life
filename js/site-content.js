@@ -112,6 +112,7 @@ export const FORMS = {
       <ol class="ap-tools"><li>Millionaire Mindset</li><li>Peak Performance Blueprint</li><li>Neuroscientific Law of Attraction</li>
         <li>Billionaire Money Psychology</li><li>Profit First Habits</li><li>Wealth Multiplier EFT Tapping</li><li>Energy Healing Zen Meditation</li></ol>
       <p class="ap-why-lead">Not Growing 10X? This program is for you!</p></section>
+      <section class="ap-video"><video controls playsinline preload="metadata" poster="assets/events/camp-2201-video.webp" src="assets/events/camp-2201-video.mp4"></video></section>
       <section class="ap-mentor"><h2>10X MENTOR</h2>
       <p><b>DEEPAK RAJKUMAR</b>, BE, MBA</p>
       <ul><li>Certified EFT Tapping MINDSET Specialist</li><li>India's First 10X LIFE COACH</li><li>Ex Marketing Manager: TATA, FIAT &amp; ENFIELD</li></ul>
