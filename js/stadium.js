@@ -15,10 +15,10 @@ export function stadium(canvas) {
   }
   function draw() {
     const g = ctx.createLinearGradient(0, 0, 0, h);
-    g.addColorStop(0, '#0f2c24'); g.addColorStop(.6, '#123129'); g.addColorStop(1, '#1d3328');
+    g.addColorStop(0, '#3a0405'); g.addColorStop(.6, '#4A0507'); g.addColorStop(1, '#4a0a0c');
     ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
     const glow = ctx.createRadialGradient(w * .5, h * 1.05, 0, w * .5, h * 1.05, h * .9);
-    glow.addColorStop(0, 'rgba(217,182,111,.5)'); glow.addColorStop(.4, 'rgba(131,197,162,.16)'); glow.addColorStop(1, 'rgba(0,0,0,0)');
+    glow.addColorStop(0, 'rgba(217,182,111,.5)'); glow.addColorStop(.4, 'rgba(240, 138, 128,.16)'); glow.addColorStop(1, 'rgba(0,0,0,0)');
     ctx.fillStyle = glow; ctx.fillRect(0, 0, w, h);
     for (const px of [.12, .88]) for (let i = 0; i < 5; i++) {
       const spread = (i - 2) * w * .09;
@@ -26,7 +26,7 @@ export function stadium(canvas) {
       ctx.lineTo(w * .5 + spread - w * .05, h); ctx.lineTo(w * .5 + spread + w * .05, h); ctx.closePath();
       ctx.fillStyle = 'rgba(246,224,160,.025)'; ctx.fill();
     }
-    ctx.fillStyle = 'rgba(8,22,17,.92)'; ctx.beginPath(); ctx.moveTo(0, h);
+    ctx.fillStyle = 'rgba(28,3,4,.92)'; ctx.beginPath(); ctx.moveTo(0, h);
     for (let x = 0; x <= w; x += w / 40) ctx.lineTo(x, h * .86 - Math.sin(x / w * Math.PI) * h * .06);
     ctx.lineTo(w, h); ctx.fill();
     for (const p of parts) {

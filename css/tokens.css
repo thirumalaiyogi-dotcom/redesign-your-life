@@ -8,15 +8,15 @@
   color-scheme: light;
 
   /* ---- colour: brand palette (light) ---- */
-  --c-bg: #F7F8F5;
+  --c-bg: #FBF6F2;
   --c-surface: #FFFFFF;
   --c-elevated: #FFFFFF;
-  --c-sunken: #F0F3EE;          /* inputs, wells, tracks */
-  --c-primary: #173F35;
-  --c-primary-hover: #0F2F27;
+  --c-sunken: #F6ECE7;          /* inputs, wells, tracks */
+  --c-primary: #9E1014;
+  --c-primary-hover: #7E0B0F;
   --c-on-primary: #FFFFFF;
-  --c-primary-light: #E2EEE8;
-  --c-secondary: #DDEBE4;
+  --c-primary-light: #FBE4DF;
+  --c-secondary: #F7DAD3;
   --c-accent: #D5AD62;          /* gold: points, ranks, rewards */
   --c-accent-ink: #8A6520;      /* gold used as text (AA on light) */
   --c-on-accent: #2A1D05;
@@ -30,15 +30,15 @@
   --c-text: #202923;
   --c-text-2: #47524B;
   --c-muted: #67716A;          /* brief: #737D76 — darkened slightly so small text passes WCAG AA (4.26:1 → 5.06:1 on white) */
-  --c-border: #E8ECE8;
-  --c-border-strong: #D5DCD6;
-  --c-track: #E6ECE7;
+  --c-border: #F0E2DC;
+  --c-border-strong: #E4CFC7;
+  --c-track: #F1E3DD;
   --c-streak: #E07A2F;
   --c-scrim: rgba(16, 23, 19, .48);
-  --c-hero-from: #1D4A3E;
-  --c-hero-to: #123129;
+  --c-hero-from: #A3121A;
+  --c-hero-to: #4A0507;
   --c-hero-ink: #F2F6F2;
-  --c-hero-muted: #B9CCC2;
+  --c-hero-muted: #F6C9B5;
 
   /* tracker identities (one hue each, tuned for contrast in each theme) */
   --t-wealth: #C99A35;
@@ -49,9 +49,9 @@
   --t-mugilan: #7457D1;
 
   /* ---- elevation ---- */
-  --shadow-1: 0 1px 2px rgba(23, 63, 53, .06), 0 1px 1px rgba(23, 63, 53, .04);
-  --shadow-2: 0 6px 20px -8px rgba(23, 63, 53, .18), 0 2px 6px rgba(23, 63, 53, .05);
-  --shadow-3: 0 18px 44px -16px rgba(23, 63, 53, .32);
+  --shadow-1: 0 1px 2px rgba(90, 7, 9, .06), 0 1px 1px rgba(90, 7, 9, .04);
+  --shadow-2: 0 6px 20px -8px rgba(90, 7, 9, .18), 0 2px 6px rgba(90, 7, 9, .05);
+  --shadow-3: 0 18px 44px -16px rgba(90, 7, 9, .32);
 
   /* ---- type ---- */
   --f-display: "Plus Jakarta Sans", "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
@@ -85,15 +85,15 @@
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --c-bg: #101713;
-  --c-surface: #19231D;
-  --c-elevated: #202D25;
-  --c-sunken: #141D18;
-  --c-primary: #83C5A2;
-  --c-primary-hover: #9AD3B4;
-  --c-on-primary: #0B1F16;
-  --c-primary-light: #274436;
-  --c-secondary: #22372C;
+  --c-bg: #170A0B;
+  --c-surface: #221214;
+  --c-elevated: #2B1719;
+  --c-sunken: #1B0D0E;
+  --c-primary: #F08A80;
+  --c-primary-hover: #F5A39A;
+  --c-on-primary: #2A0506;
+  --c-primary-light: #4A1B1C;
+  --c-secondary: #3A1617;
   --c-accent: #D9B66F;
   --c-accent-ink: #E6C98C;
   --c-on-accent: #2A1D05;
@@ -105,17 +105,17 @@
   --c-danger: #F07878;
   --c-danger-ink: #F59393;
   --c-text: #F2F6F2;
-  --c-text-2: #CBD5CE;
-  --c-muted: #A2B0A7;
-  --c-border: #2D3A32;
-  --c-border-strong: #3A4A40;
-  --c-track: #2A3830;
+  --c-text-2: #E0CFCC;
+  --c-muted: #BFA9A6;
+  --c-border: #3A2527;
+  --c-border-strong: #4A3032;
+  --c-track: #33201F;
   --c-streak: #F29B5C;
   --c-scrim: rgba(3, 7, 5, .66);
-  --c-hero-from: #1F3B2F;
-  --c-hero-to: #16271F;
+  --c-hero-from: #6E0B10;
+  --c-hero-to: #2A0506;
   --c-hero-ink: #F2F6F2;
-  --c-hero-muted: #A9C1B4;
+  --c-hero-muted: #E5B3A6;
 
   --t-wealth: #E2B65A;
   --t-conscious: #EC7B74;

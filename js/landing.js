@@ -10,7 +10,7 @@ const $ = (id) => document.getElementById(id);
 // ---- coach content (from js/site-content.js) ----
 // Portrait inside a gold progress ring (the app's own ring), with floating glass chips.
 $('hero-coach').innerHTML = `
-  <svg class="hc-ring" viewBox="0 0 200 200" aria-hidden="true"><defs><linearGradient id="hcg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F1D597"/><stop offset="1" stop-color="#83C5A2"/></linearGradient></defs>
+  <svg class="hc-ring" viewBox="0 0 200 200" aria-hidden="true"><defs><linearGradient id="hcg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F1D597"/><stop offset="1" stop-color="#F08A80"/></linearGradient></defs>
     <circle cx="100" cy="100" r="94" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="3"/>
     <circle class="hc-arc" cx="100" cy="100" r="94" fill="none" stroke="url(#hcg)" stroke-width="3.5" stroke-linecap="round" pathLength="100" stroke-dasharray="72 100" transform="rotate(-90 100 100)"/></svg>
   <div class="hc-photo"><img src="${esc(COACH.photo)}" alt="${esc(COACH.name)}" width="342" height="548"></div>

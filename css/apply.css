@@ -11,8 +11,8 @@ body[data-page="apply"] { background: #2a0204; color: var(--c-text); min-height:
 .ap-dots i { width: 7px; height: 7px; border-radius: 50%; background: rgba(243, 217, 164, .35); transition: width var(--t-fast), background var(--t-fast); }
 .ap-dots i.on { width: 20px; border-radius: 4px; background: #e9b84f; }
 /* the form card always stays light, even when the phone is in dark mode */
-.ap-card { color-scheme: light; --c-surface: #fff; --c-elevated: #fff; --c-sunken: #F0F3EE; --c-text: #202923; --c-muted: #67716A;
-  --c-border: #E8ECE8; --c-border-strong: #D5DCD6; --c-accent-ink: #8A6520; color: var(--c-text);
+.ap-card { color-scheme: light; --c-surface: #fff; --c-elevated: #fff; --c-sunken: #F6ECE7; --c-text: #202923; --c-muted: #67716A;
+  --c-border: #F0E2DC; --c-border-strong: #E4CFC7; --c-accent-ink: #8A6520; color: var(--c-text);
   background: var(--c-surface); margin: 10px 12px 0; border-radius: 22px; padding: 22px 18px; display: grid; gap: 16px;
   box-shadow: 0 12px 30px rgba(0,0,0,.3); }
 .ap-card h1 { font-family: var(--f-display); font-size: clamp(22px, 6vw, 27px); line-height: 1.2; margin: 0; color: #5a1218; }

@@ -19,7 +19,7 @@
     }
   } catch (e) { /* never block the page */ }
   var KEY = 'ryl.theme';
-  var COLORS = { light: '#F7F8F5', dark: '#101713' };
+  var COLORS = { light: '#FBF6F2', dark: '#170A0B' };
   function saved() { try { return localStorage.getItem(KEY) || 'light'; } catch (e) { return 'light'; } }
   function resolve(pref) {
     if (pref === 'dark' || pref === 'light') return pref;

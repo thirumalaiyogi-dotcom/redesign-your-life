@@ -41,7 +41,7 @@
 .hero-stats .hs.pts b { color: #F1D597; }
 .hero-stats .hs.streak .icon { color: #F6A86C; }
 .hero-cta { display: flex; margin-top: var(--s-4); }
-.hero-cta .btn { flex: 1; background: #fff; color: #173F35; box-shadow: none; }
+.hero-cta .btn { flex: 1; background: #fff; color: #9E1014; box-shadow: none; }
 .hero-cta .btn:hover { background: #F0F6F2; }
 
 /* ---------- streak & achievements ---------- */

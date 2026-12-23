@@ -107,7 +107,7 @@ function trackerStats(cat) {
 function heroHTML() {
   const d = S.d, total = d.total_activities || 0, done = d.done_today || 0;
   const pct = total ? Math.round(100 * done / total) : 0;
-  const grad = `<defs><linearGradient id="heroGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F1D597"/><stop offset="1" stop-color="#83C5A2"/></linearGradient></defs>`;
+  const grad = `<defs><linearGradient id="heroGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F1D597"/><stop offset="1" stop-color="#F08A80"/></linearGradient></defs>`;
   const mv = d.rank_movement || 0;
   const rank = d.rank ? `#${d.rank}${mv > 0 ? ` <span style="font-size:.6em;color:#8FE0B5">▲${mv}</span>` : mv < 0 ? ` <span style="font-size:.6em;color:#F5A3A3">▼${-mv}</span>` : ''}` : '–';
   return `<section class="hero-card" id="hero" aria-label="Today's progress">

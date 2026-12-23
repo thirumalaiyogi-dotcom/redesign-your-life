@@ -20,7 +20,7 @@
 .g-shots { display: grid; gap: 14px; grid-template-columns: 1fr; }
 @media (min-width: 640px) { .g-shots.two { grid-template-columns: 1fr 1fr; } }
 .g-shot { margin: 0; }
-.g-shot img { display: block; width: 100%; max-width: 360px; margin: 0 auto; border-radius: 22px; border: 6px solid #1c1f1d; box-shadow: 0 10px 30px rgba(0, 0, 0, .14); background: #f7f8f5; }
+.g-shot img { display: block; width: 100%; max-width: 360px; margin: 0 auto; border-radius: 22px; border: 6px solid #1c1f1d; box-shadow: 0 10px 30px rgba(0, 0, 0, .14); background: #FBF6F2; }
 .g-keys { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 10px; }
 .g-keys li { display: grid; grid-template-columns: 28px 1fr; gap: 10px; align-items: start; line-height: 1.6; }
 .g-keys li > b { width: 26px; height: 26px; border-radius: 50%; background: #ff2d55; color: #fff; display: grid; place-items: center; font-size: 13px; margin-top: 1px; }
