@@ -116,7 +116,7 @@ export const FORMS = {
       <p class="ap-why-lead">Not Growing 10X? This program is for you!</p></section>
       <section class="ap-video"><video controls playsinline preload="metadata" width="720" height="1280" poster="assets/events/camp-2201-video.webp" src="assets/events/camp-2201-video-2.mp4"></video>
         <video controls playsinline preload="metadata" width="478" height="850" poster="assets/events/camp-2201-video-b.webp" src="assets/events/camp-2201-video-b.mp4"></video></section>
-      <section class="ap-mentor"><h2>10X MENTOR</h2>
+      <section class="ap-mentor"><h2>ABOUT YOUR 10X MENTOR</h2>
       <p><b>DEEPAK RAJKUMAR</b>, BE, MBA</p>
       <ul><li>Certified EFT Tapping MINDSET Specialist</li><li>India's First 10X LIFE COACH</li><li>Ex Marketing Manager: TATA, FIAT &amp; ENFIELD</li></ul>
       <div class="ap-promise"><b>🛡️ DEEPAK'S PROMISE</b><strong>100% GUARANTEED RESULTS</strong><span>8,872+ Success Stories</span></div>
@@ -176,7 +176,7 @@ export const FORMS = {
         <li>Achieve <b>10X Growth &amp; Wealth</b> to Manifest your Dream Life effortlessly</li>
         <li><b>Stop</b> Overthinking, Laziness, Procrastination &amp; Stress <b>permanently</b></li></ul>
       <p class="ap-why-lead">Not Growing 10X? This program is for you!</p></section>
-      <section class="ap-mentor"><h2>10X MENTOR</h2>
+      <section class="ap-mentor"><h2>ABOUT YOUR 10X MENTOR</h2>
       <p><b>DEEPAK RAJKUMAR</b>, BE, MBA</p>
       <ul><li>Certified EFT Tapping MINDSET Specialist</li><li>India's First 10X LIFE COACH</li><li>Ex Marketing Manager: TATA, FIAT &amp; ENFIELD</li></ul>
       <div class="ap-promise"><b>🛡️ DEEPAK'S PROMISE</b><strong>100% GUARANTEED RESULTS</strong><span>8,872+ Success Stories</span></div>

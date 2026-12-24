@@ -195,3 +195,7 @@ body.ap-has-sticky .ap { padding-bottom: 96px; }
 @keyframes ap-pulse { 0% { box-shadow: 0 0 0 0 rgba(212, 20, 27, .7); transform: scale(1); }
   60% { box-shadow: 0 0 0 16px rgba(212, 20, 27, 0); transform: scale(1.035); } 100% { box-shadow: 0 0 0 0 rgba(212, 20, 27, 0); transform: scale(1); } }
 @keyframes ap-blink { 0%, 100% { background: #b5121b; color: #fff; } 50% { background: #e2232b; color: #fff; } }
+
+/* Deepak 24 Dec: WHY ATTEND? and ABOUT YOUR 10X MENTOR big and bold, brand red with a gold underline */
+.ap-why h2, .ap-mentor h2 { margin: 6px 0 12px; padding-bottom: 8px; font-family: "Plus Jakarta Sans", Inter, system-ui, sans-serif;
+  font-size: 26px; font-weight: 800; line-height: 1.15; letter-spacing: .01em; color: #9e1014; border-bottom: 3px solid #f5c04a; display: inline-block; }
