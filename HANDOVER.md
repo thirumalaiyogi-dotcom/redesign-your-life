@@ -258,3 +258,4 @@ All of Deepak's details live in one file: **`js/site-content.js`** (on GitHub: o
 - **24 Dec:** WHY ATTEND? and 'ABOUT YOUR 10X MENTOR' (renamed from 10X MENTOR) as big bold red headings with a gold underline on /10x and /secret.
 - **24 Dec:** sticky bar line → '7 DAYS 10X LIFE TRANSFORMATION - 22/01/27 ONWARDS' (Deepak), font scales to stay on one line from ~360 px.
 - **24 Dec (2):** posters 6 ('Not growing 10X?') and 11 (customer reviews) left the slider; shown whole (camp-2201-full6/full11.webp): 6 above WHY ATTEND?, 11 between DEEPAK'S PROMISE and the award photos. Tap any of them or an award photo → full-screen view (.ap-lb, ✕/Esc/tap outside closes).
+- **24 Dec (3):** poster 3 (உங்கள் வளர்ச்சியை தடுப்பது எது?) also out of the slider; shown whole (camp-2201-full3.webp) right above poster 6. Slider now 1,2,4,5,7,8,9,10.
