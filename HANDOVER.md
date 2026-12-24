@@ -256,3 +256,4 @@ All of Deepak's details live in one file: **`js/site-content.js`** (on GitHub: o
 - **23 Dec (7):** whole app moved from green to the brand red + gold (Deepak OK'd the 3-page preview): tokens.css light+dark, hard-coded greens in pages/manifest/theme-color/offline/404/landing/stadium swapped (same mapping: #173F35→#9E1014, #F7F8F5→#FBF6F2, dark #83C5A2→#F08A80, #101713→#170A0B …). Success green (done) and gold kept.
 - **23 Dec (8):** pop-ups in brand red (circle, heading, blinking join button); on /10x the circle shows '?' with 'Payment done?' and '✓' with 'Registered!' (?paid=1).
 - **24 Dec:** WHY ATTEND? and 'ABOUT YOUR 10X MENTOR' (renamed from 10X MENTOR) as big bold red headings with a gold underline on /10x and /secret.
+- **24 Dec:** sticky bar line → '7 DAYS 10X LIFE TRANSFORMATION - 22/01/27 ONWARDS' (Deepak), font scales to stay on one line from ~360 px.
