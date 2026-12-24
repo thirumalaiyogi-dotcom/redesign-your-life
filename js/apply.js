@@ -5,7 +5,7 @@ import { supabase, shareLink } from './supabase.js';
 import { FORMS } from './site-content.js';
 
 // short links (vercel.json): /secret → apply.html (23-24 Dec, FREE for 25), /madurai → madurai.html (23-24 Dec form, own link preview)
-const ALIAS = { secret: 'secret-2312f', madurai: 'secret-2312', '10x': 'camp-2201', '10x.html': 'camp-2201' };
+const ALIAS = { secret: 'secret-2912f', madurai: 'secret-2312', '10x': 'camp-2201', '10x.html': 'camp-2201' };
 
 const $ = (s, r = document) => r.querySelector(s);
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -222,6 +222,30 @@ addEventListener('pageshow', () => { if (giftWaiting()) showGift(); });
 $('#ap-gift-x').addEventListener('click', () => { $('#ap-gift').hidden = true; document.body.classList.remove('ap-locked'); });
 // Pay mode (F.pay): Razorpay takes the details and the payment. Razorpay can send them back to /10x?paid=1
 // ("REGISTERED!" + WhatsApp opens in 5 s). If they just come back to this tab, ask "Payment done?" with the join button.
+// Form pages get the same sticky bar (Deepak 24 Dec): it scrolls to the form instead of opening a payment page.
+if (F.sticky && !F.pay) {
+  const bar = document.createElement('div');
+  bar.className = 'ap-sticky'; bar.setAttribute('aria-hidden', 'true');
+  bar.innerHTML = `<span class="ap-sticky-t">${esc(F.sticky.bar)}</span><a class="ap-sticky-b" href="#ap-form" tabindex="-1">${esc(F.sticky.label)}</a>`;
+  bar.querySelector('a').addEventListener('click', (e) => {
+    e.preventDefault(); const f = $('#ap-form'); f.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    setTimeout(() => f.querySelector('input')?.focus({ preventScroll: true }), 500);
+  });
+  document.body.append(bar); document.body.classList.add('ap-has-sticky');
+  let formOn = false;
+  new IntersectionObserver((es) => { formOn = es[0].isIntersecting; place(); }).observe($('#ap-form'));
+  function place() {
+    const vid = [...document.querySelectorAll('video')].some((v) => !v.paused && !v.ended);
+    const pop = !$('#ap-done').hidden || !$('#ap-gift').hidden || $('#ap-form').hidden;
+    const on = scrollY > innerHeight * 0.6 && !formOn && !pop && !vid;
+    bar.classList.toggle('on', on); bar.setAttribute('aria-hidden', on ? 'false' : 'true');
+    bar.querySelector('a').tabIndex = on ? 0 : -1;
+  }
+  addEventListener('scroll', place, { passive: true });
+  ['play', 'pause', 'ended'].forEach((t) => document.addEventListener(t, place, true));
+  new MutationObserver(place).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['hidden'] });
+}
+
 if (F.pay) {
   const PAY = `ryl.appay.${key}`;
   const sp = new URLSearchParams(location.search);

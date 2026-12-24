@@ -71,8 +71,8 @@ export const EVENTS = [
     when: 'This weekend · Sat 28 & Sun 29 Nov', start: '2026-11-28', end: '2026-11-29',
     poster: 'assets/events/ctc-2611.webp', whatsappText: 'CTC', cta: 'WhatsApp “CTC” to block your seat', popup: true },
   // link: the full page name (short links like /secret work only on Vercel, not on the old github.io address)
-  { id: 'secret-2312', title: 'The One & Only Secret', sub: '2 Days Zoom Live Masterclass · FREE for first 25 early birds', when: 'Wed 23 & Thu 24 Dec · 5.45 AM to 7.30 AM',
-    start: '2026-12-23', end: '2026-12-24', poster: 'assets/events/secret-2312-free1.webp', link: 'apply.html?e=secret-2312f', cta: 'Register now (FREE for 25 early birds)', popup: true },
+  { id: 'secret-2912', title: "DEEPAK'S The One & Only Secret", sub: '2 Days Zoom Live Masterclass · FREE for first 25 early birds', when: 'Tue 29 & Wed 30 Dec · 5.45 AM to 7.30 AM',
+    start: '2026-12-29', end: '2026-12-30', poster: 'assets/events/secret-2912-1.webp', link: 'apply.html?e=secret-2912f', cta: 'Register now (FREE for 25 early birds)', popup: true },
   { id: 'camp-2201', title: "DEEPAK'S Science & Psychology of 10X", sub: '7 Days Zoom Online Workshop · Early Bird ₹99', when: 'From Fri 22 Jan 2027 · 5.45 AM to 7.30 AM',
     start: '2027-01-22', end: '2027-01-28', poster: 'assets/events/camp-2201-5.webp', link: 'apply.html?e=camp-2201', cta: 'Register now · Early Bird ₹99', popup: true },
   { id: '10x', title: "DEEPAK'S Science & Psychology of 10X", sub: '7-day online workshop · next batch', soon: true, face: true }
@@ -163,6 +163,50 @@ export const FORMS = {
     path: 'madurai'
   },
   // Same 23 & 24 Dec masterclass for everyone: FREE for the first 25 early birds. Short link /secret (Deepak, 19 Dec).
+  // 29 & 30 Dec 2026 masterclass (Deepak 24 Dec): /secret now points here; same page as 23 Dec + the /10x look
+  // (big title, reviews poster, Secret video, sticky bar). The 7-day videos are left out.
+  'secret-2912f': {
+    title: "DEEPAK'S The One & Only Secret",
+    tag: 'கனவு மெய்ப்பட · Your Search for 10X Growth Ends here!',
+    headline: '<span class="ap-script">Your Search for</span><b>10X Growth</b><span class="ap-script">Ends Here!</span>',
+    posters: ['assets/events/secret-2912-1.webp', 'assets/events/secret-2912-2.webp', 'assets/events/secret-1012-0.webp', ...['8', '3', '4', '5', '6', '7', '9'].map((n) => `assets/events/secret-2312-${n}.webp`)],
+    facts: [
+      ['👨🏻‍💻', '2 Days Zoom Live Masterclass'],
+      ['🗓️', '29 & 30 Dec 2026 · Tuesday & Wednesday'],
+      ['⏰', '5.45 AM to 7.30 AM'],
+      ['🎟️', '<s class="ap-old">₹999/-</s> <span class="ap-slash">/</span> <b class="ap-free">FREE!</b> for the first 25 Early Birds']
+    ],
+    // Deepak's text, 20 Dec 2026 (shown under the details, above the form)
+    extra: `<section class="ap-why"><h2>WHY ATTEND?</h2>
+      <p class="ap-why-top">STOP CHASING. START ATTRACTING</p>
+      <ul><li>Scientific Mind Mastery Techniques to develop <b>Lazer Sharp Focus, Creativity &amp; Problem Solving Skills</b></li>
+        <li>Achieve <b>10X Growth &amp; Wealth</b> to Manifest your Dream Life effortlessly</li>
+        <li><b>Stop</b> Overthinking, Laziness, Procrastination &amp; Stress <b>permanently</b></li></ul>
+      <p class="ap-why-lead">Not Growing 10X? This program is for you!</p></section>
+      <section class="ap-mentor"><h2>ABOUT YOUR 10X MENTOR</h2>
+      <p><b>DEEPAK RAJKUMAR</b>, BE, MBA</p>
+      <ul><li>Certified EFT Tapping MINDSET Specialist</li><li>India's First 10X LIFE COACH</li><li>Ex Marketing Manager: TATA, FIAT &amp; ENFIELD</li></ul>
+      <div class="ap-promise"><b>🛡️ DEEPAK'S PROMISE</b><strong>100% GUARANTEED RESULTS</strong><span>8,872+ Success Stories</span></div>
+      <figure class="ap-fig"><img class="ap-zoom" src="assets/events/camp-2201-full11.webp" width="614" height="864" loading="lazy" alt="Customer reviews"></figure>
+      <div class="ap-photos">
+        <img class="wide" src="assets/events/deepak-award-1.webp" alt="Deepak receiving an award on stage" loading="lazy" width="760" height="506">
+        <img src="assets/events/deepak-award-2.webp" alt="Deepak with an award shield" loading="lazy" width="360" height="498">
+        <img src="assets/events/deepak-award-4.webp" alt="Deepak at the YES event stall" loading="lazy" width="700" height="716">
+        <img class="wide" src="assets/events/deepak-award-3.webp" alt="Deepak receiving an award at Rise of 4IR" loading="lazy" width="760" height="760">
+      </div></section>
+      <section class="ap-video"><video controls playsinline preload="metadata" width="960" height="540" poster="assets/events/camp-2201-video-secret.webp" src="assets/events/camp-2201-video-secret.mp4"></video></section>`,
+    sticky: { bar: 'The One & Only Secret · 29 & 30 Dec · 5.45 AM', label: 'Register now · FREE' },
+    timings: ['5.45 AM to 7.30 AM'],
+    motto: '',                                      // already at the top of WHY ATTEND? (Deepak, 21 Dec)
+    blurb: 'Scientific tools for real-time results only.',
+    stories: { label: 'View 8,872+ Success Stories', url: 'https://rzp.io/l/oKIz21WC8N' },
+    group: 'https://chat.whatsapp.com/KgentBP4rdN4trKqznn3Dw',   // Deepak, 20 Dec
+    song: 'assets/audio/song-ennam-1.mp3',          // same song as /madurai
+    // shown only after they register (Deepak, 19 Dec)
+    after: '📲 For enquiries, WhatsApp <b>“10X”</b> @ <a href="https://wa.me/919566664565?text=10X" target="_blank" rel="noopener">95666 64565</a>',
+    path: 'secret'
+  },
+  // 23 & 24 Dec form (over): kept so its list stays in Admin
   'secret-2312f': {
     title: "DEEPAK'S The One & Only Secret",
     tag: 'கனவு மெய்ப்பட · Your Search for 10X Growth Ends here!',
@@ -198,7 +242,7 @@ export const FORMS = {
     song: 'assets/audio/song-ennam-1.mp3',          // same song as /madurai
     // shown only after they register (Deepak, 19 Dec)
     after: '📲 For enquiries, WhatsApp <b>“10X”</b> @ <a href="https://wa.me/919566664565?text=10X" target="_blank" rel="noopener">95666 64565</a>',
-    path: 'secret'
+    path: 'apply.html?e=secret-2312f'
   },
   // The 10 Dec 2026 masterclass form (over) — kept so its list stays in Admin
   'secret-1012': {
