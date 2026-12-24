@@ -200,3 +200,11 @@ body.ap-has-sticky .ap { padding-bottom: 96px; }
 .ap-why h2, .ap-mentor h2 { margin: 6px 0 12px; padding-bottom: 8px; font-family: "Plus Jakarta Sans", Inter, system-ui, sans-serif;
   font-size: 26px; font-weight: 800; line-height: 1.15; letter-spacing: .01em; color: #9e1014; border-bottom: 3px solid #f5c04a; display: inline-block; }
 .ap-sticky-t { font-size: clamp(11px, 3.25vw, 13px); letter-spacing: -.005em; text-wrap: balance; }
+
+/* posters 6 and 11 shown whole on /10x; tap any of them or an award photo to see it big */
+.ap-fig { margin: 16px 0 0; }
+.ap-fig img { display: block; width: 100%; height: auto; border-radius: 14px; box-shadow: 0 8px 22px rgba(90, 7, 9, .25); }
+img.ap-zoom, .ap-photos img { cursor: zoom-in; }
+.ap-lb { position: fixed; inset: 0; z-index: 90; background: rgba(10, 2, 3, .94); display: grid; place-items: center; padding: 56px 10px 20px; overflow: auto; }
+.ap-lb img { max-width: 100%; max-height: calc(100dvh - 80px); width: auto; height: auto; border-radius: 10px; }
+.ap-lb-x { position: fixed; top: 12px; right: 12px; width: 44px; height: 44px; border-radius: 50%; border: 0; background: #fff; color: #111; font-size: 20px; font-weight: 700; cursor: pointer; }

@@ -101,14 +101,16 @@ export const FORMS = {
     tag: 'Your Search for 10X GROWTH ends here!',
     // Deepak 23 Dec: "Top most... Bold, Big & Stylish Title" above the posters (the card no longer repeats the tag)
     headline: '<span class="ap-script">Your Search for</span><b>10X Growth</b><span class="ap-script">Ends Here!</span>',
-    posters: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map((n) => `assets/events/camp-2201-${n}.webp`),
+    // 6 and 11 are shown whole on the page instead (Deepak 24 Dec), tap to enlarge
+    posters: [1, 2, 3, 4, 5, 7, 8, 9, 10].map((n) => `assets/events/camp-2201-${n}.webp`),
     facts: [
       ['👨🏻‍💻', '7 Days Zoom Online Workshop'],
       ['🗓️', '22/01/27 · Friday Onwards'],
       ['⏰', '5.45 AM to 7.30 AM'],
       ['🎟️', 'Investment <s class="ap-old">Rs 4,999</s> <span class="ap-slash">/</span> Early Bird <b class="ap-free">Rs 99</b>']
     ],
-    extra: `<section class="ap-why"><h2>WHY ATTEND?</h2>
+    extra: `<figure class="ap-fig"><img class="ap-zoom" src="assets/events/camp-2201-full6.webp" width="1080" height="1432" loading="lazy" alt="Not growing 10X? Poster"></figure>
+      <section class="ap-why"><h2>WHY ATTEND?</h2>
       <p class="ap-why-top">STOP CHASING. START ATTRACTING!</p>
       <p class="ap-why-sub"><b>7 Scientific 10X Tools in 7 Days!</b></p>
       <ol class="ap-tools"><li>Millionaire Mindset</li><li>Peak Performance Blueprint</li><li>Neuroscientific Law of Attraction</li>
@@ -120,6 +122,7 @@ export const FORMS = {
       <p><b>DEEPAK RAJKUMAR</b>, BE, MBA</p>
       <ul><li>Certified EFT Tapping MINDSET Specialist</li><li>India's First 10X LIFE COACH</li><li>Ex Marketing Manager: TATA, FIAT &amp; ENFIELD</li></ul>
       <div class="ap-promise"><b>🛡️ DEEPAK'S PROMISE</b><strong>100% GUARANTEED RESULTS</strong><span>8,872+ Success Stories</span></div>
+      <figure class="ap-fig"><img class="ap-zoom" src="assets/events/camp-2201-full11.webp" width="614" height="864" loading="lazy" alt="Customer reviews"></figure>
       <div class="ap-photos">
         <img class="wide" src="assets/events/deepak-award-1.webp" alt="Deepak receiving an award on stage" loading="lazy" width="760" height="506">
         <img src="assets/events/deepak-award-2.webp" alt="Deepak with an award shield" loading="lazy" width="360" height="498">

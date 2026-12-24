@@ -276,3 +276,17 @@ function joined() {
   join.classList.add('tapped');
   join.innerHTML = '<span>✅ WhatsApp opened. Tap <b>Join group</b> there</span>';
 }
+
+// Tap a poster on the page (or an award photo) to see it big (Deepak 24 Dec). Pinch-zoom works in the browser's own way.
+document.addEventListener('click', (e) => {
+  const img = e.target.closest?.('img.ap-zoom, .ap-photos img'); if (!img) return;
+  const box = document.createElement('div');
+  box.className = 'ap-lb'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', img.alt || 'Picture');
+  box.innerHTML = `<button type="button" class="ap-lb-x" aria-label="Close">✕</button><img alt="">`;
+  box.querySelector('img').src = img.currentSrc || img.src; box.querySelector('img').alt = img.alt || '';
+  const close = () => { box.remove(); document.body.classList.remove('ap-locked'); document.removeEventListener('keydown', esc2); img.focus?.(); };
+  const esc2 = (k) => { if (k.key === 'Escape') close(); };
+  box.addEventListener('click', (k) => { if (k.target === box || k.target.closest('.ap-lb-x')) close(); });
+  document.addEventListener('keydown', esc2);
+  document.body.append(box); document.body.classList.add('ap-locked'); box.querySelector('.ap-lb-x').focus();
+});
