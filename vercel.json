@@ -53,6 +53,10 @@
     {
       "source": "/10x",
       "destination": "/10x.html"
+    },
+    {
+      "source": "/msgs",
+      "destination": "/msgs.html"
     }
   ]
 }
