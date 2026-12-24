@@ -132,7 +132,7 @@ export const FORMS = {
       </div></section>
       <section class="ap-video"><video controls playsinline preload="metadata" width="960" height="540" poster="assets/events/camp-2201-video-secret.webp" src="assets/events/camp-2201-video-secret.mp4"></video></section>`,
     // the big button opens Deepak's Razorpay page; coming back (or Razorpay's redirect to /10x?paid=1) opens the join pop-up
-    pay: { url: 'https://rzp.io/rzp/4cOo5Sq', label: 'Register now · Early Bird ₹99', short: 'Register now · ₹99', bar: '7 Days 10X Life Transformation - 22/01/27 Onwards', note: 'Secure payment by Razorpay · UPI / GPay / Card' },
+    pay: { url: 'https://rzp.io/rzp/iAG3XDF', label: 'Register now · Early Bird ₹99', short: 'Register now · ₹99', bar: '7 Days 10X Life Transformation - 22/01/27 Onwards', note: 'Secure payment by Razorpay · UPI / GPay / Card' },
     motto: '',
     blurb: 'Scientific tools for real-time results only.',
     stories: { label: 'View 8,872+ Success Stories', url: 'https://rzp.io/l/oKIz21WC8N' },
