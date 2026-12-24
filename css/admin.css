@@ -365,3 +365,13 @@ details.j-entry { border-top: 1px solid var(--c-border); }
 .rg-foot small { margin-left: auto; }
 .rg-mail { display: grid; gap: 6px; padding: 10px 12px; border-radius: 12px; background: var(--c-sunken); font-size: 13px; }
 .rg-mail > b { display: flex; gap: 6px; align-items: center; } .rg-mail .icon { width: 15px; height: 15px; }
+
+/* batch WhatsApp messages (24 Dec): coach's own message → a WhatsApp button per person; Login button for those not logged in */
+.bp-wa h3 { display: flex; align-items: center; gap: 8px; }
+.bp-wa-b { padding: 0 16px 14px; display: grid; gap: 8px; }
+.bp-wa-b textarea { font-size: 16px; }
+.bp-tools { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; padding: 0 16px 10px; }
+.bp-tools input { flex: 1 1 180px; min-height: 40px; font-size: 16px; border: 1px solid var(--c-border-strong); border-radius: 10px; padding: 6px 10px; background: var(--c-surface); color: var(--c-text); }
+.bp-seg button { white-space: nowrap; }
+.bt-person.sent { background: color-mix(in srgb, var(--c-success, #1f9d55) 8%, var(--c-surface)); }
+.bt-p-a { flex-wrap: wrap; justify-content: flex-end; }

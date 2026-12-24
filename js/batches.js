@@ -76,6 +76,23 @@ export function loginMessage(name, email, pw) {
     + (gmail ? `\n"Continue with Google" click panni ${email} select pannunga, udane ulla poidalam.\n\nIllana email password vechum login pannalam:\n` : '\n')
     + `Email: ${email}\nPassword: ${pw}\n\nPassword vechu first time login pannumbothu unga own password set panna sollum.\nPhone la open panni "Add to Home screen" pannina app maari use pannalam.`;
 }
+// login message for a Gmail user who has not logged in yet: no password needed, "Continue with Google"
+export function googleMessage(name, email) {
+  const first = String(name || '').trim().split(/\s+/)[0];
+  return `Hi${first ? ' ' + first : ''},\n\nDeepak's 10X Life app login details\n\nLink: ${shareLink('login.html')}\n\n"Continue with Google" click panni ${email} select pannunga, udane ulla poidalam.\nPhone la open panni "Add to Home screen" pannina app maari use pannalam.`;
+}
+// the coach's own message to the batch: {name} becomes each person's first name
+export function personalMessage(tpl, name) {
+  const first = String(name || '').trim().split(/\s+/)[0] || '';
+  const t = String(tpl || '').trim();
+  if (!t) return `Hi${first ? ' ' + first : ''} 🙏\n`;
+  return t.includes('{name}') ? t.replaceAll('{name}', first) : t;
+}
+const isGmail = (e) => /@(gmail|googlemail)\.com$/i.test(e || '');
+const msgKey = () => `ryl.bp.msg.${B.open}`, sentKey = () => `ryl.bp.sent.${B.open}`;
+const store = { get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* ignore */ } } };
+
 // one message for the whole WhatsApp group: everyone with a Gmail just taps "Continue with Google"
 export function groupMessage() {
   return `DEEPAK'S 10X Life app ready 🙏\n\nLink: ${shareLink('login.html')}\n\n"Continue with Google" click panni, coach kitta kudutha Gmail select pannunga. Udane ulla poidalam.\n\nGmail illathavangalukku email, password thaniya anuppurom.\nPhone la open panni "Add to Home screen" pannina app maari use pannalam.`;
@@ -117,6 +134,20 @@ export async function renderBatches(me) {
   main.addEventListener('click', onClick);
   main.addEventListener('submit', onSubmit);
   main.addEventListener('change', onChange);
+  main.addEventListener('input', onInput);
+}
+
+// typing the batch message updates every WhatsApp button in place (no redraw, so the cursor stays)
+let qTimer = 0;
+function onInput(e) {
+  if (e.target.id === 'bp-msg') {
+    const v = e.target.value; const old = store.get(msgKey(), '');
+    store.set(msgKey(), v);
+    if (v.trim() !== String(old).trim()) { store.set(sentKey(), []); $$('.bt-person.sent').forEach((x) => x.classList.remove('sent')); const c = $('#bp-sent'); if (c) c.textContent = ''; }
+    for (const a of $$('[data-wa]')) { const p = B.people.find((x) => x.member_id === a.dataset.wa); if (p) a.href = waLink(p.phone, personalMessage(v, p.full_name)); }
+    return;
+  }
+  if (e.target.id === 'bp-q') { B.bpq = e.target.value; clearTimeout(qTimer); qTimer = setTimeout(drawPeople, 200); }
 }
 
 function draw() {
@@ -186,7 +217,14 @@ async function drawBatch() {
       <p class="muted" style="font-size:13px">New emails get a login with a temporary password. They set their own password the first time they log in. Emails that already have an account are just added to this batch.</p>
       <button class="btn btn-primary" type="submit">${icon('user-plus')}Add to batch</button></form>
     <div id="ap-result"></div>
-    <section class="panel"><div class="panel-h"><h3>People</h3><span id="bp-count" class="muted"></span></div><div id="bp-list"><div class="skeleton" style="height:120px;margin:12px"></div></div></section>`;
+    <section class="panel bp-wa"><div class="panel-h"><h3>${icon('message-square')}WhatsApp messages</h3><span id="bp-sent" class="muted"></span></div>
+      <div class="form bp-wa-b"><div class="field"><label for="bp-msg">Your message to this batch <span class="opt">(write {name} for their first name)</span></label>
+        <textarea id="bp-msg" rows="4" placeholder="Hi {name} 🙏&#10;Tomorrow's class starts at 5.45 AM. Zoom link: …">${esc(store.get(msgKey(), ''))}</textarea></div>
+        <small class="muted">Each person below gets a <b>WhatsApp</b> button with this message ready. Tap it, WhatsApp opens their chat, press Send. People who have not logged in also get a <b>Login</b> button with their login details.</small></div></section>
+    <section class="panel"><div class="panel-h"><h3>People</h3><span id="bp-count" class="muted"></span></div>
+      <div class="bp-tools"><div class="seg bp-seg" role="tablist" aria-label="Show">${[['all', 'Everyone'], ['pending', 'Not logged in'], ['active', 'Logged in']].map(([k, l]) => `<button role="tab" data-bpf="${k}" aria-selected="${(B.bpf || 'all') === k}">${l}</button>`).join('')}</div>
+        <input id="bp-q" type="search" placeholder="Search name, email or phone" aria-label="Search people" value="${esc(B.bpq || '')}"></div>
+      <div id="bp-list"><div class="skeleton" style="height:120px;margin:12px"></div></div></section>`;
   if (B.added.length) drawAdded();
   loadPeople(b);
 }
@@ -219,6 +257,12 @@ function drawPeople() {
   const box = $('#bp-list'); if (!box) return;
   const others = B.batches.filter((x) => x.is_active && x.id !== B.open);
   const n = B.sel.size;
+  const q = (B.bpq || '').trim().toLowerCase(), f = B.bpf || 'all';
+  const sent = new Set(store.get(sentKey(), []));
+  const tpl = $('#bp-msg')?.value ?? store.get(msgKey(), '');
+  const shown = B.people.filter((p) => (f === 'all' || (f === 'pending') === !!p.must_change)
+    && (!q || [p.full_name, p.email, p.phone].some((v) => String(v || '').toLowerCase().includes(q))));
+  const sentEl = $('#bp-sent'); if (sentEl) sentEl.textContent = sent.size ? `${sent.size} sent` : '';
   box.innerHTML = B.people.length ? `
     <div class="bt-selbar ${n ? 'on' : ''}">
       <label class="check"><input type="checkbox" id="sel-all" ${n && n === B.people.length ? 'checked' : ''}>${n ? `${n} selected` : 'Select people'}</label>
@@ -226,12 +270,16 @@ function drawPeople() {
         <button class="btn btn-primary btn-sm" data-add-sel>${icon('user-plus')}Add to batch</button></div>`
         : '<small class="muted">Create the other batch first (e.g. 60-Day Membership), then come back.</small>') : ''}
     </div>
-    <div class="bt-people">${B.people.map((p) => `<div class="bt-person ${B.sel.has(p.member_id) ? 'sel' : ''}">
+    <div class="bt-people">${shown.length ? '' : '<p class="muted" style="padding:14px 16px">No one matches.</p>'}${shown.map((p) => `<div class="bt-person ${B.sel.has(p.member_id) ? 'sel' : ''} ${sent.has(p.member_id) ? 'sent' : ''}">
       <label class="bt-tick"><input type="checkbox" data-sel="${p.member_id}" ${B.sel.has(p.member_id) ? 'checked' : ''} aria-label="Select ${esc(p.full_name || p.email)}"></label>
       <div><b><a class="link" href="${app('admin/member.html')}?id=${p.member_id}">${esc(p.full_name || p.email)}</a></b>
         <small>${esc(p.email)}${p.phone ? ' · ' + esc(p.phone) : ''}</small>
         <small>${p.must_change ? `<span class="pill gold">First login pending</span>` : `<span class="pill ok">Active</span> last login ${esc(ago(p.last_sign_in_at))}`} · ${formatNumber(p.points)} pts in batch</small></div>
-      <div class="bt-p-a"><button class="btn btn-ghost btn-sm" data-newpw="${p.member_id}" title="Make a new temporary password">${icon('key-round')}New password</button>
+      <div class="bt-p-a">${p.phone ? `<a class="btn btn-gold btn-sm" data-wa="${p.member_id}" target="_blank" rel="noopener" href="${esc(waLink(p.phone, personalMessage(tpl, p.full_name)))}">${sent.has(p.member_id) ? icon('check') : icon('message-square')}WhatsApp</a>` : ''}
+        ${p.must_change ? (isGmail(p.email) && p.phone
+          ? `<a class="btn btn-ghost btn-sm" data-wa-login="${p.member_id}" target="_blank" rel="noopener" href="${esc(waLink(p.phone, googleMessage(p.full_name, p.email)))}" title="Login details: Continue with Google">${icon('key-round')}Login</a>`
+          : `<button class="btn btn-ghost btn-sm" data-newpw="${p.member_id}" data-login="1" title="Make a password and send the login details">${icon('key-round')}Login</button>`)
+          : `<button class="iconbtn" data-newpw="${p.member_id}" title="Make a new temporary password" aria-label="New password for ${esc(p.full_name || p.email)}">${icon('key-round')}</button>`}
         <button class="iconbtn" data-remove="${p.member_id}" aria-label="Remove ${esc(p.full_name)} from this batch">${icon('x')}</button></div></div>`).join('')}</div>`
     : `<p class="muted" style="padding:14px 16px">No one yet. Paste the list above.</p>`;
 }
@@ -306,6 +354,12 @@ async function onClick(e) {
   if (g('[data-back]')) { B.open = null; B.added = []; return draw(); }
   if ((t = g('[data-prog]'))) { B.prog = t.dataset.prog; return draw(); }
   if ((t = g('[data-trk]'))) { B.trk = t.dataset.trk; return draw(); }
+  if ((t = g('[data-bpf]'))) { B.bpf = t.dataset.bpf; $$('[data-bpf]').forEach((x) => x.setAttribute('aria-selected', String(x === t))); return drawPeople(); }
+  if ((t = g('[data-wa]'))) {
+    const s = new Set(store.get(sentKey(), [])); s.add(t.dataset.wa); store.set(sentKey(), [...s]);
+    t.closest('.bt-person')?.classList.add('sent'); const c = $('#bp-sent'); if (c) c.textContent = `${s.size} sent`;
+    return;
+  }
   if (g('[data-clear-added]')) { B.added = []; $('#ap-result').innerHTML = ''; return; }
   if (g('[data-copy-group]')) {
     try { await navigator.clipboard.writeText(groupMessage()); toast('Group message copied. Paste it in the WhatsApp group.'); } catch { toast('Could not copy.', 'bad'); }
@@ -343,7 +397,9 @@ async function onClick(e) {
   }
   if ((t = g('[data-newpw]'))) {
     const p = B.people.find((x) => x.member_id === t.dataset.newpw);
-    if (!(await confirmDialog({ title: `New password for ${p.full_name || p.email}?`, body: 'Their old password stops working. They set their own after logging in.', confirmLabel: 'Make new password' }))) return;
+    if (!(await confirmDialog(t.dataset.login
+      ? { title: `Send login to ${p.full_name || p.email}?`, body: 'A fresh password is made for them (any password sent earlier stops working). Then tap WhatsApp in "Send logins" above.', confirmLabel: 'Make password' }
+      : { title: `New password for ${p.full_name || p.email}?`, body: 'Their old password stops working. They set their own after logging in.', confirmLabel: 'Make new password' }))) return;
     const { data, error } = await supabase.rpc('admin_reset_temp_password', { p_member: p.member_id });
     if (error) return toast(friendlyError(error), 'bad');
     B.added = [{ full_name: p.full_name, email: p.email, phone: p.phone, temp_password: data, status: 'created' }, ...B.added.filter((x) => x.email !== p.email)];
@@ -534,7 +590,7 @@ async function onSubmit(e) {
   }
 }
 
-export const _test = { parsePeople, waLink, loginMessage, rowsToLines };
+export const _test = { parsePeople, waLink, loginMessage, rowsToLines, googleMessage, personalMessage };
 
 // ---------- tracker cover picture (coach) ----------
 // 640×480 WebP, middle part kept (Home shows the centre as a tall poster).
