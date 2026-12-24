@@ -142,6 +142,7 @@ export const FORMS = {
     path: '10x'
   },
   'secret-2312': {
+    admin: 'Secret · YES Madurai (₹999)', rank: 2,   // name in Admin → Registrations
     title: "DEEPAK'S The One & Only Secret",
     tag: 'கனவு மெய்ப்பட · Your Search for 10X Growth Ends here!',
     // first: Deepak at the YES stall (Deepak, 19 Dec: "as first picture in YES Registration form only")
@@ -166,6 +167,7 @@ export const FORMS = {
   // 29 & 30 Dec 2026 masterclass (Deepak 24 Dec): /secret now points here; same page as 23 Dec + the /10x look
   // (big title, reviews poster, Secret video, sticky bar). The 7-day videos are left out.
   'secret-2912f': {
+    admin: 'Secret · 29 & 30 Dec (FREE)', rank: 1,   // name in Admin → Registrations
     title: "DEEPAK'S The One & Only Secret",
     tag: 'கனவு மெய்ப்பட · Your Search for 10X Growth Ends here!',
     headline: '<span class="ap-script">Your Search for</span><b>10X Growth</b><span class="ap-script">Ends Here!</span>',
@@ -208,6 +210,7 @@ export const FORMS = {
   },
   // 23 & 24 Dec form (over): kept so its list stays in Admin
   'secret-2312f': {
+    admin: 'Secret · 23 & 24 Dec (FREE)', rank: 3,   // name in Admin → Registrations
     title: "DEEPAK'S The One & Only Secret",
     tag: 'கனவு மெய்ப்பட · Your Search for 10X Growth Ends here!',
     posters: ['assets/events/secret-1012-0.webp', ...['free1', 'free2', '8', '3', '4', '5', '6', '7', '9'].map((n) => `assets/events/secret-2312-${n}.webp`)],
@@ -246,6 +249,7 @@ export const FORMS = {
   },
   // The 10 Dec 2026 masterclass form (over) — kept so its list stays in Admin
   'secret-1012': {
+    admin: 'Secret · 10 Dec', rank: 4,   // name in Admin → Registrations
     title: "DEEPAK'S The One & Only Secret",
     tag: 'Your Search for 10X Growth Ends here!',
     posters: ['assets/events/secret-1012-0.webp', 'assets/events/secret-1012-e1.webp', 'assets/events/secret-1012-e2.webp', 'assets/events/secret-1012-e3.webp', 'assets/events/secret-1012-e4.webp'],

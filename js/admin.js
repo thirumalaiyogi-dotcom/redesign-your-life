@@ -426,9 +426,12 @@ async function loadJoinRequests() {
 
 // ---------------- PROGRAM REGISTRATIONS (from apply.html, e.g. /secret) ----------------
 const regLink = (key) => shareLink(FORMS[key]?.path || `apply.html?e=${key}`);
+// form programs that collect names (pay-mode pages like /10x take details on Razorpay); label = the short name with dates
+const regKeys = () => Object.keys(FORMS || {}).filter((k) => !FORMS[k].pay).sort((a, b) => (FORMS[a].rank ?? 9) - (FORMS[b].rank ?? 9));
+const regName = (k) => FORMS[k]?.admin || FORMS[k]?.title || k;
 async function loadRegistrations() {
   const box = $('#reg-list'); if (!box) return;
-  const keys = Object.keys(FORMS || {});
+  const keys = regKeys();
   if (!keys.length) { box.innerHTML = '<p class="muted" style="font-size:13px">No program forms yet.</p>'; return; }
   const { data, error } = await supabase.from('event_registrations').select('event, full_name, city, timing, created_at').order('created_at', { ascending: false });
   if (error) { box.innerHTML = `<p class="muted">${esc(friendlyError(error))}</p>`; return; }
@@ -436,7 +439,7 @@ async function loadRegistrations() {
     const F = FORMS[k], rows = (data || []).filter((r) => r.event === k), url = regLink(k);
     const byTime = (F.timings || []).map((t) => `${esc(t)}: <b>${rows.filter((r) => r.timing === t).length}</b>`).join(' · ');
     return `<div style="padding:12px;border:1px solid var(--c-border);border-radius:14px" class="stack">
-      <div class="row" style="justify-content:space-between;gap:8px;flex-wrap:wrap"><b>${esc(F.title)}</b><span class="chip" aria-label="${rows.length} registered">${rows.length} registered</span></div>
+      <div class="row" style="justify-content:space-between;gap:8px;flex-wrap:wrap"><b>${esc(regName(k))}</b><span class="chip" aria-label="${rows.length} registered">${rows.length} registered</span></div>
       ${byTime ? `<small class="muted">${byTime}</small>` : ''}
       <div class="invite"><code>${esc(url)}</code>
         <button class="btn btn-ghost btn-sm" data-reg-copy="${esc(k)}">${icon('copy')}Copy link</button>
@@ -1248,10 +1251,10 @@ async function loadJournals(date) {
 // Everyone who filled a program form (apply.html, e.g. /secret): search, filter by timing, call/WhatsApp, delete test entries, Excel.
 async function renderRegistrations() {
   const main = $('#main');
-  const keys = Object.keys(FORMS || {});
+  const keys = regKeys();
   let cur = keys[0], rows = [], q = '', tf = 'all';
   main.innerHTML = `<div class="admin-head"><div><span class="eyebrow">Program forms</span><h1>Registrations</h1></div></div>
-    ${keys.length > 1 ? `<div class="chips" role="group" aria-label="Program">${keys.map((k, i) => `<button class="chip" data-prog="${esc(k)}" aria-pressed="${i ? 'false' : 'true'}">${esc(FORMS[k].title)}</button>`).join('')}</div>` : ''}
+    ${keys.length > 1 ? `<div class="chips" role="group" aria-label="Program">${keys.map((k, i) => `<button class="chip" data-prog="${esc(k)}" aria-pressed="${i ? 'false' : 'true'}">${esc(regName(k))}</button>`).join('')}</div>` : ''}
     <section class="panel panel-pad stack" style="gap:10px" id="rg-top"></section>
     <div class="tools"><div class="chips" role="group" aria-label="Timing" id="rg-chips"></div>
       <label class="search">${icon('search')}<input id="rg-q" type="search" placeholder="Search name, city, phone or email" aria-label="Search registrations"></label></div>
@@ -1261,7 +1264,7 @@ async function renderRegistrations() {
 
   function draw() {
     const F = FORMS[cur], url = regLink(cur), times = F.timings || [];
-    $('#rg-top').innerHTML = `<div><b style="font-size:17px">${esc(F.title)}</b>
+    $('#rg-top').innerHTML = `<div><b style="font-size:17px">${esc(regName(cur))}</b>
         <div class="rg-stats"><span><b>${rows.length}</b> registered</span>${times.length > 1 ? times.map((t) => `<span>${esc(t)}: <b>${rows.filter((r) => r.timing === t).length}</b></span>`).join('') : ''}</div></div>
       <code class="rg-url">${esc(url)}</code>
       <div class="rg-btns"><button class="btn btn-gold btn-sm" id="rg-xlsx">${icon('file-chart-column')}Download Excel</button>
