@@ -5,7 +5,7 @@ import { supabase, shareLink } from './supabase.js';
 import { FORMS } from './site-content.js';
 
 // short links (vercel.json): /secret → apply.html (23-24 Dec, FREE for 25), /madurai → madurai.html (23-24 Dec form, own link preview)
-const ALIAS = { secret: 'secret-2912f', madurai: 'secret-2312', '10x': 'camp-2201', '10x.html': 'camp-2201' };
+const ALIAS = { hoe: 'hoe-0101', 'hoe.html': 'hoe-0101', secret: 'secret-2912f', madurai: 'secret-2312', '10x': 'camp-2201', '10x.html': 'camp-2201' };
 
 const $ = (s, r = document) => r.querySelector(s);
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -16,6 +16,11 @@ const last = location.pathname.split('/').filter(Boolean).pop() || '';
 const key = (qs && FORMS[qs] ? qs : null) || ALIAS[qs] || ALIAS[last] || Object.keys(FORMS)[0];
 const F = FORMS[key];
 const link = shareLink(F.path || `apply.html?e=${key}`);
+
+// wording: a program can turn the page into an enquiry form (HOE retreat, 25 Dec) with F.words
+const W = { form: 'Registration form', go: 'Register now', busy: 'Registering…', done: 'Registered!', doneLine: '',
+  ticker: '⚠️ Join the group to receive the Zoom link and all further updates.&nbsp;&nbsp;&nbsp;⚠️ The Zoom link is shared only in the WhatsApp group.&nbsp;&nbsp;&nbsp;',
+  reopen: '✅ Registered · Join the WhatsApp group', gift: 'Share this masterclass with your friends &amp; family. Let them grow 10X too.', shareHead: 'Register here 👇', ...(F.words || {}) };
 
 const root = $('#ap');
 root.innerHTML = `
@@ -30,14 +35,14 @@ root.innerHTML = `
     <h1>${esc(F.title)}</h1>
     ${F.headline ? '' : `<p class="ap-tag">${esc(F.tag)}</p>`}
     <ul class="ap-facts">${F.facts.map(([e, t]) => `<li><span aria-hidden="true">${e}</span><span>${t}</span></li>`).join('')}</ul>
-    ${F.countdown ? `<div class="ap-cd" id="ap-cd" role="timer" aria-live="off"><p class="ap-cd-t">Program starts in</p>
+    ${F.countdown ? `<div class="ap-cd" id="ap-cd" role="timer" aria-live="off"><p class="ap-cd-t">${esc(F.countdownLabel || 'Program starts in')}</p>
       <div class="ap-cd-g">${['Days', 'Hours', 'Minutes', 'Seconds'].map((l) => `<div><b data-cd="${l}">00</b><span>${l}</span></div>`).join('')}</div></div>` : ''}
     ${F.extra || ''}
     ${F.pay ? `<div class="ap-pay" id="ap-paybox">
       <a class="btn btn-block ap-paybtn" id="ap-pay" href="${esc(F.pay.url)}" target="_blank" rel="noopener"><span aria-hidden="true">👉</span> <span>${esc(F.pay.label)}</span></a>
       <p class="ap-small">🔒 ${esc(F.pay.note)}</p></div>` : ''}
     <form class="form" id="ap-form" novalidate${F.pay ? ' hidden' : ''}>
-      <h2>Registration form</h2>
+      <h2>${W.form}</h2>
       <div id="notice" hidden></div>
       <div class="field"><label for="f-name">Name</label>
         <input id="f-name" autocomplete="name" maxlength="80" placeholder="Your full name" required><span class="err" aria-live="polite"></span></div>
@@ -50,17 +55,18 @@ root.innerHTML = `
       ${F.timings?.length > 1 ? `<fieldset class="field ap-time"><legend>Choose your timing</legend>
         ${F.timings.map((t, i) => `<label class="ap-opt"><input type="radio" name="f-time" value="${esc(t)}"${i ? '' : ' checked'}><span>${esc(t)}</span></label>`).join('')}
         <span class="err" aria-live="polite"></span></fieldset>` : ''}
-      <button class="btn btn-gold btn-block ap-go" type="submit" id="ap-btn">Register now</button>
+      <button class="btn btn-gold btn-block ap-go" type="submit" id="ap-btn">${W.go}</button>
     </form>
     ${F.after ? `<p class="ap-after">${F.after}</p>` : ''}
     <section id="ap-done" class="ap-pop" hidden role="dialog" aria-modal="true" aria-labelledby="ap-done-h">
      <div class="ap-pop-card ap-done">
       <button type="button" class="ap-pop-x" id="ap-pop-x" aria-label="Close">✕</button>
       <div class="ap-tick" id="ap-tick" aria-hidden="true">✓</div>
-      <h2 tabindex="-1" id="ap-done-h" class="ap-big-h">Registered!</h2>
+      <h2 tabindex="-1" id="ap-done-h" class="ap-big-h">${W.done}</h2>
+      ${W.doneLine ? `<p class="ap-done-line">${W.doneLine}</p>` : ''}
       ${F.freeNote ? `<div class="ap-free-note"><s>${esc(F.freeNote.was)}</s> <b>FREE</b><span>${esc(F.freeNote.line)}</span></div>` : ''}
       ${F.pay ? `<p class="ap-sub" id="ap-done-sub" hidden>Not paid yet? <a href="${esc(F.pay.url)}" target="_blank" rel="noopener">Pay ₹99 now</a></p>` : ''}
-      <div class="ap-ticker"><p><span>⚠️ Join the group to receive the Zoom link and all further updates.&nbsp;&nbsp;&nbsp;⚠️ The Zoom link is shared only in the WhatsApp group.&nbsp;&nbsp;&nbsp;</span><span aria-hidden="true">⚠️ Join the group to receive the Zoom link and all further updates.&nbsp;&nbsp;&nbsp;⚠️ The Zoom link is shared only in the WhatsApp group.&nbsp;&nbsp;&nbsp;</span></p></div>
+      <div class="ap-ticker"><p><span>${W.ticker}</span><span aria-hidden="true">${W.ticker}</span></p></div>
       <a class="btn btn-wa btn-block ap-join" id="ap-join" href="${esc(F.group)}" target="_blank" rel="noopener"><span class="ap-hand" aria-hidden="true">👉</span> <span>Join DEEPAK'S 10X Community Group</span></a>
       <p class="ap-auto" id="ap-auto" hidden>Opening WhatsApp in <b id="ap-count">5</b>… <button type="button" class="ap-stay" id="ap-stay">Stay here</button></p>
      </div>
@@ -71,11 +77,11 @@ root.innerHTML = `
       <button type="button" class="ap-pop-x" id="ap-gift-x" aria-label="Close">✕</button>
       <div class="ap-gift-ic" aria-hidden="true">🎁</div>
       <h2 tabindex="-1" id="ap-gift-h" class="ap-big-h">Gift your friends!</h2>
-      <p>Share this masterclass with your friends &amp; family. Let them grow 10X too.</p>
+      <p>${W.gift}</p>
       <a class="btn btn-gold btn-block" id="ap-share" target="_blank" rel="noopener">📲 Share link on WhatsApp</a>
      </div>
     </section>
-    <button type="button" class="btn btn-wa btn-block ap-reopen" id="ap-reopen" hidden>✅ Registered · Join the WhatsApp group</button>
+    <button type="button" class="btn btn-wa btn-block ap-reopen" id="ap-reopen" hidden>${W.reopen}</button>
     <div class="ap-motto">${F.motto ? `<b>${esc(F.motto)}</b>` : ''}<span>${esc(F.blurb)}</span>
       <a href="${esc(F.stories.url)}" target="_blank" rel="noopener">${esc(F.stories.label)} →</a></div>
   </section>`;
@@ -110,7 +116,7 @@ strip?.addEventListener('click', () => {
   setTimeout(() => $('#f-name')?.focus({ preventScroll: true }), 450);
 });
 
-const shareText = `*${F.title.toUpperCase()}*\n${F.tag}\n${F.facts.map(([e, t]) => `${e} ${t.replace(/<[^>]+>/g, '')}`).join('\n')}\n\nRegister here 👇\n${link}`;
+const shareText = `*${F.title.toUpperCase()}*\n${F.tag}\n${F.facts.map(([e, t]) => `${e} ${t.replace(/<[^>]+>/g, '')}`).join('\n')}\n\n${W.shareHead}\n${link}`;
 $('#ap-share').href = `https://wa.me/?text=${encodeURIComponent(shareText)}`;
 
 // Background song (F.song): phones play sound only after a tap, so it starts at the first touch on the page and
@@ -165,7 +171,7 @@ $('#ap-form').addEventListener('submit', async (e) => {
   if (!ok.every(Boolean)) { $('.field.invalid input')?.focus(); return; }
   const timing = $('input[name="f-time"]:checked')?.value || (F.timings?.length === 1 ? F.timings[0] : null);
   const btn = $('#ap-btn'), label = btn.textContent;
-  btn.disabled = true; btn.textContent = 'Registering…';
+  btn.disabled = true; btn.textContent = W.busy;
   try {
     const { data, error } = await supabase.rpc('submit_event_registration', {
       p_event: key, p_name: name.value, p_city: city.value, p_phone: phone.value, p_email: email.value, p_timing: timing });

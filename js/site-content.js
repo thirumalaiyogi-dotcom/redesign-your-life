@@ -73,6 +73,8 @@ export const EVENTS = [
   // link: the full page name (short links like /secret work only on Vercel, not on the old github.io address)
   { id: 'secret-2912', title: "DEEPAK'S The One & Only Secret", sub: '2 Days Zoom Live Masterclass · FREE for first 25 early birds', when: 'Tue 29 & Wed 30 Dec · 5.45 AM to 7.30 AM',
     start: '2026-12-29', end: '2026-12-30', poster: 'assets/events/secret-2912-1.webp', link: 'apply.html?e=secret-2912f', cta: 'Register now (FREE for 25 early birds)', popup: true },
+  { id: 'hoe-0101', title: "DEEPAK'S HOE · Heaven On Earth", sub: 'New Year Ultimate Happiness Retreat · Treetop Resort, Thekkady', when: 'Fri 1 – Sun 3 Jan 2027',
+    start: '2027-01-01', end: '2027-01-03', poster: 'assets/events/hoe-0101-1.webp', link: 'apply.html?e=hoe-0101', cta: 'Enquire now', popup: true },
   { id: 'camp-2201', title: "DEEPAK'S Science & Psychology of 10X", sub: '7 Days Zoom Online Workshop · Early Bird ₹99', when: 'From Fri 22 Jan 2027 · 5.45 AM to 7.30 AM',
     start: '2027-01-22', end: '2027-01-28', poster: 'assets/events/camp-2201-5.webp', link: 'apply.html?e=camp-2201', cta: 'Register now · Early Bird ₹99', popup: true },
   { id: '10x', title: "DEEPAK'S Science & Psychology of 10X", sub: '7-day online workshop · next batch', soon: true, face: true }
@@ -94,6 +96,52 @@ export const workshopDate = () => new Date(WORKSHOP.start + 'T00:00:00Z').toLoca
 // Program registration forms (apply.html, short link /secret). The program's name (key) must also be in the
 // app setting open_registrations, or the form says it is closed. Coaches download the list in Admin → Members.
 export const FORMS = {
+  // HOE · Heaven On Earth, Ultimate Happiness Retreat (Deepak 25 Dec): New Year 2027 at Treetop Resort, Thekkady.
+  // An enquiry form (F.words): the team calls them with package & stay details. Short link /hoe (hoe.html).
+  'hoe-0101': {
+    admin: 'HOE · Thekkady New Year (enquiries)', rank: 0,
+    title: "DEEPAK'S HOE · HEAVEN ON EARTH",
+    tag: 'Ultimate Happiness Retreat · The Art and Science of Living',
+    headline: '<span class="ap-script">Celebrate</span><b>New Year 2027</b><span class="ap-script">Like Never Before!</span>',
+    posters: [1, 2, 3, 4].map((n) => `assets/events/hoe-0101-${n}.webp`),
+    facts: [
+      ['🗓️', 'January 1 – 3, 2027 · Friday to Sunday'],
+      ['📍', 'Treetop Resort, Thekkady'],
+      ['🌿', '3 Days Ultimate Happiness Retreat'],
+      ['🎆', 'New Year Celebration with family']
+    ],
+    countdown: '2027-01-01T00:00:00+05:30', countdownLabel: 'New Year 2027 in',
+    extra: `<section class="ap-why"><h2>WHAT ALL COVERED?</h2>
+      <ul class="ap-tools"><li>7 Powerful Mind Mastery Techniques</li><li>3 Dream Life Manifestation Tools</li><li>New Year Celebrations: Music, Dance, Fun Games &amp; Family Entertainment</li><li>Pranayama, Laughing Yoga &amp; Himalayan Meditation</li><li>Trekking &amp; Sightseeing</li><li>Festive Buffet Feast</li></ul></section>
+      <section class="ap-why"><h2>WHY ATTEND?</h2>
+      <ul class="ap-tools"><li>Body Detox. Mind &amp; Soul Rejuvenation</li><li>Reset, Recharge &amp; Rediscover 24/7 Happiness Within You</li><li>Unlock your True Potential for 10X Growth</li><li>Wealth Multiplying Personal Transformation</li><li>Unstoppable Energy Blast</li><li>Say Goodbye to Stress</li></ul></section>
+      <section class="ap-why"><h2>THEKKADY SPECIAL EXPERIENCES</h2>
+      <div class="ap-chips"><span>🚤 Boating</span><span>🚙 Jeep Safari</span><span>🐘 Elephant Ride</span><span>🎭 Kathakali</span><span>⚔️ Kalaripayattu</span></div></section>
+      <figure class="ap-fig"><img class="ap-zoom" src="assets/events/hoe-0101-full.webp" width="1199" height="1312" loading="lazy" alt="The Art and Science of Living: what is covered and why attend"></figure>
+      <section class="ap-mentor"><h2>ABOUT YOUR 10X MENTOR</h2>
+      <p><b>DEEPAK RAJKUMAR</b>, BE, MBA</p>
+      <ul><li>Certified EFT Tapping MINDSET Specialist</li><li>India's First 10X LIFE COACH</li><li>Ex Marketing Manager: TATA, FIAT &amp; ENFIELD</li></ul>
+      <div class="ap-promise"><b>🛡️ DEEPAK'S PROMISE</b><strong>100% GUARANTEED RESULTS</strong><span>8,872+ Success Stories</span></div>
+      <figure class="ap-fig"><img class="ap-zoom" src="assets/events/camp-2201-full11.webp" width="614" height="864" loading="lazy" alt="Customer reviews"></figure>
+      <div class="ap-photos">
+        <img class="wide" src="assets/events/deepak-award-1.webp" alt="Deepak receiving an award on stage" loading="lazy" width="760" height="506">
+        <img src="assets/events/deepak-award-2.webp" alt="Deepak with an award shield" loading="lazy" width="360" height="498">
+        <img src="assets/events/deepak-award-4.webp" alt="Deepak at the YES event stall" loading="lazy" width="700" height="716">
+        <img class="wide" src="assets/events/deepak-award-3.webp" alt="Deepak receiving an award at Rise of 4IR" loading="lazy" width="760" height="760">
+      </div></section>`,
+    words: { form: 'Enquiry form', go: 'Send enquiry', busy: 'Sending…', done: 'Thank you!',
+      doneLine: 'We got your enquiry. Our team will call you on WhatsApp shortly with the package &amp; stay details.',
+      ticker: '📞 Our team will call you shortly with the package &amp; stay details.&nbsp;&nbsp;&nbsp;🎆 Limited rooms at Treetop Resort, book early!&nbsp;&nbsp;&nbsp;',
+      reopen: '✅ Enquiry sent · Join the WhatsApp group', gift: 'Share this New Year retreat with your family &amp; friends. Celebrate 2027 together!', shareHead: 'Enquire here 👇' },
+    sticky: { bar: 'HOE · New Year Retreat · Jan 1–3 · Thekkady', label: 'Enquire now' },
+    motto: '',
+    blurb: 'Reset, recharge & rediscover 24/7 happiness within you.',
+    stories: { label: 'View 8,872+ Success Stories', url: 'https://rzp.io/l/oKIz21WC8N' },
+    group: 'https://chat.whatsapp.com/KgentBP4rdN4trKqznn3Dw',
+    song: 'assets/audio/song-ennam-1.mp3',
+    after: '📲 For enquiries, WhatsApp <b>“HOE”</b> @ <a href="https://wa.me/919566664565?text=HOE" target="_blank" rel="noopener">95666 64565</a>',
+    path: 'hoe'
+  },
   // 7 Days Zoom workshop (Deepak, 22 Dec). No form: the Razorpay page takes the details and the ₹99 (pay below).
   // Short link /10x (10x.html: apply.html with this program's link preview).
   'camp-2201': {

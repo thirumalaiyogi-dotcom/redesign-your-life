@@ -224,3 +224,8 @@ img.ap-zoom, .ap-photos img { cursor: zoom-in; }
 .ap-free-note s { color: #6b6b6b; font-weight: 700; font-size: 18px; text-decoration-color: #d4141b; text-decoration-thickness: 3px; }
 .ap-free-note b { color: #9e1014; font-size: 30px; font-weight: 900; line-height: 1; }
 .ap-free-note span { font-size: 14px; font-weight: 700; color: #5a0709; }
+
+/* HOE page (25 Dec): experience chips, thank-you line */
+.ap-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.ap-chips span { padding: 8px 12px; border-radius: 99px; background: #fbf4e6; border: 1px solid #efdfbd; font-weight: 700; font-size: 14px; }
+.ap-done-line { margin: 0; font-size: 15px; font-weight: 600; }
