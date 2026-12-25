@@ -128,7 +128,8 @@ export const FORMS = {
         <img src="assets/events/deepak-award-2.webp" alt="Deepak with an award shield" loading="lazy" width="360" height="498">
         <img src="assets/events/deepak-award-4.webp" alt="Deepak at the YES event stall" loading="lazy" width="700" height="716">
         <img class="wide" src="assets/events/deepak-award-3.webp" alt="Deepak receiving an award at Rise of 4IR" loading="lazy" width="760" height="760">
-      </div></section>`,
+      </div></section>
+      <section class="ap-video"><video controls playsinline preload="metadata" width="960" height="540" poster="assets/events/camp-2201-video-secret.webp" src="assets/events/camp-2201-video-secret.mp4"></video></section>`,
     words: { form: 'Enquiry form', go: 'Send enquiry', busy: 'Sending…', done: 'Thank you!',
       doneLine: 'We got your enquiry. Our team will call you on WhatsApp shortly with the package &amp; stay details.',
       ticker: '📞 Our team will call you shortly with the package &amp; stay details.&nbsp;&nbsp;&nbsp;🎆 Limited rooms at Treetop Resort, book early!&nbsp;&nbsp;&nbsp;',
