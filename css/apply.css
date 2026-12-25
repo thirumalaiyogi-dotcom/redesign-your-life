@@ -208,3 +208,19 @@ img.ap-zoom, .ap-photos img { cursor: zoom-in; }
 .ap-lb { position: fixed; inset: 0; z-index: 90; background: rgba(10, 2, 3, .94); display: grid; place-items: center; padding: 56px 10px 20px; overflow: auto; }
 .ap-lb img { max-width: 100%; max-height: calc(100dvh - 80px); width: auto; height: auto; border-radius: 10px; }
 .ap-lb-x { position: fixed; top: 12px; right: 12px; width: 44px; height: 44px; border-radius: 50%; border: 0; background: #fff; color: #111; font-size: 20px; font-weight: 700; cursor: pointer; }
+
+/* countdown to the program (F.countdown) under the date box */
+.ap-cd { margin-top: 12px; padding: 12px 10px 14px; border-radius: 14px; text-align: center; color: #fff;
+  background: linear-gradient(180deg, #a3121a, #5a0709); border: 2px solid #f5c04a; box-shadow: 0 8px 20px -10px rgba(90, 7, 9, .6); }
+.ap-cd-t { margin: 0 0 8px; font-weight: 800; letter-spacing: .04em; color: #fff2b0; font-size: 15px; }
+.ap-cd-g { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.ap-cd-g > div { display: grid; gap: 2px; padding: 0 4px; }
+.ap-cd-g > div + div { border-left: 1px solid rgba(245, 192, 74, .45); }
+.ap-cd-g b { font: 800 clamp(26px, 8vw, 36px)/1 "Plus Jakarta Sans", Inter, system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+.ap-cd-g span { font-size: 11px; font-weight: 700; letter-spacing: .06em; color: #f6c9b5; }
+.ap-cd-live { margin: 0; font-size: 17px; }
+/* "worth ₹999 → FREE" in the Registered pop-up */
+.ap-free-note { margin: 2px 0 6px; padding: 10px 12px; border-radius: 12px; background: #fff7e0; border: 2px dashed #f5c04a; text-align: center; display: grid; gap: 2px; }
+.ap-free-note s { color: #6b6b6b; font-weight: 700; font-size: 18px; text-decoration-color: #d4141b; text-decoration-thickness: 3px; }
+.ap-free-note b { color: #9e1014; font-size: 30px; font-weight: 900; line-height: 1; }
+.ap-free-note span { font-size: 14px; font-weight: 700; color: #5a0709; }

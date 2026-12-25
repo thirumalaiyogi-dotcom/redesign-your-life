@@ -30,6 +30,8 @@ root.innerHTML = `
     <h1>${esc(F.title)}</h1>
     ${F.headline ? '' : `<p class="ap-tag">${esc(F.tag)}</p>`}
     <ul class="ap-facts">${F.facts.map(([e, t]) => `<li><span aria-hidden="true">${e}</span><span>${t}</span></li>`).join('')}</ul>
+    ${F.countdown ? `<div class="ap-cd" id="ap-cd" role="timer" aria-live="off"><p class="ap-cd-t">Program starts in</p>
+      <div class="ap-cd-g">${['Days', 'Hours', 'Minutes', 'Seconds'].map((l) => `<div><b data-cd="${l}">00</b><span>${l}</span></div>`).join('')}</div></div>` : ''}
     ${F.extra || ''}
     ${F.pay ? `<div class="ap-pay" id="ap-paybox">
       <a class="btn btn-block ap-paybtn" id="ap-pay" href="${esc(F.pay.url)}" target="_blank" rel="noopener"><span aria-hidden="true">👉</span> <span>${esc(F.pay.label)}</span></a>
@@ -56,6 +58,7 @@ root.innerHTML = `
       <button type="button" class="ap-pop-x" id="ap-pop-x" aria-label="Close">✕</button>
       <div class="ap-tick" id="ap-tick" aria-hidden="true">✓</div>
       <h2 tabindex="-1" id="ap-done-h" class="ap-big-h">Registered!</h2>
+      ${F.freeNote ? `<div class="ap-free-note"><s>${esc(F.freeNote.was)}</s> <b>FREE</b><span>${esc(F.freeNote.line)}</span></div>` : ''}
       ${F.pay ? `<p class="ap-sub" id="ap-done-sub" hidden>Not paid yet? <a href="${esc(F.pay.url)}" target="_blank" rel="noopener">Pay ₹99 now</a></p>` : ''}
       <div class="ap-ticker"><p><span>⚠️ Join the group to receive the Zoom link and all further updates.&nbsp;&nbsp;&nbsp;⚠️ The Zoom link is shared only in the WhatsApp group.&nbsp;&nbsp;&nbsp;</span><span aria-hidden="true">⚠️ Join the group to receive the Zoom link and all further updates.&nbsp;&nbsp;&nbsp;⚠️ The Zoom link is shared only in the WhatsApp group.&nbsp;&nbsp;&nbsp;</span></p></div>
       <a class="btn btn-wa btn-block ap-join" id="ap-join" href="${esc(F.group)}" target="_blank" rel="noopener"><span class="ap-hand" aria-hidden="true">👉</span> <span>Join DEEPAK'S 10X Community Group</span></a>
@@ -314,3 +317,16 @@ document.addEventListener('click', (e) => {
   document.addEventListener('keydown', esc2);
   document.body.append(box); document.body.classList.add('ap-locked'); box.querySelector('.ap-lb-x').focus();
 });
+
+// Countdown to the program (Deepak 25 Dec, like the TiE page): days / hours / minutes / seconds, ticking every second.
+if (F.countdown) {
+  const at = new Date(F.countdown).getTime(), box = $('#ap-cd');
+  const tick = () => {
+    let s = Math.max(0, Math.floor((at - Date.now()) / 1000));
+    if (s <= 0) { box.innerHTML = '<p class="ap-cd-t ap-cd-live">🔴 The program has started. Join now!</p>'; return false; }
+    const v = { Days: Math.floor(s / 86400), Hours: Math.floor(s / 3600) % 24, Minutes: Math.floor(s / 60) % 60, Seconds: s % 60 };
+    for (const [k, n] of Object.entries(v)) { const el = box.querySelector(`[data-cd="${k}"]`); if (el) el.textContent = String(n).padStart(2, '0'); }
+    return true;
+  };
+  if (tick()) { const id = setInterval(() => { if (!tick()) clearInterval(id); }, 1000); }
+}
