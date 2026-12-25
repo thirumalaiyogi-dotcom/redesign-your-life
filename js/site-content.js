@@ -74,7 +74,7 @@ export const EVENTS = [
   { id: 'secret-2912', title: "DEEPAK'S The One & Only Secret", sub: '2 Days Zoom Live Masterclass · FREE for first 25 early birds', when: 'Tue 29 & Wed 30 Dec · 5.45 AM to 7.30 AM',
     start: '2026-12-29', end: '2026-12-30', poster: 'assets/events/secret-2912-1.webp', link: 'apply.html?e=secret-2912f', cta: 'Register now (FREE for 25 early birds)', popup: true },
   { id: 'hoe-0101', title: "DEEPAK'S HOE · Heaven On Earth", sub: 'New Year Ultimate Happiness Retreat · Treetop Resort, Thekkady', when: 'Fri 1 – Sun 3 Jan 2027',
-    start: '2027-01-01', end: '2027-01-03', poster: 'assets/events/hoe-0101-1.webp', link: 'apply.html?e=hoe-0101', cta: 'Enquire now', popup: true },
+    start: '2027-01-01', end: '2027-01-03', poster: 'assets/events/hoe-0101-1.webp', link: 'apply.html?e=hoe-0101', cta: 'Enquire now', popup: false },  // popup on once the form is open in the database
   { id: 'camp-2201', title: "DEEPAK'S Science & Psychology of 10X", sub: '7 Days Zoom Online Workshop · Early Bird ₹99', when: 'From Fri 22 Jan 2027 · 5.45 AM to 7.30 AM',
     start: '2027-01-22', end: '2027-01-28', poster: 'assets/events/camp-2201-5.webp', link: 'apply.html?e=camp-2201', cta: 'Register now · Early Bird ₹99', popup: true },
   { id: '10x', title: "DEEPAK'S Science & Psychology of 10X", sub: '7-day online workshop · next batch', soon: true, face: true }
