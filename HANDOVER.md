@@ -270,3 +270,4 @@ All of Deepak's details live in one file: **`js/site-content.js`** (on GitHub: o
 - **26 Dec (2):** reviews block ([data-reviews] in F.extra, REVIEWS in site-content.js): 'WHAT OUR MEMBERS SAY · Excellent ★★★★★ · 8,872+', a row of 6 member photos (assets/events/review-*.webp, cut from the reviews poster), the selected member's quote below; changes every 5 s, tap a photo to pick. Replaces the reviews poster on /10x, /secret, /hoe.
 - **26 Dec (3):** review photos: no names under them; the row drifts left for ever (driftRow, 18 px/s, pauses on touch), photos 96 px wide.
 - **26 Dec (4):** bullet points in WHY ATTEND / WHAT ALL COVERED / MENTOR get a matching icon in a gold circle (ICONS keyword table in apply.js, ✅ when nothing matches).
+- **26 Dec (5):** countdown also right above the form (cdBox(' ap-cd-form'); both boxes tick together; not on pay pages); /secret sticky button 'FREE · Join now'.

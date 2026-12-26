@@ -22,6 +22,13 @@ const W = { form: 'Registration form', go: 'Register now', busy: 'Registering…
   ticker: '⚠️ Join the group to receive the Zoom link and all further updates.&nbsp;&nbsp;&nbsp;⚠️ The Zoom link is shared only in the WhatsApp group.&nbsp;&nbsp;&nbsp;',
   reopen: '✅ Registered · Join the WhatsApp group', gift: 'Share this masterclass with your friends &amp; family. Let them grow 10X too.', shareHead: 'Register here 👇', ...(F.words || {}) };
 
+// the countdown box (shown under the dates and again just above the form, Deepak 26 Dec)
+function cdBox(extra = '') {
+  if (!F.countdown) return '';
+  return `<div class="ap-cd${extra}" role="timer" aria-live="off"><p class="ap-cd-t">${esc(F.countdownLabel || 'Program starts in')}</p>
+    <div class="ap-cd-g">${['Days', 'Hours', 'Minutes', 'Seconds'].map((l) => `<div><b data-cd="${l}">00</b><span>${l}</span></div>`).join('')}</div></div>`;
+}
+
 const root = $('#ap');
 root.innerHTML = `
   <section class="ap-hero">
@@ -35,12 +42,12 @@ root.innerHTML = `
     <h1>${esc(F.title)}</h1>
     ${F.headline ? '' : `<p class="ap-tag">${esc(F.tag)}</p>`}
     <ul class="ap-facts">${F.facts.map(([e, t]) => `<li><span aria-hidden="true">${e}</span><span>${t}</span></li>`).join('')}</ul>
-    ${F.countdown ? `<div class="ap-cd" id="ap-cd" role="timer" aria-live="off"><p class="ap-cd-t">${esc(F.countdownLabel || 'Program starts in')}</p>
-      <div class="ap-cd-g">${['Days', 'Hours', 'Minutes', 'Seconds'].map((l) => `<div><b data-cd="${l}">00</b><span>${l}</span></div>`).join('')}</div></div>` : ''}
+    ${cdBox()}
     ${F.extra || ''}
     ${F.pay ? `<div class="ap-pay" id="ap-paybox">
       <a class="btn btn-block ap-paybtn" id="ap-pay" href="${esc(F.pay.url)}" target="_blank" rel="noopener"><span aria-hidden="true">👉</span> <span>${esc(F.pay.label)}</span></a>
       <p class="ap-small">🔒 ${esc(F.pay.note)}</p></div>` : ''}
+    ${F.pay ? '' : cdBox(' ap-cd-form')}
     <form class="form" id="ap-form" novalidate${F.pay ? ' hidden' : ''}>
       <h2>${W.form}</h2>
       <div id="notice" hidden></div>
@@ -347,12 +354,12 @@ document.addEventListener('click', (e) => {
 
 // Countdown to the program (Deepak 25 Dec, like the TiE page): days / hours / minutes / seconds, ticking every second.
 if (F.countdown) {
-  const at = new Date(F.countdown).getTime(), box = $('#ap-cd');
+  const at = new Date(F.countdown).getTime(), boxes = [...document.querySelectorAll('.ap-cd')];
   const tick = () => {
-    let s = Math.max(0, Math.floor((at - Date.now()) / 1000));
-    if (s <= 0) { box.innerHTML = '<p class="ap-cd-t ap-cd-live">🔴 The program has started. Join now!</p>'; return false; }
+    const s = Math.max(0, Math.floor((at - Date.now()) / 1000));
+    if (s <= 0) { boxes.forEach((b) => { b.innerHTML = '<p class="ap-cd-t ap-cd-live">🔴 The program has started. Join now!</p>'; }); return false; }
     const v = { Days: Math.floor(s / 86400), Hours: Math.floor(s / 3600) % 24, Minutes: Math.floor(s / 60) % 60, Seconds: s % 60 };
-    for (const [k, n] of Object.entries(v)) { const el = box.querySelector(`[data-cd="${k}"]`); if (el) el.textContent = String(n).padStart(2, '0'); }
+    for (const b of boxes) for (const [k, n] of Object.entries(v)) { const el = b.querySelector(`[data-cd="${k}"]`); if (el) el.textContent = String(n).padStart(2, '0'); }
     return true;
   };
   if (tick()) { const id = setInterval(() => { if (!tick()) clearInterval(id); }, 1000); }

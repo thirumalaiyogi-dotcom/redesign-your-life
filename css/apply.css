@@ -268,3 +268,6 @@ img.ap-zoom, .ap-photos img { cursor: zoom-in; }
 .ap-promise strong { font: 900 clamp(26px, 8.4vw, 38px)/1.05 "Plus Jakarta Sans", Inter, system-ui, sans-serif; letter-spacing: 0;
   background: linear-gradient(180deg, #fff6d0, #f7cf5a 50%, #d49a26); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .ap-promise span { font-size: 15px; font-weight: 800; color: #fff; padding: 4px 12px; border-radius: 99px; background: rgba(255, 255, 255, .14); }
+
+/* second countdown just above the form */
+.ap-cd-form { margin: 20px 0 6px; }
