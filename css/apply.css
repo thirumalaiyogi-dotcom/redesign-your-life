@@ -283,3 +283,14 @@ img.ap-zoom, .ap-photos img { cursor: zoom-in; }
   text-transform: uppercase; box-shadow: 0 6px 16px -6px rgba(0, 0, 0, .5); animation: ap-giftpulse 1.8s ease-in-out infinite; }
 @keyframes ap-giftpulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.04); } }
 @media (prefers-reduced-motion: reduce) { .ap-headline .ap-hl-gift { animation: none; } }
+
+/* other upcoming programs (26 Dec) */
+.ap-up { margin: 16px 0 4px; display: grid; gap: 10px; }
+.ap-up h3 { margin: 0; font: 800 18px/1.2 "Plus Jakarta Sans", Inter, system-ui, sans-serif; color: #9e1014; letter-spacing: .03em; }
+.ap-up-c { display: grid; grid-template-columns: 74px minmax(0, 1fr); gap: 12px; align-items: center; padding: 10px; border-radius: 14px;
+  text-decoration: none; color: inherit; background: #fff; border: 1px solid #efdcd5; box-shadow: 0 6px 16px -10px rgba(90, 7, 9, .45); }
+.ap-up-c img { width: 74px; height: 98px; object-fit: cover; border-radius: 10px; }
+.ap-up-c span { display: grid; gap: 3px; }
+.ap-up-c b { font-size: 15px; line-height: 1.25; color: #5a0709; }
+.ap-up-c small { font-size: 13px; line-height: 1.35; color: #6b4a45; }
+.ap-up-c em { font-style: normal; font-weight: 800; font-size: 13px; color: #b5121b; }

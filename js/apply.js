@@ -2,7 +2,7 @@
 // Shows the program's posters, then Name · City · WhatsApp · Email (and timing) → submit_event_registration().
 // No account is made. Coaches see the list in Admin → Members → Program registrations and download Excel.
 import { supabase, shareLink } from './supabase.js';
-import { REVIEWS, FORMS } from './site-content.js';
+import { REVIEWS, UPCOMING, FORMS } from './site-content.js';
 
 // short links (vercel.json): /secret → apply.html (23-24 Dec, FREE for 25), /madurai → madurai.html (23-24 Dec form, own link preview)
 const ALIAS = { hoe: 'hoe-0101', 'hoe.html': 'hoe-0101', secret: 'secret-2912f', madurai: 'secret-2312', '10x': 'camp-2201', '10x.html': 'camp-2201' };
@@ -424,4 +424,17 @@ for (const li of document.querySelectorAll('.ap-why li, .ap-mentor li')) {
   const t = li.textContent; const hit = ICONS.find(([re]) => re.test(t));
   li.dataset.ic = hit ? hit[1] : '✅';
   li.parentElement.classList.add('ap-ic-list');
+}
+
+// Other upcoming programs: cards that open the other program pages, placed just above DEEPAK'S PROMISE.
+{
+  const others = UPCOMING.filter((u) => u.key !== key);
+  const promise = document.querySelector('.ap-mentor .ap-promise') || document.querySelector('.ap-promise');
+  if (others.length && promise) {
+    const sec = document.createElement('div');
+    sec.className = 'ap-up';
+    sec.innerHTML = `<h3>OTHER UPCOMING PROGRAMS</h3>${others.map((u) => `<a class="ap-up-c" href="${esc(shareLink(u.path))}">
+      <img src="${esc(u.img)}" alt="" loading="lazy" width="900" height="1350"><span><b>${esc(u.title)}</b><small>${esc(u.sub)}</small><em>View details →</em></span></a>`).join('')}`;
+    promise.before(sec);
+  }
 }
