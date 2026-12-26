@@ -102,13 +102,13 @@ export const FORMS = {
     admin: 'HOE · Thekkady New Year (enquiries)', rank: 0,
     title: "DEEPAK'S HOE · HEAVEN ON EARTH",
     tag: 'Ultimate Happiness Retreat · The Art and Science of Living',
-    headline: '<span class="ap-script">Celebrate</span><b>New Year 2027</b><span class="ap-script">Like Never Before!</span>',
+    headline: '<span class="ap-script">2027 New Year</span><b class="ap-hl-2">The Art &amp; Science of Living</b><span class="ap-hl-sub">2 Days · Family &amp; Friends</span>',  // Deepak 26 Dec
     posters: [1, 2, 3, 4].map((n) => `assets/events/hoe-0101-${n}.webp`),
     facts: [
       ['🗓️', 'January 1 – 3, 2027 · Friday to Sunday'],
       ['📍', 'Treetop Resort, Thekkady'],
-      ['🌿', '3 Days Ultimate Happiness Retreat'],
-      ['🎆', 'New Year Celebration with family']
+      ['🌿', '2 Days Ultimate Happiness Retreat'],
+      ['👨‍👩‍👧‍👦', 'New Year Celebration with Family &amp; Friends']
     ],
     countdown: '2027-01-01T00:00:00+05:30', countdownLabel: 'New Year 2027 in',
     extra: `<section class="ap-why"><h2>WHAT ALL COVERED?</h2>
@@ -134,7 +134,7 @@ export const FORMS = {
       doneLine: 'We got your enquiry. Our team will call you on WhatsApp shortly with the package &amp; stay details.',
       ticker: '📞 Our team will call you shortly with the package &amp; stay details.&nbsp;&nbsp;&nbsp;🎆 Limited rooms at Treetop Resort, book early!&nbsp;&nbsp;&nbsp;',
       reopen: '✅ Enquiry sent · Join the WhatsApp group', gift: 'Share this New Year retreat with your family &amp; friends. Celebrate 2027 together!', shareHead: 'Enquire here 👇' },
-    sticky: { bar: 'HOE · New Year Retreat · Jan 1–3 · Thekkady', label: 'Enquire now' },
+    sticky: { bar: 'HOE · 2 Days · Family & Friends · Jan 1–3 · Thekkady', label: 'Enquire now' },
     motto: '',
     blurb: 'Reset, recharge & rediscover 24/7 happiness within you.',
     stories: { label: 'View 8,872+ Success Stories', url: 'https://rzp.io/l/oKIz21WC8N' },

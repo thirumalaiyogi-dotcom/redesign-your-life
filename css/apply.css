@@ -271,3 +271,5 @@ img.ap-zoom, .ap-photos img { cursor: zoom-in; }
 
 /* second countdown just above the form */
 .ap-cd-form { margin: 20px 0 6px; }
+.ap-headline .ap-hl-sub { display: inline-block; margin-top: 4px; padding: 6px 16px; border-radius: 99px; background: rgba(255, 255, 255, .14); border: 1px solid rgba(245, 192, 74, .6);
+  font: 800 clamp(15px, 4.6vw, 20px)/1.2 "Plus Jakarta Sans", Inter, system-ui, sans-serif; letter-spacing: .06em; text-transform: uppercase; color: #fff2b0; }
