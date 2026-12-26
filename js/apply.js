@@ -22,7 +22,7 @@ const W = { form: 'Registration form', go: 'Register now', busy: 'Registering…
   ticker: '⚠️ Join the group to receive the Zoom link and all further updates.&nbsp;&nbsp;&nbsp;⚠️ The Zoom link is shared only in the WhatsApp group.&nbsp;&nbsp;&nbsp;',
   reopen: '✅ Registered · Join the WhatsApp group', gift: 'Share this masterclass with your friends &amp; family. Let them grow 10X too.', shareHead: 'Register here 👇', ...(F.words || {}) };
 
-// the countdown box (shown under the dates and again just above the form, Deepak 26 Dec)
+// the countdown box: only just above the form or the Register button (Deepak 26 Dec)
 function cdBox(extra = '') {
   if (!F.countdown) return '';
   return `<div class="ap-cd${extra}" role="timer" aria-live="off"><p class="ap-cd-t">${esc(F.countdownLabel || 'Program starts in')}</p>
@@ -43,8 +43,9 @@ root.innerHTML = `
     ${F.subtitle ? `<p class="ap-subt">${esc(F.subtitle)}</p>` : ''}
     ${F.headline ? '' : `<p class="ap-tag">${esc(F.tag)}</p>`}
     <ul class="ap-facts">${F.facts.map(([e, t]) => `<li><span aria-hidden="true">${e}</span><span>${t}</span></li>`).join('')}</ul>
-    ${F.countdownTop === false ? '' : cdBox()}
+
     ${F.extra || ''}
+    ${F.pay ? cdBox(' ap-cd-form') : ''}
     ${F.pay ? `<div class="ap-pay" id="ap-paybox">
       <a class="btn btn-block ap-paybtn" id="ap-pay" href="${esc(F.pay.url)}" target="_blank" rel="noopener"><span aria-hidden="true">👉</span> <span>${esc(F.pay.label)}</span></a>
       <p class="ap-small">🔒 ${esc(F.pay.note)}</p></div>` : ''}
