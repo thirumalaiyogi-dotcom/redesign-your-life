@@ -286,3 +286,4 @@ All of Deepak's details live in one file: **`js/site-content.js`** (on GitHub: o
 - **26 Dec (18):** reviews heading 'WHAT OUR MENTEES SAY', card caption '10X Life Mentee'.
 - **26 Dec (19):** notification ask redesigned (bell picture, one big 'Yes, turn on notifications', X closes for a day). DB trigger tracker_assigned_notify: assigning trackers sends one push per member. 55/377 members had push on at this time.
 - **26 Dec (20):** HOE sticky bar: 'Heaven On Earth · 2 Days · Jan 1–3 · Thekkady' (Family & Friends removed).
+- **26 Dec (21):** HOE headline: '2027' on its own line, 'New Year' kept together below.

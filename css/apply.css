@@ -357,3 +357,4 @@ img.ap-zoom, .ap-photos img { cursor: zoom-in; }
 .ap-promise strong { font-size: clamp(19px, 6vw, 26px); line-height: 1.15; }
 /* 26 Dec: both lines the same big size */
 .ap-promise b, .ap-promise strong { font: 900 clamp(24px, 7.4vw, 34px)/1.1 "Plus Jakarta Sans", Inter, system-ui, sans-serif; letter-spacing: .02em; }
+.ap-nw { white-space: nowrap; }
