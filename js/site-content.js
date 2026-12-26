@@ -138,7 +138,7 @@ export const FORMS = {
     words: { form: 'Enquiry form', go: 'Send enquiry', busy: 'Sending…', done: 'Thank you!',
       doneLine: 'Our team will contact you shortly.', ticker: '',   // Deepak 26 Dec: keep it simple
       reopen: '✅ Enquiry sent · Join the WhatsApp group', gift: 'Share this New Year retreat with your family &amp; friends. Celebrate 2027 together!', shareHead: 'Enquire here 👇' },
-    sticky: { bar: 'HOE · 2 Days · Family & Friends · Jan 1–3 · Thekkady', label: 'Enquire now' },
+    sticky: { bar: 'Heaven On Earth · 2 Days · Jan 1–3 · Thekkady', label: 'Enquire now' },
     motto: '',
     blurb: 'Reset, recharge & rediscover 24/7 happiness within you.',
     stories: { label: 'View 8,872+ Success Stories', url: 'https://rzp.io/l/oKIz21WC8N' },
