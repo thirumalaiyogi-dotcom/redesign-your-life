@@ -260,3 +260,11 @@ img.ap-zoom, .ap-photos img { cursor: zoom-in; }
   background: radial-gradient(circle at 35% 30%, #fff7dc, #f8dc94); box-shadow: 0 0 0 2px #f5c04a, 0 4px 10px -4px rgba(158, 16, 20, .45); }
 /* two-line headline (Secret 26 Dec): long gold line, a little smaller so it fits two lines on a phone */
 .ap-headline b.ap-hl-2 { font-size: clamp(34px, 10.5vw, 54px); line-height: 1.05; }
+
+/* DEEPAK'S PROMISE bigger, three clear sizes (Deepak 26 Dec): badge line, the big guarantee, then the proof */
+.ap-promise { padding: 18px 14px 16px; gap: 6px; border-radius: 18px; border: 2px solid #f5c04a;
+  background: radial-gradient(120% 120% at 50% 0%, #a3121a, #5a0709 70%); color: #fff; box-shadow: 0 12px 26px -12px rgba(90, 7, 9, .7); }
+.ap-promise b { font-size: 18px; letter-spacing: .08em; color: #fff2b0; }
+.ap-promise strong { font: 900 clamp(26px, 8.4vw, 38px)/1.05 "Plus Jakarta Sans", Inter, system-ui, sans-serif; letter-spacing: 0;
+  background: linear-gradient(180deg, #fff6d0, #f7cf5a 50%, #d49a26); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.ap-promise span { font-size: 15px; font-weight: 800; color: #fff; padding: 4px 12px; border-radius: 99px; background: rgba(255, 255, 255, .14); }
