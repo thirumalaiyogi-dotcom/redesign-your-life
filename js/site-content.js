@@ -220,7 +220,7 @@ export const FORMS = {
     admin: 'Secret · 29 & 30 Dec (FREE)', rank: 1,   // name in Admin → Registrations
     title: "DEEPAK'S The One & Only Secret",
     tag: 'கனவு மெய்ப்பட · Your Search for 10X Growth Ends here!',
-    headline: '<span class="ap-script">Your Search for</span><b>10X Growth</b><span class="ap-script">Ends Here!</span>',
+    headline: '<span class="ap-script">Transform your Thinking.</span><b class="ap-hl-2">Transform your Life</b>',  // Deepak 26 Dec
     posters: ['assets/events/secret-1012-0.webp', 'assets/events/secret-2912-2.webp', 'assets/events/secret-2912-1.webp', ...['8', '3', '4', '5', '6', '7', '9'].map((n) => `assets/events/secret-2312-${n}.webp`)],
     facts: [
       ['👨🏻‍💻', '2 Days Zoom Live Masterclass'],
