@@ -42,7 +42,7 @@ root.innerHTML = `
     <h1>${esc(F.title)}</h1>
     ${F.headline ? '' : `<p class="ap-tag">${esc(F.tag)}</p>`}
     <ul class="ap-facts">${F.facts.map(([e, t]) => `<li><span aria-hidden="true">${e}</span><span>${t}</span></li>`).join('')}</ul>
-    ${cdBox()}
+    ${F.countdownTop === false ? '' : cdBox()}
     ${F.extra || ''}
     ${F.pay ? `<div class="ap-pay" id="ap-paybox">
       <a class="btn btn-block ap-paybtn" id="ap-pay" href="${esc(F.pay.url)}" target="_blank" rel="noopener"><span aria-hidden="true">👉</span> <span>${esc(F.pay.label)}</span></a>

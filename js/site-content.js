@@ -110,14 +110,15 @@ export const FORMS = {
       ['🌿', '2 Days Ultimate Happiness Retreat'],
       ['👨‍👩‍👧‍👦', 'New Year Celebration with Family &amp; Friends']
     ],
-    countdown: '2027-01-01T00:00:00+05:30', countdownLabel: 'New Year 2027 in',
-    extra: `<section class="ap-why"><h2>WHAT ALL COVERED?</h2>
-      <ul class="ap-tools"><li>7 Powerful Mind Mastery Techniques</li><li>3 Dream Life Manifestation Tools</li><li>New Year Celebrations: Music, Dance, Fun Games &amp; Family Entertainment</li><li>Pranayama, Laughing Yoga &amp; Himalayan Meditation</li><li>Trekking &amp; Sightseeing</li><li>Festive Buffet Feast</li></ul></section>
-      <section class="ap-why"><h2>WHY ATTEND?</h2>
+    countdown: '2027-01-01T00:00:00+05:30', countdownLabel: 'New Year 2027 in', countdownTop: false,  // Deepak 26 Dec: only above the form
+    extra: `<section class="ap-why"><h2>WHY ATTEND?</h2>
       <ul class="ap-tools"><li>Body Detox. Mind &amp; Soul Rejuvenation</li><li>Reset, Recharge &amp; Rediscover 24/7 Happiness Within You</li><li>Unlock your True Potential for 10X Growth</li><li>Wealth Multiplying Personal Transformation</li><li>Unstoppable Energy Blast</li><li>Say Goodbye to Stress</li></ul></section>
+      <section class="ap-why"><h2>WHAT ALL COVERED?</h2>
+      <ul class="ap-tools"><li>7 Powerful Mind Mastery Techniques</li><li>3 Dream Life Manifestation Tools</li><li>New Year Celebrations: Music, Dance, Fun Games &amp; Family Entertainment</li><li>Pranayama, Laughing Yoga &amp; Himalayan Meditation</li><li>Trekking &amp; Time for Sightseeing</li><li>Festive Buffet Feast</li></ul></section>
       <section class="ap-why"><h2>THEKKADY SPECIAL EXPERIENCES</h2>
       <div class="ap-chips"><span>🚤 Boating</span><span>🚙 Jeep Safari</span><span>🐘 Elephant Ride</span><span>🎭 Kathakali</span><span>⚔️ Kalaripayattu</span></div></section>
       <figure class="ap-fig"><img class="ap-zoom" src="assets/events/hoe-0101-full.webp" width="1199" height="1312" loading="lazy" alt="The Art and Science of Living: what is covered and why attend"></figure>
+      <section class="ap-video"><video controls playsinline preload="metadata" width="478" height="850" poster="assets/events/camp-2201-video-b.webp" src="assets/events/camp-2201-video-b.mp4"></video></section>
       <section class="ap-mentor"><h2>ABOUT YOUR 10X MENTOR</h2>
       <p><b>DEEPAK RAJKUMAR</b>, BE, MBA</p>
       <ul><li>Certified EFT Tapping MINDSET Specialist</li><li>India's First 10X LIFE COACH</li><li>Ex Marketing Manager: TATA, FIAT &amp; ENFIELD</li></ul>

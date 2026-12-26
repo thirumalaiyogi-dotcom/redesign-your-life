@@ -271,3 +271,4 @@ All of Deepak's details live in one file: **`js/site-content.js`** (on GitHub: o
 - **26 Dec (3):** review photos: no names under them; the row drifts left for ever (driftRow, 18 px/s, pauses on touch), photos 96 px wide.
 - **26 Dec (4):** bullet points in WHY ATTEND / WHAT ALL COVERED / MENTOR get a matching icon in a gold circle (ICONS keyword table in apply.js, ✅ when nothing matches).
 - **26 Dec (5):** countdown also right above the form (cdBox(' ap-cd-form'); both boxes tick together; not on pay pages); /secret sticky button 'FREE · Join now'.
+- **26 Dec (6):** HOE: WHY ATTEND before WHAT ALL COVERED, 'Trekking & Time for Sightseeing', 25 s video above the mentor, top countdown removed (F.countdownTop: false; the one above the form stays). Title 2027 New Year · The Art & Science of Living · 2 Days · Family & Friends; facts say 2 Days.
