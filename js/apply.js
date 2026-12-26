@@ -108,7 +108,7 @@ strip?.addEventListener('scroll', () => {
 if (strip && N > 1 && !calm) {
   strip.classList.add('ap-marquee');
   strip.insertAdjacentHTML('beforeend', F.posters.map((p) => `<img src="${esc(p)}" alt="" aria-hidden="true" loading="lazy">`).join(''));
-  const SPEED = 48;                      // px per second (Deepak 26 Dec: a bit faster)
+  const SPEED = 80;                      // px per second (Deepak 26 Dec: faster)
   let pos = 0, last = 0, holdUntil = 0, touching = false;
   const stop = () => { touching = true; holdUntil = Infinity; };
   const go = () => { touching = false; holdUntil = performance.now() + 300; };   // moves again right after the finger lifts
@@ -119,7 +119,7 @@ if (strip && N > 1 && !calm) {
   const frame = (t) => {
     const dt = last ? Math.min(t - last, 100) : 0; last = t;
     const setW = stepW() * N;
-    if (!touching && t > holdUntil && document.visibilityState === 'visible' && setW > 0) {
+    if (!touching && t > holdUntil && document.visibilityState === 'visible' && setW > 0 && !document.querySelector('.ap-lb')) {
       if (Math.abs(strip.scrollLeft - pos) > 2) pos = strip.scrollLeft;   // they swiped: carry on from there
       pos += SPEED * dt / 1000;
       if (pos >= setW) pos -= setW;
@@ -137,12 +137,7 @@ if (strip && N > 1 && !calm) {
   }, 3500);
 }
 
-// tapping a poster takes people straight to the form, with the Name box ready to type
-strip?.addEventListener('click', () => {
-  const form = $('#ap-form'); if (!form || form.hidden) return;
-  form.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
-  setTimeout(() => $('#f-name')?.focus({ preventScroll: true }), 450);
-});
+// tapping a poster opens it big (Deepak 26 Dec); the strip waits while it is open and moves on after ✕
 
 const shareText = `*${F.title.toUpperCase()}*\n${F.tag}\n${F.facts.map(([e, t]) => `${e} ${t.replace(/<[^>]+>/g, '')}`).join('\n')}\n\n${W.shareHead}\n${link}`;
 $('#ap-share').href = `https://wa.me/?text=${encodeURIComponent(shareText)}`;
@@ -340,7 +335,7 @@ function joined() {
 
 // Tap a poster on the page (or an award photo) to see it big (Deepak 24 Dec). Pinch-zoom works in the browser's own way.
 document.addEventListener('click', (e) => {
-  const img = e.target.closest?.('img.ap-zoom, .ap-photos img'); if (!img) return;
+  const img = e.target.closest?.('img.ap-zoom, .ap-photos img, #posters img'); if (!img) return;
   const box = document.createElement('div');
   box.className = 'ap-lb'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', img.alt || 'Picture');
   box.innerHTML = `<button type="button" class="ap-lb-x" aria-label="Close">✕</button><img alt="">`;

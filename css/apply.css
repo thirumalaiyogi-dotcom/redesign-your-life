@@ -294,3 +294,5 @@ img.ap-zoom, .ap-photos img { cursor: zoom-in; }
 .ap-up-c b { font-size: 15px; line-height: 1.25; color: #5a0709; }
 .ap-up-c small { font-size: 13px; line-height: 1.35; color: #6b4a45; }
 .ap-up-c em { font-style: normal; font-weight: 800; font-size: 13px; color: #b5121b; }
+
+#posters img { cursor: zoom-in; }
