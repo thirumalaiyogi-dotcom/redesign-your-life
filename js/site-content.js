@@ -192,7 +192,7 @@ export const FORMS = {
     stories: { label: 'View 8,872+ Success Stories', url: 'https://rzp.io/l/oKIz21WC8N' },
     group: 'https://chat.whatsapp.com/KgentBP4rdN4trKqznn3Dw',
     song: 'assets/audio/song-ennam-1.mp3',
-    after: '📲 For enquiries, WhatsApp <b>“10X”</b> @ <a href="https://wa.me/919566664565?text=10X" target="_blank" rel="noopener">95666 64565</a>',
+    after: '📲 For more details, WhatsApp <b>“10X”</b> @ <a href="https://wa.me/919566664565?text=10X" target="_blank" rel="noopener">95666 64565</a>',
     path: '10x'
   },
   'secret-2312': {
@@ -263,7 +263,7 @@ export const FORMS = {
     group: 'https://chat.whatsapp.com/KgentBP4rdN4trKqznn3Dw',   // Deepak, 20 Dec
     song: 'assets/audio/song-ennam-1.mp3',          // same song as /madurai
     // shown only after they register (Deepak, 19 Dec)
-    after: '📲 For enquiries, WhatsApp <b>“10X”</b> @ <a href="https://wa.me/919566664565?text=10X" target="_blank" rel="noopener">95666 64565</a>',
+    after: '📲 For more details, WhatsApp <b>“10X”</b> @ <a href="https://wa.me/919566664565?text=10X" target="_blank" rel="noopener">95666 64565</a>',
     path: 'secret'
   },
   // 23 & 24 Dec form (over): kept so its list stays in Admin
@@ -302,7 +302,7 @@ export const FORMS = {
     group: 'https://chat.whatsapp.com/KgentBP4rdN4trKqznn3Dw',   // Deepak, 20 Dec
     song: 'assets/audio/song-ennam-1.mp3',          // same song as /madurai
     // shown only after they register (Deepak, 19 Dec)
-    after: '📲 For enquiries, WhatsApp <b>“10X”</b> @ <a href="https://wa.me/919566664565?text=10X" target="_blank" rel="noopener">95666 64565</a>',
+    after: '📲 For more details, WhatsApp <b>“10X”</b> @ <a href="https://wa.me/919566664565?text=10X" target="_blank" rel="noopener">95666 64565</a>',
     path: 'apply.html?e=secret-2312f'
   },
   // The 10 Dec 2026 masterclass form (over) — kept so its list stays in Admin
