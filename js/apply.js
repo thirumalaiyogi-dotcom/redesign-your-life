@@ -94,7 +94,7 @@ root.innerHTML = `
   </section>`;
 
 // Posters drift slowly to the left all the time, like a film strip (Deepak 26 Dec, Mindvalley reference): the next
-// poster peeks in from the right. A touch stops it so they can swipe and look; it carries on 3 s after they let go.
+// poster peeks in from the right. A touch stops it so they can swipe and look; it moves on as soon as they let go.
 // The set is drawn twice so the strip never runs out. Reduced-motion phones get the old one-by-one slide.
 const strip = $('#posters'), dots = [...root.querySelectorAll('.ap-dots i')];
 const N = F.posters.length;
@@ -108,14 +108,14 @@ strip?.addEventListener('scroll', () => {
 if (strip && N > 1 && !calm) {
   strip.classList.add('ap-marquee');
   strip.insertAdjacentHTML('beforeend', F.posters.map((p) => `<img src="${esc(p)}" alt="" aria-hidden="true" loading="lazy">`).join(''));
-  const SPEED = 22;                      // px per second: slow, easy to read
+  const SPEED = 48;                      // px per second (Deepak 26 Dec: a bit faster)
   let pos = 0, last = 0, holdUntil = 0, touching = false;
   const stop = () => { touching = true; holdUntil = Infinity; };
-  const go = () => { touching = false; holdUntil = performance.now() + 3000; };
+  const go = () => { touching = false; holdUntil = performance.now() + 300; };   // moves again right after the finger lifts
   strip.addEventListener('pointerdown', stop, { passive: true });
   strip.addEventListener('touchstart', stop, { passive: true });
   ['pointerup', 'pointercancel', 'touchend', 'touchcancel'].forEach((ev) => strip.addEventListener(ev, go, { passive: true }));
-  strip.addEventListener('wheel', () => { holdUntil = performance.now() + 3000; }, { passive: true });
+  strip.addEventListener('wheel', () => { holdUntil = performance.now() + 1500; }, { passive: true });
   const frame = (t) => {
     const dt = last ? Math.min(t - last, 100) : 0; last = t;
     const setW = stepW() * N;
@@ -381,7 +381,7 @@ for (const box of document.querySelectorAll('[data-reviews]')) {
     box.querySelectorAll('[data-rv]').forEach((b) => b.setAttribute('aria-selected', String(+b.dataset.rv === i)));
   };
   show(0);
-  driftRow(box.querySelector('.ap-rev-faces'), REVIEWS.length, 18);
+  driftRow(box.querySelector('.ap-rev-faces'), REVIEWS.length, 36);
   box.addEventListener('click', (e) => { const b = e.target.closest('[data-rv]'); if (b) { hold = Date.now() + 15000; show(+b.dataset.rv); } });
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
     setInterval(() => { if (Date.now() > hold && document.visibilityState === 'visible') show((cur + 1) % REVIEWS.length); }, 5000);
@@ -389,14 +389,14 @@ for (const box of document.querySelectorAll('[data-reviews]')) {
 }
 
 // A row that drifts slowly to the left for ever (reviews faces): its n items are drawn twice so it never runs out;
-// a touch stops it, it carries on 3 s after they let go. Reduced-motion phones just get a swipeable row.
+// a touch stops it, it moves on as soon as they let go. Reduced-motion phones just get a swipeable row.
 function driftRow(row, n, speed) {
   if (!row || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   [...row.children].slice(0, n).forEach((c) => { const d = c.cloneNode(true); d.setAttribute('aria-hidden', 'true'); d.tabIndex = -1; row.append(d); });
   let pos = 0, last = 0, holdUntil = 0, touching = false;
   row.addEventListener('pointerdown', () => { touching = true; }, { passive: true });
   row.addEventListener('touchstart', () => { touching = true; }, { passive: true });
-  ['pointerup', 'pointercancel', 'touchend', 'touchcancel'].forEach((ev) => row.addEventListener(ev, () => { touching = false; holdUntil = performance.now() + 3000; }, { passive: true }));
+  ['pointerup', 'pointercancel', 'touchend', 'touchcancel'].forEach((ev) => row.addEventListener(ev, () => { touching = false; holdUntil = performance.now() + 300; }, { passive: true }));
   const frame = (t) => {
     const dt = last ? Math.min(t - last, 100) : 0; last = t;
     const setW = row.children[n] ? row.children[n].offsetLeft - row.children[0].offsetLeft : 0;

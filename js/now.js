@@ -90,7 +90,7 @@ export function openNow(onClose) {
   document.dispatchEvent(new CustomEvent('ryl:quiet', { detail: { who: 'now', on: true } }));   // background song waits
   crack();                                   // the doors opening (sound follows Profile → Sounds)
   startMusic();                              // must start inside the tap, or phones block it
-  let i = 0, timer = 0, held = false;
+  let i = 0, timer = 0, held = false, startAt = 0, dur = 0, left = 0, downAt = 0, swallow = false;
   const close = () => { clearTimeout(timer); stopMusic(); el.remove(); document.body.style.overflow = ''; document.removeEventListener('keydown', onKey); document.dispatchEvent(new CustomEvent('ryl:quiet', { detail: { who: 'now', on: false } })); onClose?.(); };
   const onKey = (e) => { if (e.key === 'Escape') close(); else if (e.key === 'ArrowRight') go(i + 1); else if (e.key === 'ArrowLeft') go(i - 1); };
   document.addEventListener('keydown', onKey);
@@ -116,20 +116,33 @@ export function openNow(onClose) {
     range.addEventListener('input', () => { setVol(range.value / 100); if (range.value > 0 && !isOn()) toggle(); redraw(); idle(); });
     el.querySelector('.nw-nav.prev').addEventListener('click', () => go(i - 1));
     el.querySelector('.nw-nav.next').addEventListener('click', () => go(i + 1));
-    // hold to pause, swipe left/right
+    // Hold to pause (Deepak 26 Dec: keeping a finger on it must stop it): the line and its bar stop where they are and
+    // carry on from there when the finger lifts. A hold is not a tap, so it does not jump to the next line. Swipe = next/back.
     let x0 = null;
-    el.addEventListener('pointerdown', (e) => { if (e.target.closest('button:not(.nw-nav), .nw-vol')) return; x0 = e.clientX; held = true; el.classList.add('paused'); clearTimeout(timer); });
-    el.addEventListener('pointerup', (e) => {
-      if (!held) return; held = false; el.classList.remove('paused');
-      const dx = x0 == null ? 0 : e.clientX - x0; x0 = null;
-      if (Math.abs(dx) > 50) { e.preventDefault(); go(i + (dx < 0 ? 1 : -1)); } else schedule();
+    el.addEventListener('pointerdown', (e) => {
+      if (e.target.closest('button:not(.nw-nav), .nw-vol')) return;
+      x0 = e.clientX; held = true; downAt = Date.now(); el.classList.add('paused');
+      left = dur ? Math.max(0, dur - (Date.now() - startAt)) : 0; clearTimeout(timer);
     });
+    const release = (e, cancelled) => {
+      if (!held) return; held = false; el.classList.remove('paused');
+      const dx = cancelled || x0 == null ? 0 : e.clientX - x0; x0 = null;
+      const long = Date.now() - downAt > 250;
+      if (Math.abs(dx) > 50) { e.preventDefault(); swallow = true; go(i + (dx < 0 ? 1 : -1)); return; }
+      if (long) swallow = true;                       // the click that follows a hold is not a "next"
+      schedule(left || undefined);
+    };
+    el.addEventListener('pointerup', (e) => release(e, false));
+    el.addEventListener('pointercancel', (e) => release(e, true));
+    el.addEventListener('click', (e) => { if (swallow) { swallow = false; e.stopPropagation(); e.preventDefault(); } }, true);
+    el.addEventListener('contextmenu', (e) => e.preventDefault());
     go(1);
   }
 
   function schedule(rest) {
     clearTimeout(timer);
     const ms = rest ?? slideMs(i);
+    startAt = Date.now(); dur = ms;
     if (ms) timer = setTimeout(() => go(i + 1), ms);
   }
 
