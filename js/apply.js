@@ -65,7 +65,7 @@ root.innerHTML = `
       <button class="btn btn-gold btn-block ap-go" type="submit" id="ap-btn">${W.go}</button>
     </form>
     ${F.after ? `<p class="ap-after">${F.after}</p>` : ''}
-    <section id="ap-done" class="ap-pop" hidden role="dialog" aria-modal="true" aria-labelledby="ap-done-h">
+    <section id="ap-done" class="ap-pop${F.doneGreen ? ' ap-green' : ''}" hidden role="dialog" aria-modal="true" aria-labelledby="ap-done-h">
      <div class="ap-pop-card ap-done">
       <button type="button" class="ap-pop-x" id="ap-pop-x" aria-label="Close">✕</button>
       <div class="ap-tick" id="ap-tick" aria-hidden="true">✓</div>
@@ -73,7 +73,7 @@ root.innerHTML = `
       ${W.doneLine ? `<p class="ap-done-line">${W.doneLine}</p>` : ''}
       ${F.freeNote ? `<div class="ap-free-note"><s>${esc(F.freeNote.was)}</s> <b>FREE</b><span>${esc(F.freeNote.line)}</span></div>` : ''}
       ${F.pay ? `<p class="ap-sub" id="ap-done-sub" hidden>Not paid yet? <a href="${esc(F.pay.url)}" target="_blank" rel="noopener">Pay ₹99 now</a></p>` : ''}
-      <div class="ap-ticker"><p><span>${W.ticker}</span><span aria-hidden="true">${W.ticker}</span></p></div>
+      ${W.ticker ? `<div class="ap-ticker"><p><span>${W.ticker}</span><span aria-hidden="true">${W.ticker}</span></p></div>` : ''}
       <a class="btn btn-wa btn-block ap-join" id="ap-join" href="${esc(F.group)}" target="_blank" rel="noopener"><span class="ap-hand" aria-hidden="true">👉</span> <span>Join DEEPAK'S 10X Community Group</span></a>
       <p class="ap-auto" id="ap-auto" hidden>Opening WhatsApp in <b id="ap-count">5</b>… <button type="button" class="ap-stay" id="ap-stay">Stay here</button></p>
      </div>

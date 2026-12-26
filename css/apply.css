@@ -273,3 +273,8 @@ img.ap-zoom, .ap-photos img { cursor: zoom-in; }
 .ap-cd-form { margin: 20px 0 6px; }
 .ap-headline .ap-hl-sub { display: inline-block; margin-top: 4px; padding: 6px 16px; border-radius: 99px; background: rgba(255, 255, 255, .14); border: 1px solid rgba(245, 192, 74, .6);
   font: 800 clamp(15px, 4.6vw, 20px)/1.2 "Plus Jakarta Sans", Inter, system-ui, sans-serif; letter-spacing: .06em; text-transform: uppercase; color: #fff2b0; }
+
+/* green Thank-you pop-up (HOE enquiry) */
+.ap-green .ap-tick { background: linear-gradient(135deg, #22c55e, #15803d); box-shadow: 0 8px 22px rgba(21, 128, 61, .4); }
+.ap-green .ap-big-h { color: #15803d !important; }
+.ap-green .ap-done-line { font-size: 17px; font-weight: 700; margin: 2px 0 6px; }

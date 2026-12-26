@@ -131,9 +131,9 @@ export const FORMS = {
         <img class="wide" src="assets/events/deepak-award-3.webp" alt="Deepak receiving an award at Rise of 4IR" loading="lazy" width="760" height="760">
       </div></section>
       <section class="ap-video"><video controls playsinline preload="metadata" width="960" height="540" poster="assets/events/camp-2201-video-secret.webp" src="assets/events/camp-2201-video-secret.mp4"></video></section>`,
+    doneGreen: true,   // tick + Thank you in green (Deepak 26 Dec)
     words: { form: 'Enquiry form', go: 'Send enquiry', busy: 'Sending…', done: 'Thank you!',
-      doneLine: 'We got your enquiry. Our team will call you on WhatsApp shortly with the package &amp; stay details.',
-      ticker: '📞 Our team will call you shortly with the package &amp; stay details.&nbsp;&nbsp;&nbsp;🎆 Limited rooms at Treetop Resort, book early!&nbsp;&nbsp;&nbsp;',
+      doneLine: 'Our team will contact you shortly.', ticker: '',   // Deepak 26 Dec: keep it simple
       reopen: '✅ Enquiry sent · Join the WhatsApp group', gift: 'Share this New Year retreat with your family &amp; friends. Celebrate 2027 together!', shareHead: 'Enquire here 👇' },
     sticky: { bar: 'HOE · 2 Days · Family & Friends · Jan 1–3 · Thekkady', label: 'Enquire now' },
     motto: '',
