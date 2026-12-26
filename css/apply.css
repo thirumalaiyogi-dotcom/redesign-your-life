@@ -305,3 +305,6 @@ img.ap-zoom, .ap-photos img { cursor: zoom-in; }
   box-shadow: 0 8px 18px -8px rgba(90, 7, 9, .55); animation: ap-giftpulse 1.8s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) { .ap-gift-box { animation: none; } }
 .ap-headline .ap-hl-sub + .ap-hl-sub { margin-top: 8px; }
+
+/* small line under the program title (F.subtitle) */
+.ap-subt { margin: -2px 0 10px; font: 700 15px/1.3 "Plus Jakarta Sans", Inter, system-ui, sans-serif; letter-spacing: .06em; color: #b5121b; }

@@ -40,6 +40,7 @@ root.innerHTML = `
   </section>
   <section class="ap-card">
     <h1>${esc(F.title)}</h1>
+    ${F.subtitle ? `<p class="ap-subt">${esc(F.subtitle)}</p>` : ''}
     ${F.headline ? '' : `<p class="ap-tag">${esc(F.tag)}</p>`}
     <ul class="ap-facts">${F.facts.map(([e, t]) => `<li><span aria-hidden="true">${e}</span><span>${t}</span></li>`).join('')}</ul>
     ${F.countdownTop === false ? '' : cdBox()}
