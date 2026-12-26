@@ -2,7 +2,7 @@
 // Shows the program's posters, then Name · City · WhatsApp · Email (and timing) → submit_event_registration().
 // No account is made. Coaches see the list in Admin → Members → Program registrations and download Excel.
 import { supabase, shareLink } from './supabase.js';
-import { FORMS } from './site-content.js';
+import { REVIEWS, FORMS } from './site-content.js';
 
 // short links (vercel.json): /secret → apply.html (23-24 Dec, FREE for 25), /madurai → madurai.html (23-24 Dec form, own link preview)
 const ALIAS = { hoe: 'hoe-0101', 'hoe.html': 'hoe-0101', secret: 'secret-2912f', madurai: 'secret-2312', '10x': 'camp-2201', '10x.html': 'camp-2201' };
@@ -356,4 +356,26 @@ if (F.countdown) {
     return true;
   };
   if (tick()) { const id = setInterval(() => { if (!tick()) clearInterval(id); }, 1000); }
+}
+
+// Reviews block ([data-reviews] in F.extra): "Excellent ★★★★★", a row of member photos, and the chosen member's words.
+// The quote moves to the next member every 5 s; tapping a photo shows theirs (and stops the auto-change for 15 s).
+for (const box of document.querySelectorAll('[data-reviews]')) {
+  box.innerHTML = `<h2>WHAT OUR MEMBERS SAY</h2>
+    <p class="ap-rev-top"><b>Excellent</b> <span class="ap-stars" aria-label="5 out of 5">★★★★★</span> <span>8,872+ Success Stories</span></p>
+    <div class="ap-rev-faces" role="tablist" aria-label="Members">${REVIEWS.map((r, i) => `<button type="button" role="tab" aria-selected="${!i}" data-rv="${i}" aria-label="${esc(r.name)}">
+      <img src="assets/events/${esc(r.img)}.webp" alt="" loading="lazy" width="240" height="320"><span>${esc(r.short || r.name)}</span></button>`).join('')}</div>
+    <blockquote class="ap-rev-q" aria-live="polite"><p></p><cite></cite></blockquote>`;
+  let cur = 0, hold = 0;
+  const show = (i) => {
+    cur = i; const r = REVIEWS[i];
+    box.querySelector('.ap-rev-q p').textContent = `“${r.text}”`;
+    box.querySelector('.ap-rev-q cite').textContent = `– ${r.name}`;
+    box.querySelectorAll('[data-rv]').forEach((b, n) => b.setAttribute('aria-selected', String(n === i)));
+  };
+  show(0);
+  box.addEventListener('click', (e) => { const b = e.target.closest('[data-rv]'); if (b) { hold = Date.now() + 15000; show(+b.dataset.rv); } });
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    setInterval(() => { if (Date.now() > hold && document.visibilityState === 'visible') show((cur + 1) % REVIEWS.length); }, 5000);
+  }
 }

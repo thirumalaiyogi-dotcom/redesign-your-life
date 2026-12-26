@@ -122,7 +122,7 @@ export const FORMS = {
       <p><b>DEEPAK RAJKUMAR</b>, BE, MBA</p>
       <ul><li>Certified EFT Tapping MINDSET Specialist</li><li>India's First 10X LIFE COACH</li><li>Ex Marketing Manager: TATA, FIAT &amp; ENFIELD</li></ul>
       <div class="ap-promise"><b>🛡️ DEEPAK'S PROMISE</b><strong>100% GUARANTEED RESULTS</strong><span>8,872+ Success Stories</span></div>
-      <figure class="ap-fig"><img class="ap-zoom" src="assets/events/camp-2201-full11.webp" width="614" height="864" loading="lazy" alt="Customer reviews"></figure>
+      <div class="ap-rev" data-reviews></div>
       <div class="ap-photos">
         <img class="wide" src="assets/events/deepak-award-1.webp" alt="Deepak receiving an award on stage" loading="lazy" width="760" height="506">
         <img src="assets/events/deepak-award-2.webp" alt="Deepak with an award shield" loading="lazy" width="360" height="498">
@@ -172,7 +172,7 @@ export const FORMS = {
       <p><b>DEEPAK RAJKUMAR</b>, BE, MBA</p>
       <ul><li>Certified EFT Tapping MINDSET Specialist</li><li>India's First 10X LIFE COACH</li><li>Ex Marketing Manager: TATA, FIAT &amp; ENFIELD</li></ul>
       <div class="ap-promise"><b>🛡️ DEEPAK'S PROMISE</b><strong>100% GUARANTEED RESULTS</strong><span>8,872+ Success Stories</span></div>
-      <figure class="ap-fig"><img class="ap-zoom" src="assets/events/camp-2201-full11.webp" width="614" height="864" loading="lazy" alt="Customer reviews"></figure>
+      <div class="ap-rev" data-reviews></div>
       <div class="ap-photos">
         <img class="wide" src="assets/events/deepak-award-1.webp" alt="Deepak receiving an award on stage" loading="lazy" width="760" height="506">
         <img src="assets/events/deepak-award-2.webp" alt="Deepak with an award shield" loading="lazy" width="360" height="498">
@@ -239,7 +239,7 @@ export const FORMS = {
       <p><b>DEEPAK RAJKUMAR</b>, BE, MBA</p>
       <ul><li>Certified EFT Tapping MINDSET Specialist</li><li>India's First 10X LIFE COACH</li><li>Ex Marketing Manager: TATA, FIAT &amp; ENFIELD</li></ul>
       <div class="ap-promise"><b>🛡️ DEEPAK'S PROMISE</b><strong>100% GUARANTEED RESULTS</strong><span>8,872+ Success Stories</span></div>
-      <figure class="ap-fig"><img class="ap-zoom" src="assets/events/camp-2201-full11.webp" width="614" height="864" loading="lazy" alt="Customer reviews"></figure>
+      <div class="ap-rev" data-reviews></div>
       <div class="ap-photos">
         <img class="wide" src="assets/events/deepak-award-1.webp" alt="Deepak receiving an award on stage" loading="lazy" width="760" height="506">
         <img src="assets/events/deepak-award-2.webp" alt="Deepak with an award shield" loading="lazy" width="360" height="498">
@@ -321,3 +321,14 @@ export const FORMS = {
     path: 'apply.html?e=secret-1012'
   }
 };
+
+// Member reviews with their photos (Deepak 26 Dec, Trustpilot-style row): faces on top, the chosen one's words below.
+export const REVIEWS = [
+  { name: 'Bala', img: 'review-bala', text: 'Scientific Approach is Amazing… I broke all my limitations in just 7 Days!' },
+  { name: 'Ponraj', img: 'review-ponraj', text: 'You helped me to identify what has been stopping me all these years.' },
+  { name: 'Dr Ananth', short: 'Ananth', img: 'review-ananth', text: 'No more Stress! True Financial Freedom has finally become my reality now.' },
+  { name: 'Anu Nair', short: 'Anu', img: 'review-anu', text: 'I have been to so many expensive workshops before, but this is an unbelievable life-changing experience for me.' },
+  { name: 'Sangeetha', img: 'review-sangeetha', text: 'Finally I have found Scientific Answers to my Overthinking, Laziness & Procrastination.' },
+  { name: 'Raghupathi', short: 'Raghu', img: 'review-raghupathi', text: 'Scaling up my Business has become so easy now with easy to apply Millionaire Mindset Tools & Techniques.' }
+];
+
