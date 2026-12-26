@@ -364,18 +364,41 @@ for (const box of document.querySelectorAll('[data-reviews]')) {
   box.innerHTML = `<h2>WHAT OUR MEMBERS SAY</h2>
     <p class="ap-rev-top"><b>Excellent</b> <span class="ap-stars" aria-label="5 out of 5">★★★★★</span> <span>8,872+ Success Stories</span></p>
     <div class="ap-rev-faces" role="tablist" aria-label="Members">${REVIEWS.map((r, i) => `<button type="button" role="tab" aria-selected="${!i}" data-rv="${i}" aria-label="${esc(r.name)}">
-      <img src="assets/events/${esc(r.img)}.webp" alt="" loading="lazy" width="240" height="320"><span>${esc(r.short || r.name)}</span></button>`).join('')}</div>
+      <img src="assets/events/${esc(r.img)}.webp" alt="" loading="lazy" width="240" height="320"></button>`).join('')}</div>
     <blockquote class="ap-rev-q" aria-live="polite"><p></p><cite></cite></blockquote>`;
   let cur = 0, hold = 0;
   const show = (i) => {
     cur = i; const r = REVIEWS[i];
     box.querySelector('.ap-rev-q p').textContent = `“${r.text}”`;
     box.querySelector('.ap-rev-q cite').textContent = `– ${r.name}`;
-    box.querySelectorAll('[data-rv]').forEach((b, n) => b.setAttribute('aria-selected', String(n === i)));
+    box.querySelectorAll('[data-rv]').forEach((b) => b.setAttribute('aria-selected', String(+b.dataset.rv === i)));
   };
   show(0);
+  driftRow(box.querySelector('.ap-rev-faces'), REVIEWS.length, 18);
   box.addEventListener('click', (e) => { const b = e.target.closest('[data-rv]'); if (b) { hold = Date.now() + 15000; show(+b.dataset.rv); } });
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
     setInterval(() => { if (Date.now() > hold && document.visibilityState === 'visible') show((cur + 1) % REVIEWS.length); }, 5000);
   }
+}
+
+// A row that drifts slowly to the left for ever (reviews faces): its n items are drawn twice so it never runs out;
+// a touch stops it, it carries on 3 s after they let go. Reduced-motion phones just get a swipeable row.
+function driftRow(row, n, speed) {
+  if (!row || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  [...row.children].slice(0, n).forEach((c) => { const d = c.cloneNode(true); d.setAttribute('aria-hidden', 'true'); d.tabIndex = -1; row.append(d); });
+  let pos = 0, last = 0, holdUntil = 0, touching = false;
+  row.addEventListener('pointerdown', () => { touching = true; }, { passive: true });
+  row.addEventListener('touchstart', () => { touching = true; }, { passive: true });
+  ['pointerup', 'pointercancel', 'touchend', 'touchcancel'].forEach((ev) => row.addEventListener(ev, () => { touching = false; holdUntil = performance.now() + 3000; }, { passive: true }));
+  const frame = (t) => {
+    const dt = last ? Math.min(t - last, 100) : 0; last = t;
+    const setW = row.children[n] ? row.children[n].offsetLeft - row.children[0].offsetLeft : 0;
+    if (!touching && t > holdUntil && document.visibilityState === 'visible' && setW > 0) {
+      if (Math.abs(row.scrollLeft - pos) > 2) pos = row.scrollLeft;
+      pos += speed * dt / 1000; if (pos >= setW) pos -= setW;
+      row.scrollLeft = pos;
+    } else if (setW > 0 && row.scrollLeft >= setW) { row.scrollLeft -= setW; pos = row.scrollLeft; }
+    requestAnimationFrame(frame);
+  };
+  requestAnimationFrame(frame);
 }

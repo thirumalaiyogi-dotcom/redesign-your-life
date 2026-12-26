@@ -240,11 +240,12 @@ img.ap-zoom, .ap-photos img { cursor: zoom-in; }
 .ap-rev-top { margin: 0 0 10px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-size: 15px; }
 .ap-rev-top b { font-size: 20px; }
 .ap-stars { color: #fff; background: #00b67a; padding: 1px 6px; border-radius: 4px; letter-spacing: 2px; font-size: 16px; }
-.ap-rev-faces { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 5px; max-width: 520px; }
+.ap-rev-faces { display: flex; gap: 10px; overflow-x: auto; scrollbar-width: none; padding: 6px 2px 8px; margin: 0 -2px; }
+.ap-rev-faces::-webkit-scrollbar { display: none; }
 .ap-rev-faces button { padding: 0; border: 0; background: none; cursor: pointer; display: grid; gap: 4px; justify-items: center; font: inherit; color: inherit; }
 .ap-rev-faces img { width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 12px; border: 3px solid transparent; transition: border-color .2s, transform .2s; }
 .ap-rev-faces span { font-size: 10px; font-weight: 700; line-height: 1.1; text-align: center; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; letter-spacing: -.01em; }
-.ap-rev-faces button { min-width: 0; }
+.ap-rev-faces button { flex: 0 0 96px; min-width: 0; }
 .ap-rev-faces [aria-selected="true"] img { border-color: #f5c04a; transform: translateY(-3px); box-shadow: 0 6px 14px rgba(158, 16, 20, .3); }
 .ap-rev-q { margin: 12px 0 0; padding: 14px 16px; border-radius: 14px; background: #fff7e0; border-left: 5px solid #f5c04a; min-height: 96px; }
 .ap-rev-q p { margin: 0 0 6px; font-size: 16px; font-weight: 600; line-height: 1.45; }
