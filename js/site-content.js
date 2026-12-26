@@ -102,7 +102,7 @@ export const FORMS = {
     admin: 'HOE · Thekkady New Year (enquiries)', rank: 0,
     title: "DEEPAK'S HOE · HEAVEN ON EARTH",
     tag: 'Ultimate Happiness Retreat · The Art and Science of Living',
-    headline: '<span class="ap-script">2027 New Year</span><b class="ap-hl-2">The Art &amp; Science of Living</b><span class="ap-hl-sub">2 Days · Family &amp; Friends</span>',  // Deepak 26 Dec
+    headline: '<span class="ap-script">Celebrate</span><b>2027 New Year</b><span class="ap-script">Like Never Before!</span><span class="ap-hl-sub">The Art &amp; Science of Living</span><span class="ap-hl-sub">2 Days · Family &amp; Friends</span>',  // Deepak 26 Dec: back to "Like Never Before" 
     posters: [1, 2, 3, 4].map((n) => `assets/events/hoe-0101-${n}.webp`),
     facts: [
       ['🗓️', 'January 1 – 3, 2027 · Friday to Sunday'],

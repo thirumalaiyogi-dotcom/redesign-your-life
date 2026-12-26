@@ -304,3 +304,4 @@ img.ap-zoom, .ap-photos img { cursor: zoom-in; }
   background: linear-gradient(180deg, #fff2b0, #f5c04a 55%, #d49a26); color: #5a0709; font: 800 17px/1.3 "Plus Jakarta Sans", Inter, system-ui, sans-serif;
   box-shadow: 0 8px 18px -8px rgba(90, 7, 9, .55); animation: ap-giftpulse 1.8s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) { .ap-gift-box { animation: none; } }
+.ap-headline .ap-hl-sub + .ap-hl-sub { margin-top: 8px; }
