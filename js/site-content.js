@@ -250,7 +250,7 @@ export const FORMS = {
         <img class="wide" src="assets/events/deepak-award-3.webp" alt="Deepak receiving an award at Rise of 4IR" loading="lazy" width="760" height="760">
       </div></section>
       <section class="ap-video"><video controls playsinline preload="metadata" width="960" height="540" poster="assets/events/camp-2201-video-secret.webp" src="assets/events/camp-2201-video-secret.mp4"></video></section>`,
-    countdown: '2026-12-29T05:45:00+05:30',
+    countdown: '2026-12-29T05:45:00+05:30', countdownTop: false,  // Deepak 26 Dec: only above the form
     // shown in the "Registered!" pop-up (Deepak 25 Dec): it's a paid program, free for them
     freeNote: { was: '₹999', line: 'You got this ₹999 masterclass FREE as an Early Bird 🎁' },
     sticky: { bar: 'The One & Only Secret · 29 & 30 Dec · 5.45 AM', label: 'FREE · Join now' },
