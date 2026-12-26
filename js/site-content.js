@@ -342,6 +342,6 @@ export const REVIEWS = [
 // The page you are on is left out (matched by form key).
 export const UPCOMING = [
   { key: 'secret-2912f', path: 'secret', img: 'assets/events/secret-1012-0.webp', title: "DEEPAK'S THE ONE & ONLY SECRET", sub: '2 Days Life Transformation · Online' },
-  { key: 'camp-2201', path: '10x', img: 'assets/events/camp-2201-5.webp', title: "DEEPAK'S SCIENCE & PSYCHOLOGY OF 10X", sub: '7 Days 10X Growth Journey · Online' },
+  { key: 'camp-2201', path: '10x', img: 'assets/brand/logo-red-300.webp', title: "DEEPAK'S SCIENCE & PSYCHOLOGY OF 10X", sub: '7 Days 10X Growth Journey · Online' },
   { key: 'hoe-0101', path: 'hoe', img: 'assets/events/hoe-0101-4.webp', title: "DEEPAK'S HOE · HEAVEN ON EARTH", sub: '2 Days Ultimate Happiness Retreat · New Year Celebrations @ Thekkady' }
 ];

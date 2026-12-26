@@ -358,3 +358,4 @@ img.ap-zoom, .ap-photos img { cursor: zoom-in; }
 /* 26 Dec: both lines the same big size */
 .ap-promise b, .ap-promise strong { font: 900 clamp(24px, 7.4vw, 34px)/1.1 "Plus Jakarta Sans", Inter, system-ui, sans-serif; letter-spacing: .02em; }
 .ap-nw { white-space: nowrap; }
+.ap-up-c img[src*="logo"] { height: 74px; object-fit: contain; border-radius: 50%; }  /* 10X program card shows the DEEPAK'S 10X Life logo (26 Dec) */
