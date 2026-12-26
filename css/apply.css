@@ -355,3 +355,5 @@ img.ap-zoom, .ap-photos img { cursor: zoom-in; }
 /* promise box (26 Dec): "DEEPAK'S PROMISE" biggest, "100% GUARANTEED RESULTS" a step smaller; no stories pill (reviews show it just below) */
 .ap-promise b { font: 900 clamp(26px, 8.2vw, 36px)/1.1 "Plus Jakarta Sans", Inter, system-ui, sans-serif; letter-spacing: .02em; color: #fff2b0; }
 .ap-promise strong { font-size: clamp(19px, 6vw, 26px); line-height: 1.15; }
+/* 26 Dec: both lines the same big size */
+.ap-promise b, .ap-promise strong { font: 900 clamp(24px, 7.4vw, 34px)/1.1 "Plus Jakarta Sans", Inter, system-ui, sans-serif; letter-spacing: .02em; }

@@ -282,3 +282,4 @@ All of Deepak's details live in one file: **`js/site-content.js`** (on GitHub: o
 - **26 Dec (14):** review cards now drift left continuously (driftRow 45 px/s, cards 84% wide), no dots; caption '10X Life Member'.
 - **26 Dec (15):** reviews header: '4.8' + 5 orange stars, last star half filled with outline (ref: shop rating), replaces green 'Excellent' box.
 - **26 Dec (16):** promise box: DEEPAK'S PROMISE biggest, 100% GUARANTEED RESULTS smaller, 8,872+ pill removed (reviews header shows it).
+- **26 Dec (17):** promise box: both lines same big size.
