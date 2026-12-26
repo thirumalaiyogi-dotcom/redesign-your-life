@@ -341,3 +341,7 @@ img.ap-zoom, .ap-photos img { cursor: zoom-in; }
 .ap-rv-card { align-content: start; padding: 16px 16px 18px; gap: 10px; }
 .ap-rv-card blockquote { padding-left: 26px; }
 .ap-rv-q { top: -10px; left: -4px; font-size: 54px; opacity: .8; }
+
+/* review cards drifting in a row (26 Dec): ~84% wide so the next one peeks in */
+.ap-rv-track.ap-rv-drift { scroll-snap-type: none; gap: 12px; border-radius: 0; }
+.ap-rv-drift .ap-rv-card { flex: 0 0 84%; scroll-snap-align: none; }
