@@ -296,3 +296,6 @@ img.ap-zoom, .ap-photos img { cursor: zoom-in; }
 .ap-up-c em { font-style: normal; font-weight: 800; font-size: 13px; color: #b5121b; }
 
 #posters img { cursor: zoom-in; }
+
+/* long press on a poster / review photo: no browser image menu, no dragging the picture */
+#posters img, .ap-rev-faces img { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; -webkit-user-drag: none; }

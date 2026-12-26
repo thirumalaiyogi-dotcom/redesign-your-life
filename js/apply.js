@@ -108,13 +108,17 @@ strip?.addEventListener('scroll', () => {
 if (strip && N > 1 && !calm) {
   strip.classList.add('ap-marquee');
   strip.insertAdjacentHTML('beforeend', F.posters.map((p) => `<img src="${esc(p)}" alt="" aria-hidden="true" loading="lazy">`).join(''));
+  strip.querySelectorAll('img').forEach((i) => { i.draggable = false; });
   const SPEED = 80;                      // px per second (Deepak 26 Dec: faster)
   let pos = 0, last = 0, holdUntil = 0, touching = false;
   const stop = () => { touching = true; holdUntil = Infinity; };
   const go = () => { touching = false; holdUntil = performance.now() + 300; };   // moves again right after the finger lifts
   strip.addEventListener('pointerdown', stop, { passive: true });
   strip.addEventListener('touchstart', stop, { passive: true });
-  ['pointerup', 'pointercancel', 'touchend', 'touchcancel'].forEach((ev) => strip.addEventListener(ev, go, { passive: true }));
+  // a long press must hold it still: pointercancel (the browser taking over the touch) is not a "let go", only touchend is;
+  // and no "Copy / Download / Share image" menu on a long press (Deepak 26 Dec)
+  ['pointerup', 'touchend', 'touchcancel'].forEach((ev) => strip.addEventListener(ev, go, { passive: true }));
+  strip.addEventListener('contextmenu', (e) => e.preventDefault());
   strip.addEventListener('wheel', () => { holdUntil = performance.now() + 1500; }, { passive: true });
   const frame = (t) => {
     const dt = last ? Math.min(t - last, 100) : 0; last = t;
@@ -391,7 +395,8 @@ function driftRow(row, n, speed) {
   let pos = 0, last = 0, holdUntil = 0, touching = false;
   row.addEventListener('pointerdown', () => { touching = true; }, { passive: true });
   row.addEventListener('touchstart', () => { touching = true; }, { passive: true });
-  ['pointerup', 'pointercancel', 'touchend', 'touchcancel'].forEach((ev) => row.addEventListener(ev, () => { touching = false; holdUntil = performance.now() + 300; }, { passive: true }));
+  ['pointerup', 'touchend', 'touchcancel'].forEach((ev) => row.addEventListener(ev, () => { touching = false; holdUntil = performance.now() + 300; }, { passive: true }));
+  row.addEventListener('contextmenu', (e) => e.preventDefault());
   const frame = (t) => {
     const dt = last ? Math.min(t - last, 100) : 0; last = t;
     const setW = row.children[n] ? row.children[n].offsetLeft - row.children[0].offsetLeft : 0;
