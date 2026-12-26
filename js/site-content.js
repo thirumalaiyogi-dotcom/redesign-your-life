@@ -102,7 +102,7 @@ export const FORMS = {
     admin: 'HOE · Thekkady New Year (enquiries)', rank: 0,
     title: "DEEPAK'S HOE · HEAVEN ON EARTH",
     tag: 'Ultimate Happiness Retreat · The Art and Science of Living',
-    headline: '<span class="ap-script">2027 New Year</span><b class="ap-hl-2">The Art &amp; Science of Living</b><span class="ap-hl-sub">2 Days · Family &amp; Friends</span><span class="ap-hl-gift">🎁 New Year Gift: Bulk Package Special Price Available!</span>',  // Deepak 26 Dec
+    headline: '<span class="ap-script">2027 New Year</span><b class="ap-hl-2">The Art &amp; Science of Living</b><span class="ap-hl-sub">2 Days · Family &amp; Friends</span>',  // Deepak 26 Dec
     posters: [1, 2, 3, 4].map((n) => `assets/events/hoe-0101-${n}.webp`),
     facts: [
       ['🗓️', 'January 1 – 3, 2027 · Friday to Sunday'],
@@ -111,7 +111,8 @@ export const FORMS = {
       ['👨‍👩‍👧‍👦', 'New Year Celebration with Family &amp; Friends']
     ],
     countdown: '2027-01-01T00:00:00+05:30', countdownLabel: 'New Year 2027 in', countdownTop: false,  // Deepak 26 Dec: only above the form
-    extra: `<section class="ap-why"><h2>WHY ATTEND?</h2>
+    extra: `<p class="ap-gift-box">🎁 New Year Gift: Bulk Package Special Price Available!</p>
+      <section class="ap-why"><h2>WHY ATTEND?</h2>
       <p class="ap-why-top">NEW YEAR. NEW YOU!</p>
       <ul class="ap-tools"><li>Body Detox. Mind &amp; Soul Rejuvenation</li><li>Reset, Recharge &amp; Rediscover 24/7 Happiness Within You</li><li>Unlock your True Potential for 10X Growth</li><li>Wealth Multiplying Personal Transformation</li><li>Unstoppable Energy Blast</li><li>Say Goodbye to Stress</li></ul></section>
       <section class="ap-why"><h2>WHAT ALL COVERED?</h2>
