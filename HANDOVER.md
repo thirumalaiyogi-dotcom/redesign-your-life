@@ -281,3 +281,4 @@ All of Deepak's details live in one file: **`js/site-content.js`** (on GitHub: o
 - **26 Dec (13):** reviews v2: round avatar stack + 'Excellent ★★★★★ · 8,872+', then one card at a time (round photo, name, stars, 'Member, DEEPAK'S 10X Life', quote) in a snap carousel; auto-next every 5 s, swipe, finger holds it, dots. Replaces the drifting photo row.
 - **26 Dec (14):** review cards now drift left continuously (driftRow 45 px/s, cards 84% wide), no dots; caption '10X Life Member'.
 - **26 Dec (15):** reviews header: '4.8' + 5 orange stars, last star half filled with outline (ref: shop rating), replaces green 'Excellent' box.
+- **26 Dec (16):** promise box: DEEPAK'S PROMISE biggest, 100% GUARANTEED RESULTS smaller, 8,872+ pill removed (reviews header shows it).
