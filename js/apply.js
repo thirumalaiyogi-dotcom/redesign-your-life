@@ -366,26 +366,32 @@ if (F.countdown) {
   if (tick()) { const id = setInterval(() => { if (!tick()) clearInterval(id); }, 1000); }
 }
 
-// Reviews block ([data-reviews] in F.extra): "Excellent ★★★★★", a row of member photos, and the chosen member's words.
-// The quote moves to the next member every 5 s; tapping a photo shows theirs (and stops the auto-change for 15 s).
+// Reviews (Deepak 26 Dec, cleaner): a small stack of round member photos next to "Excellent ★★★★★ · 8,872+", then ONE card
+// at a time that holds that member's round photo, name, stars and words together (so it's clear who said what).
+// Cards slide by themselves every 5 s; swipe to move, a finger on it holds it; dots show where you are.
 for (const box of document.querySelectorAll('[data-reviews]')) {
+  const N = REVIEWS.length;
   box.innerHTML = `<h2>WHAT OUR MEMBERS SAY</h2>
-    <p class="ap-rev-top"><b>Excellent</b> <span class="ap-stars" aria-label="5 out of 5">★★★★★</span> <span>8,872+ Success Stories</span></p>
-    <div class="ap-rev-faces" role="tablist" aria-label="Members">${REVIEWS.map((r, i) => `<button type="button" role="tab" aria-selected="${!i}" data-rv="${i}" aria-label="${esc(r.name)}">
-      <img src="assets/events/${esc(r.img)}.webp" alt="" loading="lazy" width="240" height="320"></button>`).join('')}</div>
-    <blockquote class="ap-rev-q" aria-live="polite"><p></p><cite></cite></blockquote>`;
-  let cur = 0, hold = 0;
-  const show = (i) => {
-    cur = i; const r = REVIEWS[i];
-    box.querySelector('.ap-rev-q p').textContent = `“${r.text}”`;
-    box.querySelector('.ap-rev-q cite').textContent = `– ${r.name}`;
-    box.querySelectorAll('[data-rv]').forEach((b) => b.setAttribute('aria-selected', String(+b.dataset.rv === i)));
-  };
-  show(0);
-  driftRow(box.querySelector('.ap-rev-faces'), REVIEWS.length, 36);
-  box.addEventListener('click', (e) => { const b = e.target.closest('[data-rv]'); if (b) { hold = Date.now() + 15000; show(+b.dataset.rv); } });
+    <div class="ap-rv-head"><div class="ap-rv-stack" aria-hidden="true">${REVIEWS.map((r) => `<img src="assets/events/${esc(r.img)}.webp" alt="" loading="lazy" width="240" height="320">`).join('')}</div>
+      <p><b>Excellent</b> <span class="ap-stars" aria-label="5 out of 5">★★★★★</span><span class="ap-rv-n">8,872+ Success Stories</span></p></div>
+    <div class="ap-rv-track" role="region" aria-roledescription="carousel" aria-label="Member reviews">${REVIEWS.map((r, i) => `<figure class="ap-rv-card" aria-label="${i + 1} of ${N}">
+      <figcaption><img src="assets/events/${esc(r.img)}.webp" alt="" loading="lazy" width="240" height="320"><span><b>${esc(r.name)}</b><i aria-hidden="true">★★★★★</i><small>Member, DEEPAK'S 10X Life</small></span></figcaption>
+      <blockquote><span class="ap-rv-q" aria-hidden="true">“</span>${esc(r.text)}</blockquote>
+    </figure>`).join('')}</div>
+    <div class="ap-rv-dots" aria-hidden="true">${REVIEWS.map((_, i) => `<i class="${i ? '' : 'on'}"></i>`).join('')}</div>`;
+  const track = box.querySelector('.ap-rv-track'), dots = [...box.querySelectorAll('.ap-rv-dots i')];
+  const at = () => Math.round(track.scrollLeft / track.clientWidth);
+  track.addEventListener('scroll', () => { const i = at(); dots.forEach((d, n) => d.classList.toggle('on', n === i)); }, { passive: true });
+  track.addEventListener('contextmenu', (e) => e.preventDefault());
+  let hold = 0, touching = false;
+  track.addEventListener('touchstart', () => { touching = true; }, { passive: true });
+  track.addEventListener('pointerdown', () => { touching = true; }, { passive: true });
+  ['touchend', 'touchcancel', 'pointerup'].forEach((ev) => track.addEventListener(ev, () => { touching = false; hold = Date.now() + 4000; }, { passive: true }));
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    setInterval(() => { if (Date.now() > hold && document.visibilityState === 'visible') show((cur + 1) % REVIEWS.length); }, 5000);
+    setInterval(() => {
+      if (touching || Date.now() < hold || document.visibilityState !== 'visible' || document.querySelector('.ap-lb')) return;
+      track.scrollTo({ left: ((at() + 1) % N) * track.clientWidth, behavior: 'smooth' });
+    }, 5000);
   }
 }
 
