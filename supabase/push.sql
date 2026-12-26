@@ -53,3 +53,20 @@ select cron.schedule('ryl-missed-yesterday', '0 2 * * *',   $$select public._que
 select cron.schedule('ryl-renewal-reminder', '40 3 * * *', $$select public._queue_renewal_reminders()$$);   -- 9:10 am IST, coaches only
 -- safety net: retry anything not delivered (e.g. a phone was offline)
 select cron.schedule('ryl-push-catchup', '*/30 * * * *', $$select net.http_post(url := 'https://gcbizlnpryihrrmjwbdv.supabase.co/functions/v1/send-push', headers := '{"Content-Type":"application/json"}'::jsonb, body := '{}'::jsonb)$$);
+
+-- 26 Dec: a tracker given to a member → one phone notification per member (names joined if several at once)
+create or replace function public._notify_tracker_assigned() returns trigger language plpgsql security definer set search_path = '' as $$
+begin
+  insert into public.notifications(member_id, kind, title, body)
+  select n.member_id, 'info', 'New tracker added 🎯',
+         left(string_agg(c.name, ', ' order by c.sort_order) || ': now in your app. Open it and start today!', 500)
+  from new_rows n
+  join public.tracker_categories c on c.id = n.category_id
+  join public.profiles p on p.id = n.member_id and p.role = 'member' and p.is_active
+  group by n.member_id;
+  return null;
+end $$;
+drop trigger if exists tracker_assigned_notify on public.tracker_assignments;
+create trigger tracker_assigned_notify after insert on public.tracker_assignments
+  referencing new table as new_rows for each statement execute function public._notify_tracker_assigned();
+revoke all on function public._notify_tracker_assigned() from public, anon, authenticated;

@@ -57,10 +57,13 @@ export async function pushSheet({ text, onToast } = {}) {
   if (st !== 'off') return;
   const { icon } = await import('./ui.js');
   const scrim = document.createElement('div'); scrim.className = 'scrim';
+  // 26 Dec (Deepak): like big apps — a picture, one big "Yes" button and an X to close (X waits a day)
   scrim.innerHTML = `<div class="dialog push-sheet" role="dialog" aria-modal="true" aria-labelledby="ps-t">
-    <span class="ps-ic">${icon('bell')}</span><h2 id="ps-t">Turn on notifications</h2>
-    <p class="muted">${text || 'Get your coach\'s answers, class updates and your evening reminder on this phone, like a WhatsApp message.'}</p>
-    <div class="actions"><button class="btn btn-ghost" data-ps="later">Later</button><button class="btn btn-gold" data-ps="on">Allow</button></div></div>`;
+    <button class="ps-x" data-ps="later" aria-label="Close">✕</button>
+    <div class="ps-art" aria-hidden="true"><span class="ps-bell">🔔</span><span class="ps-b1">🎯</span><span class="ps-b2">🎁</span><span class="ps-b3">📅</span><span class="ps-b4">✨</span></div>
+    <h2 id="ps-t">Want to stay updated?</h2>
+    <p class="muted">${text || 'New trackers, program updates, your coach\'s answers and daily reminders, right on your phone.'}</p>
+    <button class="btn btn-gold ps-yes" data-ps="on">Yes, turn on notifications</button></div>`;
   document.body.appendChild(scrim);
   return new Promise((resolve) => {
     scrim.addEventListener('click', async (e) => {

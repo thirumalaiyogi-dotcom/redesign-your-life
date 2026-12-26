@@ -284,3 +284,4 @@ All of Deepak's details live in one file: **`js/site-content.js`** (on GitHub: o
 - **26 Dec (16):** promise box: DEEPAK'S PROMISE biggest, 100% GUARANTEED RESULTS smaller, 8,872+ pill removed (reviews header shows it).
 - **26 Dec (17):** promise box: both lines same big size.
 - **26 Dec (18):** reviews heading 'WHAT OUR MENTEES SAY', card caption '10X Life Mentee'.
+- **26 Dec (19):** notification ask redesigned (bell picture, one big 'Yes, turn on notifications', X closes for a day). DB trigger tracker_assigned_notify: assigning trackers sends one push per member. 55/377 members had push on at this time.

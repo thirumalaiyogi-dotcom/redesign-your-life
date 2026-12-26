@@ -449,3 +449,19 @@ html.lang-ta body { word-break: normal; overflow-wrap: anywhere; }
 /* NOW story: a held finger stays a hold (no page panning, no long-press menu or image drag) */
 .nw { touch-action: none; -webkit-touch-callout: none; }
 .nw img { -webkit-user-drag: none; pointer-events: none; }
+
+/* notification ask (26 Dec): picture, one big Yes, X to close */
+.push-sheet { position: relative; padding-top: 22px; }
+.push-sheet .ps-x { position: absolute; top: 8px; right: 8px; width: 36px; height: 36px; border: 0; border-radius: 50%; background: rgba(0,0,0,.06); color: inherit; font-size: 16px; cursor: pointer; }
+.push-sheet .ps-art { position: relative; width: 190px; height: 150px; margin: 4px auto 6px; }
+.push-sheet .ps-art::before { content: ""; position: absolute; inset: 18px 38px; border-radius: 50%; background: radial-gradient(circle, rgba(230,201,140,.55), rgba(230,201,140,0) 70%); }
+.push-sheet .ps-art span { position: absolute; line-height: 1; }
+.push-sheet .ps-bell { left: 50%; top: 50%; transform: translate(-50%, -50%) rotate(-12deg); font-size: 72px; animation: ps-ring 2.4s ease-in-out infinite; transform-origin: 50% 10%; }
+.push-sheet .ps-b1 { left: 4px; top: 6px; font-size: 34px; }
+.push-sheet .ps-b2 { right: 4px; top: 2px; font-size: 32px; }
+.push-sheet .ps-b3 { left: 12px; bottom: 4px; font-size: 30px; }
+.push-sheet .ps-b4 { right: 18px; bottom: 14px; font-size: 24px; }
+@keyframes ps-ring { 0%, 70%, 100% { transform: translate(-50%, -50%) rotate(0); } 75% { transform: translate(-50%, -50%) rotate(-14deg); } 85% { transform: translate(-50%, -50%) rotate(12deg); } 92% { transform: translate(-50%, -50%) rotate(-6deg); } }
+@media (prefers-reduced-motion: reduce) { .push-sheet .ps-bell { animation: none; } }
+.push-sheet h2 { margin: 0; font-size: 21px; }
+.push-sheet .ps-yes { width: 100%; min-height: 52px; font-size: 16px; font-weight: 800; margin-top: 8px; }
