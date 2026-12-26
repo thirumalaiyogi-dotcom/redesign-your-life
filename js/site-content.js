@@ -102,7 +102,7 @@ export const FORMS = {
     admin: 'HOE · Thekkady New Year (enquiries)', rank: 0,
     title: "DEEPAK'S HOE · HEAVEN ON EARTH",
     tag: 'Ultimate Happiness Retreat · The Art and Science of Living',
-    headline: '<span class="ap-script">2027 New Year</span><b class="ap-hl-2">The Art &amp; Science of Living</b><span class="ap-hl-sub">2 Days · Family &amp; Friends</span>',  // Deepak 26 Dec
+    headline: '<span class="ap-script">2027 New Year</span><b class="ap-hl-2">The Art &amp; Science of Living</b><span class="ap-hl-sub">2 Days · Family &amp; Friends</span><span class="ap-hl-gift">🎁 New Year Gift: Bulk Package Special Price Available!</span>',  // Deepak 26 Dec
     posters: [1, 2, 3, 4].map((n) => `assets/events/hoe-0101-${n}.webp`),
     facts: [
       ['🗓️', 'January 1 – 3, 2027 · Friday to Sunday'],
@@ -112,6 +112,7 @@ export const FORMS = {
     ],
     countdown: '2027-01-01T00:00:00+05:30', countdownLabel: 'New Year 2027 in', countdownTop: false,  // Deepak 26 Dec: only above the form
     extra: `<section class="ap-why"><h2>WHY ATTEND?</h2>
+      <p class="ap-why-top">NEW YEAR. NEW YOU!</p>
       <ul class="ap-tools"><li>Body Detox. Mind &amp; Soul Rejuvenation</li><li>Reset, Recharge &amp; Rediscover 24/7 Happiness Within You</li><li>Unlock your True Potential for 10X Growth</li><li>Wealth Multiplying Personal Transformation</li><li>Unstoppable Energy Blast</li><li>Say Goodbye to Stress</li></ul></section>
       <section class="ap-why"><h2>WHAT ALL COVERED?</h2>
       <ul class="ap-tools"><li>7 Powerful Mind Mastery Techniques</li><li>3 Dream Life Manifestation Tools</li><li>New Year Celebrations: Music, Dance, Fun Games &amp; Family Entertainment</li><li>Pranayama, Laughing Yoga &amp; Himalayan Meditation</li><li>Trekking &amp; Time for Sightseeing</li><li>Festive Buffet Feast</li></ul></section>
@@ -141,7 +142,7 @@ export const FORMS = {
     stories: { label: 'View 8,872+ Success Stories', url: 'https://rzp.io/l/oKIz21WC8N' },
     group: 'https://chat.whatsapp.com/KgentBP4rdN4trKqznn3Dw',
     song: 'assets/audio/song-ennam-1.mp3',
-    after: '📲 For enquiries, WhatsApp <b>“HOE”</b> @ <a href="https://wa.me/919566664565?text=HOE" target="_blank" rel="noopener">95666 64565</a>',
+    after: '📲 For more details, WhatsApp <b>“HOE”</b> @ <a href="https://wa.me/919566664565?text=HOE" target="_blank" rel="noopener">95666 64565</a>',
     path: 'hoe'
   },
   // 7 Days Zoom workshop (Deepak, 22 Dec). No form: the Razorpay page takes the details and the ₹99 (pay below).

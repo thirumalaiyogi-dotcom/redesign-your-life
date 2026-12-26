@@ -278,3 +278,8 @@ img.ap-zoom, .ap-photos img { cursor: zoom-in; }
 .ap-green .ap-tick { background: linear-gradient(135deg, #22c55e, #15803d); box-shadow: 0 8px 22px rgba(21, 128, 61, .4); }
 .ap-green .ap-big-h { color: #15803d !important; }
 .ap-green .ap-done-line { font-size: 17px; font-weight: 700; margin: 2px 0 6px; }
+.ap-headline .ap-hl-gift { display: inline-block; margin-top: 10px; padding: 8px 14px; border-radius: 12px; max-width: 100%;
+  background: linear-gradient(180deg, #fff2b0, #f5c04a 55%, #d49a26); color: #5a0709; font: 800 clamp(14px, 4.2vw, 18px)/1.25 "Plus Jakarta Sans", Inter, system-ui, sans-serif;
+  text-transform: uppercase; box-shadow: 0 6px 16px -6px rgba(0, 0, 0, .5); animation: ap-giftpulse 1.8s ease-in-out infinite; }
+@keyframes ap-giftpulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.04); } }
+@media (prefers-reduced-motion: reduce) { .ap-headline .ap-hl-gift { animation: none; } }
