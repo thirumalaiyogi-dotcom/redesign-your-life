@@ -366,14 +366,14 @@ if (F.countdown) {
   if (tick()) { const id = setInterval(() => { if (!tick()) clearInterval(id); }, 1000); }
 }
 
-// Reviews (Deepak 26 Dec, cleaner): a small stack of round member photos next to "Excellent ★★★★★ · 8,872+", then ONE card
+// Reviews (Deepak 26 Dec, cleaner): a small stack of round member photos next to "4.8 ★★★★⯪ · 8,872+" (last star 80% filled), then ONE card
 // at a time that holds that member's round photo, name, stars and words together (so it's clear who said what).
 // The cards drift to the left all the time; swipe to look, a finger on them holds them.
 for (const box of document.querySelectorAll('[data-reviews]')) {
   const N = REVIEWS.length;
   box.innerHTML = `<h2>WHAT OUR MEMBERS SAY</h2>
     <div class="ap-rv-head"><div class="ap-rv-stack" aria-hidden="true">${REVIEWS.map((r) => `<img src="assets/events/${esc(r.img)}.webp" alt="" loading="lazy" width="240" height="320">`).join('')}</div>
-      <p><b>Excellent</b> <span class="ap-stars" aria-label="5 out of 5">★★★★★</span><span class="ap-rv-n">8,872+ Success Stories</span></p></div>
+      <p><span class="ap-rate" aria-label="Rated 4.8 out of 5"><b>4.8</b><i>★</i><i>★</i><i>★</i><i>★</i><i class="ap-part">★</i></span><span class="ap-rv-n">8,872+ Success Stories</span></p></div>
     <div class="ap-rv-track" role="region" aria-roledescription="carousel" aria-label="Member reviews">${REVIEWS.map((r, i) => `<figure class="ap-rv-card" aria-label="${i + 1} of ${N}">
       <figcaption><img src="assets/events/${esc(r.img)}.webp" alt="" loading="lazy" width="240" height="320"><span><b>${esc(r.name)}</b><i aria-hidden="true">★★★★★</i><small>10X Life Member</small></span></figcaption>
       <blockquote><span class="ap-rv-q" aria-hidden="true">“</span>${esc(r.text)}</blockquote>

@@ -345,3 +345,9 @@ img.ap-zoom, .ap-photos img { cursor: zoom-in; }
 /* review cards drifting in a row (26 Dec): ~84% wide so the next one peeks in */
 .ap-rv-track.ap-rv-drift { scroll-snap-type: none; gap: 12px; border-radius: 0; }
 .ap-rv-drift .ap-rv-card { flex: 0 0 84%; scroll-snap-align: none; }
+
+/* 4.8 rating like a shop rating (26 Dec): orange stars, the last one about half filled so it shows */
+.ap-rate { display: inline-flex; align-items: center; gap: 1px; }
+.ap-rate b { font-size: 22px; font-weight: 800; color: #222; margin-right: 6px; }
+.ap-rate i { font-style: normal; font-size: 24px; line-height: 1; color: #ff6a00; -webkit-text-stroke: 1px #ff6a00; }
+.ap-rate .ap-part { background: linear-gradient(90deg, #ff6a00 60%, #fff 60%); -webkit-background-clip: text; background-clip: text; color: transparent; }
