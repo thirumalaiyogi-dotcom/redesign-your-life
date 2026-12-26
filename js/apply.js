@@ -402,3 +402,19 @@ function driftRow(row, n, speed) {
   };
   requestAnimationFrame(frame);
 }
+
+// Every bullet point gets an icon that fits its words (Deepak 26 Dec, like the posters: brain, growth, lotus…).
+const ICONS = [
+  [/mind mastery|scientific mind/i, '🧠'], [/10x growth|growth/i, '📈'], [/manifestation tools|manifest/i, '🎯'],
+  [/stop overthinking|goodbye to stress|stress/i, '🪷'], [/millionaire/i, '💰'], [/peak performance/i, '🚀'],
+  [/law of attraction/i, '🧲'], [/billionaire|money psychology/i, '💎'], [/profit first/i, '💵'],
+  [/eft tapping mindset|certified/i, '🎓'], [/eft|tapping/i, '✋'], [/zen|meditation|pranayama|yoga/i, '🧘'],
+  [/first 10x life coach|life coach/i, '🏆'], [/marketing manager|tata|fiat/i, '💼'], [/celebration|music|dance/i, '🎉'],
+  [/trekking|sightseeing/i, '🥾'], [/buffet|feast/i, '🍽️'], [/detox|rejuvenat/i, '🌿'], [/reset|recharge|happiness/i, '🔋'],
+  [/wealth/i, '💰'], [/energy/i, '⚡']
+];
+for (const li of document.querySelectorAll('.ap-why li, .ap-mentor li')) {
+  const t = li.textContent; const hit = ICONS.find(([re]) => re.test(t));
+  li.dataset.ic = hit ? hit[1] : '✅';
+  li.parentElement.classList.add('ap-ic-list');
+}

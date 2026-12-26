@@ -251,3 +251,10 @@ img.ap-zoom, .ap-photos img { cursor: zoom-in; }
 .ap-rev-q p { margin: 0 0 6px; font-size: 16px; font-weight: 600; line-height: 1.45; }
 .ap-rev-q cite { font-style: normal; font-weight: 800; color: #9e1014; }
 @media (prefers-reduced-motion: reduce) { .ap-rev-faces img { transition: none; } }
+
+/* icon bullets (26 Dec): each point starts with a matching icon in a soft gold circle */
+.ap-ic-list { list-style: none; padding-left: 0 !important; display: grid; gap: 10px; }
+.ap-ic-list li { position: relative; padding: 7px 0 7px 46px; min-height: 36px; display: block; }
+.ap-ic-list li::before { content: attr(data-ic); position: absolute; left: 0; top: 50%; transform: translateY(-50%);
+  width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; font-size: 19px; line-height: 1;
+  background: radial-gradient(circle at 35% 30%, #fff7dc, #f8dc94); box-shadow: 0 0 0 2px #f5c04a, 0 4px 10px -4px rgba(158, 16, 20, .45); }
