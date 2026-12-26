@@ -229,3 +229,7 @@ img.ap-zoom, .ap-photos img { cursor: zoom-in; }
 .ap-chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .ap-chips span { padding: 8px 12px; border-radius: 99px; background: #fbf4e6; border: 1px solid #efdfbd; font-weight: 700; font-size: 14px; }
 .ap-done-line { margin: 0; font-size: 15px; font-weight: 600; }
+
+/* drifting poster strip (26 Dec): ~78% wide posters so the next one peeks in, no snapping while it moves */
+.ap-posters.ap-marquee { scroll-snap-type: none; }
+.ap-posters.ap-marquee img { flex: 0 0 78%; width: 78%; scroll-snap-align: none; }

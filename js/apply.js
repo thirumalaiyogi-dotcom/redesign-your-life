@@ -86,26 +86,47 @@ root.innerHTML = `
       <a href="${esc(F.stories.url)}" target="_blank" rel="noopener">${esc(F.stories.label)} →</a></div>
   </section>`;
 
-// poster dots follow the swipe
+// Posters drift slowly to the left all the time, like a film strip (Deepak 26 Dec, Mindvalley reference): the next
+// poster peeks in from the right. A touch stops it so they can swipe and look; it carries on 3 s after they let go.
+// The set is drawn twice so the strip never runs out. Reduced-motion phones get the old one-by-one slide.
 const strip = $('#posters'), dots = [...root.querySelectorAll('.ap-dots i')];
+const N = F.posters.length;
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const stepW = () => (strip.children[1] ? strip.children[1].offsetLeft - strip.children[0].offsetLeft : strip.clientWidth);
 strip?.addEventListener('scroll', () => {
-  const step = strip.children[1] ? strip.children[1].offsetLeft - strip.children[0].offsetLeft : strip.clientWidth;
-  const i = Math.round(strip.scrollLeft / step);
+  const i = Math.round(strip.scrollLeft / stepW()) % N;
   dots.forEach((d, n) => d.classList.toggle('on', n === i));
 }, { passive: true });
 
-// posters slide by themselves every 3.5 s and go back to the first after the last;
-// a touch stops it for 8 s so people can look at one poster
-if (strip && F.posters.length > 1) {
+if (strip && N > 1 && !calm) {
+  strip.classList.add('ap-marquee');
+  strip.insertAdjacentHTML('beforeend', F.posters.map((p) => `<img src="${esc(p)}" alt="" aria-hidden="true" loading="lazy">`).join(''));
+  const SPEED = 22;                      // px per second: slow, easy to read
+  let pos = 0, last = 0, holdUntil = 0, touching = false;
+  const stop = () => { touching = true; holdUntil = Infinity; };
+  const go = () => { touching = false; holdUntil = performance.now() + 3000; };
+  strip.addEventListener('pointerdown', stop, { passive: true });
+  strip.addEventListener('touchstart', stop, { passive: true });
+  ['pointerup', 'pointercancel', 'touchend', 'touchcancel'].forEach((ev) => strip.addEventListener(ev, go, { passive: true }));
+  strip.addEventListener('wheel', () => { holdUntil = performance.now() + 3000; }, { passive: true });
+  const frame = (t) => {
+    const dt = last ? Math.min(t - last, 100) : 0; last = t;
+    const setW = stepW() * N;
+    if (!touching && t > holdUntil && document.visibilityState === 'visible' && setW > 0) {
+      if (Math.abs(strip.scrollLeft - pos) > 2) pos = strip.scrollLeft;   // they swiped: carry on from there
+      pos += SPEED * dt / 1000;
+      if (pos >= setW) pos -= setW;
+      strip.scrollLeft = pos;
+    } else if (strip.scrollLeft >= setW) { strip.scrollLeft -= setW; pos = strip.scrollLeft; }
+    requestAnimationFrame(frame);
+  };
+  requestAnimationFrame(frame);
+} else if (strip && N > 1) {
   let hold = 0;
-  const pause = () => { hold = Date.now() + 8000; };
-  ['touchstart', 'pointerdown', 'wheel', 'keydown'].forEach((ev) => strip.addEventListener(ev, pause, { passive: true }));
-  const smooth = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  ['touchstart', 'pointerdown', 'wheel', 'keydown'].forEach((ev) => strip.addEventListener(ev, () => { hold = Date.now() + 8000; }, { passive: true }));
   setInterval(() => {
     if (Date.now() < hold || document.visibilityState !== 'visible') return;
-    const step = strip.children[1].offsetLeft - strip.children[0].offsetLeft;
-    const next = (Math.round(strip.scrollLeft / step) + 1) % F.posters.length;
-    strip.scrollTo({ left: next * step, behavior: smooth ? 'smooth' : 'auto' });
+    strip.scrollTo({ left: ((Math.round(strip.scrollLeft / stepW()) + 1) % N) * stepW(), behavior: 'auto' });
   }, 3500);
 }
 
