@@ -291,3 +291,4 @@ All of Deepak's details live in one file: **`js/site-content.js`** (on GitHub: o
 - **26 Dec (23):** app Coming-up list: removed duplicate '10X · Coming soon · next batch' card; Secret line now '₹999 → FREE' (no '25 early birds').
 - **28 Dec (1):** promise text box replaced on all forms by Deepak's 'It's my Promise to you!' photo (assets/events/promise-deepak.webp: his poster cropped at the hand, Secret seal removed).
 - **28 Dec (2):** FORMS.logo: program logo shown under the heading, above the slider (secret-2912f: secret-1012-0-logo.webp; hoe-0101: hoe-0101-4-logo.webp); both removed from the slider.
+- **28 Dec (3):** /10x: 10X Life logo (camp-2201-1-logo.webp) under the heading, out of the slider.

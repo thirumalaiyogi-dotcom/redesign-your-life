@@ -156,7 +156,8 @@ export const FORMS = {
     // Deepak 23 Dec: "Top most... Bold, Big & Stylish Title" above the posters (the card no longer repeats the tag)
     headline: '<span class="ap-script">Your Search for</span><b>10X Growth</b><span class="ap-script">Ends Here!</span>',
     // 3, 6 and 11 are shown whole on the page instead (Deepak 24 Dec), tap to enlarge
-    posters: [1, 2, 4, 5, 7, 8, 9, 10].map((n) => `assets/events/camp-2201-${n}.webp`),
+    logo: 'assets/events/camp-2201-1-logo.webp?v2',   // 28 Dec (Deepak): logo sits under the heading, not in the slider
+    posters: [2, 4, 5, 7, 8, 9, 10].map((n) => `assets/events/camp-2201-${n}.webp`),
     facts: [
       ['👨🏻‍💻', '7 Days Zoom Online Workshop'],
       ['🗓️', '22/01/27 · Friday Onwards'],
