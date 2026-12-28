@@ -298,3 +298,4 @@ All of Deepak's details live in one file: **`js/site-content.js`** (on GitHub: o
 - **28 Dec (7):** reviews: 'Program moments' video strip under the award photos (MOMENTS, mv-01..10.mp4 re-encoded 720p crf28 + .webp thumbs), same speed; tap opens the video in the lightbox. Back button now closes a picture/video popup and stops an inline video instead of leaving the page (history step on open/play).
 - **28 Dec (8):** program-video strip moved: now between the Secret video and the timer (before the HOE gift box).
 - **28 Dec (9):** Deepak answered: HOE stays '2 Days'; no separate HOE WhatsApp group for now; the 'For more details, WhatsApp' line on every page (added to Madurai).
+- **28 Dec (10):** story-style viewer for posters, award photos and program videos: swipe or ‹ › for next/previous, '3 / 10' + Instagram bars, video auto-plays the next when it ends; single pictures open alone; Back still closes.

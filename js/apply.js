@@ -374,25 +374,74 @@ document.addEventListener('pause', (e) => {
   vidStep = false; if (history.state?.apVid) history.back();
 }, true);
 
+// Story-style viewer (Deepak 28 Dec): inside a big picture / video, swipe or tap ‹ › to go to the next / previous one of the
+// same row (posters, award photos, program videos), "3 / 10" with Instagram-like bars on top, and a video that ends
+// moves on to the next by itself. A picture on its own (logo, promise photo) opens alone.
+const groupOf = (t) => {
+  const uniq = (list) => [...new Map(list.map((x) => [x.src, x])).values()];
+  if (t.closest('#posters')) return uniq(F.posters.map((p) => ({ src: p })));
+  if (t.closest('.ap-mvs')) return MOMENTS.map((m) => ({ src: `assets/events/${m}.mp4`, video: true, poster: `assets/events/${m}.webp` }));
+  if (t.closest('.ap-aw')) return AWARDS.map((a) => ({ src: `assets/events/${a}.webp` }));
+  return [{ src: t.currentSrc || t.src, alt: t.alt }];
+};
+const same = (a, b) => { try { return new URL(a, location.href).pathname === new URL(b, location.href).pathname; } catch { return a === b; } };
 document.addEventListener('click', (e) => {
   const t = e.target.closest?.('[data-video], img.ap-zoom, .ap-photos img, #posters img'); if (!t) return;
-  const vid = t.dataset.video;
+  const items = groupOf(t);
+  const want = t.dataset.video || t.currentSrc || t.src;
+  let i = Math.max(0, items.findIndex((x) => same(x.src, want)));
+  const many = items.length > 1;
   const box = document.createElement('div');
-  box.className = 'ap-lb' + (vid ? ' ap-lb-v' : ''); box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true');
-  box.setAttribute('aria-label', vid ? 'Video' : (t.alt || 'Picture'));
-  box.innerHTML = `<button type="button" class="ap-lb-x" aria-label="Close">✕</button>${vid ? '<video controls autoplay playsinline preload="auto"></video>' : '<img alt="">'}`;
-  if (vid) { const v = box.querySelector('video'); v.poster = t.querySelector('img')?.src || ''; v.src = vid; }
-  else { box.querySelector('img').src = t.currentSrc || t.src; box.querySelector('img').alt = t.alt || ''; }
+  box.className = 'ap-lb ap-st'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true');
+  box.innerHTML = `${many ? `<div class="ap-st-bars" aria-hidden="true">${items.map(() => '<i><b></b></i>').join('')}</div><p class="ap-st-n" aria-live="polite"></p>` : ''}
+    <button type="button" class="ap-lb-x" aria-label="Close">✕</button>
+    <div class="ap-st-stage"></div>
+    ${many ? '<button type="button" class="ap-st-go ap-st-prev" aria-label="Previous">‹</button><button type="button" class="ap-st-go ap-st-next" aria-label="Next">›</button>' : ''}`;
+  const stage = box.querySelector('.ap-st-stage');
+  const show = (n) => {
+    i = (n + items.length) % items.length;
+    const it = items[i];
+    stage.querySelector('video')?.pause();
+    if (it.video) {
+      stage.innerHTML = '<video controls autoplay playsinline preload="auto"></video>';
+      const v = stage.querySelector('video'); v.poster = it.poster || ''; v.src = it.src;
+      v.addEventListener('ended', () => { if (many) show(i + 1); });
+      v.addEventListener('timeupdate', () => { const f = box.querySelectorAll('.ap-st-bars b')[i]; if (f && v.duration) f.style.width = `${(v.currentTime / v.duration) * 100}%`; });
+    } else {
+      stage.innerHTML = '<img alt="">'; const im = stage.querySelector('img'); im.src = it.src; im.alt = it.alt || '';
+    }
+    box.setAttribute('aria-label', it.video ? `Video ${i + 1} of ${items.length}` : `Picture ${i + 1} of ${items.length}`);
+    if (many) {
+      box.querySelector('.ap-st-n').textContent = `${i + 1} / ${items.length}`;
+      box.querySelectorAll('.ap-st-bars b').forEach((b, k) => { b.style.width = k < i ? '100%' : k === i && !it.video ? '100%' : '0'; });
+      const nx = items[(i + 1) % items.length]; if (!nx.video) { const pre = new Image(); pre.src = nx.src; }
+    }
+  };
   const close = (fromBack) => {
-    box.querySelector('video')?.pause();
-    box.remove(); document.body.classList.remove('ap-locked'); document.removeEventListener('keydown', esc2); t.focus?.();
+    stage.querySelector('video')?.pause();
+    box.remove(); document.body.classList.remove('ap-locked'); document.removeEventListener('keydown', keys); t.focus?.();
     if (!fromBack && layerClose) { layerClose = null; history.back(); }
   };
-  const esc2 = (k) => { if (k.key === 'Escape') close(); };
-  box.addEventListener('click', (k) => { if (k.target === box || k.target.closest('.ap-lb-x')) close(); });
-  document.addEventListener('keydown', esc2);
+  const keys = (k) => { if (k.key === 'Escape') close(); else if (many && k.key === 'ArrowRight') show(i + 1); else if (many && k.key === 'ArrowLeft') show(i - 1); };
+  box.addEventListener('click', (k) => {
+    if (k.target.closest('.ap-lb-x') || k.target === box) return close();
+    if (k.target.closest('.ap-st-next')) return show(i + 1);
+    if (k.target.closest('.ap-st-prev')) return show(i - 1);
+  });
+  // swipe left / right (not on the video's own control bar at the bottom)
+  let sx = null, sy = 0;
+  box.addEventListener('touchstart', (k) => {
+    const p = k.touches[0]; const v = stage.querySelector('video');
+    const r = v?.getBoundingClientRect(); sx = (r && p.clientY > r.bottom - 64 && p.clientY < r.bottom) ? null : p.clientX; sy = p.clientY;
+  }, { passive: true });
+  box.addEventListener('touchend', (k) => {
+    if (sx == null || !many) return; const p = k.changedTouches[0]; const dx = p.clientX - sx, dy = p.clientY - sy; sx = null;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.3) show(dx < 0 ? i + 1 : i - 1);
+  }, { passive: true });
+  document.addEventListener('keydown', keys);
   document.querySelectorAll('video').forEach((v) => { if (!box.contains(v)) v.pause(); });
-  document.body.append(box); document.body.classList.add('ap-locked'); box.querySelector('.ap-lb-x').focus();
+  document.body.append(box); document.body.classList.add('ap-locked');
+  show(i); box.querySelector('.ap-lb-x').focus();
   openLayer(close);
 });
 
