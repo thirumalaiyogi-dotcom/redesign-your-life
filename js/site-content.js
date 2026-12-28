@@ -105,7 +105,7 @@ export const FORMS = {
     tag: 'Ultimate Happiness Retreat · The Art and Science of Living',
     headline: '<span class="ap-script">Celebrate</span><b>2027<br><span class="ap-nw">New Year</span></b><span class="ap-script">Like Never Before!</span>',  // Deepak 26 Dec
     logo: 'assets/events/hoe-0101-4-logo.webp',   // 28 Dec (Deepak): logo sits under the heading, not in the slider
-    posters: [5, 1, 2, 3].map((n) => `assets/events/hoe-0101-${n}.webp`),   // 28 Dec: new Deepak poster first
+    posters: [...[5, 1, 2, 3].map((n) => `assets/events/hoe-0101-${n}.webp`), 'assets/events/hoe-0101-full.webp'],   // 28 Dec: new Deepak poster first; the Art & Science poster moved up from the bottom as 5th
     facts: [
       ['🗓️', 'January 1 – 3, 2027 · Friday to Sunday'],
       ['📍', 'Treetop Resort, Thekkady'],
@@ -121,7 +121,6 @@ export const FORMS = {
       <ul class="ap-tools"><li>7 Powerful Mind Mastery Techniques</li><li>3 Dream Life Manifestation Tools</li><li>New Year Celebrations: Music, Dance, Fun Games &amp; Family Entertainment</li><li>Pranayama, Laughing Yoga &amp; Himalayan Meditation</li><li>Trekking &amp; Time for Sightseeing</li><li>Festive Buffet Feast</li></ul></section>
       <section class="ap-why"><h2>THEKKADY SPECIAL EXPERIENCES</h2>
       <div class="ap-chips"><span>🚤 Boating</span><span>🚙 Jeep Safari</span><span>🐘 Elephant Ride</span><span>🎭 Kathakali</span><span>⚔️ Kalaripayattu</span></div></section>
-      <figure class="ap-fig"><img class="ap-zoom" src="assets/events/hoe-0101-full.webp" width="1199" height="1312" loading="lazy" alt="The Art and Science of Living: what is covered and why attend"></figure>
       <section class="ap-video"><video controls playsinline preload="metadata" width="478" height="850" poster="assets/events/camp-2201-video-b.webp" src="assets/events/camp-2201-video-b.mp4"></video></section>
       <section class="ap-mentor"><h2>ABOUT YOUR 10X MENTOR</h2>
       <p><b>DEEPAK RAJKUMAR</b>, BE, MBA</p>
