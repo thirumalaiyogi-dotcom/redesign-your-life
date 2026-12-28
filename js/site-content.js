@@ -347,6 +347,9 @@ export const REVIEWS = [
 // Buddha awards (Avatar retreat), then Enlightened Millionaire. Files: assets/events/award-NN.webp (480x640).
 export const AWARDS = Array.from({ length: 12 }, (_, i) => `award-${String(i + 1).padStart(2, '0')}`);
 
+// Program videos under the award photos (Deepak 28 Dec): assets/events/mv-NN.mp4 + mv-NN.webp (480x640 cover)
+export const MOMENTS = Array.from({ length: 10 }, (_, i) => `mv-${String(i + 1).padStart(2, '0')}`);
+
 export const UPCOMING = [
   { key: 'secret-2912f', path: 'secret', img: 'assets/events/secret-1012-0.webp', title: "DEEPAK'S THE ONE & ONLY SECRET", sub: '2 Days Life Transformation · Online' },
   { key: 'camp-2201', path: '10x', img: 'assets/brand/logo-red-300.webp', title: "DEEPAK'S SCIENCE & PSYCHOLOGY OF 10X", sub: '7 Days 10X Growth Journey · Online' },

@@ -2,7 +2,7 @@
 // Shows the program's posters, then Name · City · WhatsApp · Email (and timing) → submit_event_registration().
 // No account is made. Coaches see the list in Admin → Members → Program registrations and download Excel.
 import { supabase, shareLink } from './supabase.js';
-import { REVIEWS, UPCOMING, FORMS, AWARDS } from './site-content.js';
+import { REVIEWS, UPCOMING, FORMS, AWARDS, MOMENTS } from './site-content.js';
 
 // short links (vercel.json): /secret → apply.html (23-24 Dec, FREE for 25), /madurai → madurai.html (23-24 Dec form, own link preview)
 const ALIAS = { hoe: 'hoe-0101', 'hoe.html': 'hoe-0101', secret: 'secret-2912f', madurai: 'secret-2312', '10x': 'camp-2201', '10x.html': 'camp-2201' };
@@ -349,18 +349,51 @@ function joined() {
   join.innerHTML = '<span>✅ WhatsApp opened. Tap <b>Join group</b> there</span>';
 }
 
-// Tap a poster on the page (or an award photo) to see it big (Deepak 24 Dec). Pinch-zoom works in the browser's own way.
+// Tap a poster / award photo to see it big, or a program video to watch it (Deepak 24 & 28 Dec). The phone's Back button closes
+// it (and stops a playing video) instead of leaving the page: opening adds a history step that Back takes away.
+let layerClose = null;
+const openLayer = (fn) => { layerClose = fn; try { history.pushState({ apLayer: 1 }, ''); } catch { /* ignore */ } };
+let vidStep = false;   // a video playing on the page itself also gets a Back step
+window.addEventListener('popstate', () => {
+  if (layerClose) { const f = layerClose; layerClose = null; f(true); return; }
+  if (vidStep) {
+    vidStep = false;
+    if (document.fullscreenElement) document.exitFullscreen?.().catch(() => {});
+    document.querySelectorAll('video').forEach((v) => v.pause());
+  }
+});
+document.addEventListener('play', (e) => {
+  const v = e.target;
+  if (v.tagName !== 'VIDEO' || v.closest('.ap-lb') || vidStep || layerClose) return;
+  vidStep = true; try { history.pushState({ apVid: 1 }, ''); } catch { /* ignore */ }
+}, true);
+document.addEventListener('pause', (e) => {
+  const v = e.target;
+  if (v.tagName !== 'VIDEO' || v.closest('.ap-lb') || !vidStep || document.fullscreenElement) return;
+  if ([...document.querySelectorAll('video')].some((x) => !x.paused)) return;
+  vidStep = false; if (history.state?.apVid) history.back();
+}, true);
+
 document.addEventListener('click', (e) => {
-  const img = e.target.closest?.('img.ap-zoom, .ap-photos img, #posters img'); if (!img) return;
+  const t = e.target.closest?.('[data-video], img.ap-zoom, .ap-photos img, #posters img'); if (!t) return;
+  const vid = t.dataset.video;
   const box = document.createElement('div');
-  box.className = 'ap-lb'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', img.alt || 'Picture');
-  box.innerHTML = `<button type="button" class="ap-lb-x" aria-label="Close">✕</button><img alt="">`;
-  box.querySelector('img').src = img.currentSrc || img.src; box.querySelector('img').alt = img.alt || '';
-  const close = () => { box.remove(); document.body.classList.remove('ap-locked'); document.removeEventListener('keydown', esc2); img.focus?.(); };
+  box.className = 'ap-lb' + (vid ? ' ap-lb-v' : ''); box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true');
+  box.setAttribute('aria-label', vid ? 'Video' : (t.alt || 'Picture'));
+  box.innerHTML = `<button type="button" class="ap-lb-x" aria-label="Close">✕</button>${vid ? '<video controls autoplay playsinline preload="auto"></video>' : '<img alt="">'}`;
+  if (vid) { const v = box.querySelector('video'); v.poster = t.querySelector('img')?.src || ''; v.src = vid; }
+  else { box.querySelector('img').src = t.currentSrc || t.src; box.querySelector('img').alt = t.alt || ''; }
+  const close = (fromBack) => {
+    box.querySelector('video')?.pause();
+    box.remove(); document.body.classList.remove('ap-locked'); document.removeEventListener('keydown', esc2); t.focus?.();
+    if (!fromBack && layerClose) { layerClose = null; history.back(); }
+  };
   const esc2 = (k) => { if (k.key === 'Escape') close(); };
   box.addEventListener('click', (k) => { if (k.target === box || k.target.closest('.ap-lb-x')) close(); });
   document.addEventListener('keydown', esc2);
+  document.querySelectorAll('video').forEach((v) => { if (!box.contains(v)) v.pause(); });
   document.body.append(box); document.body.classList.add('ap-locked'); box.querySelector('.ap-lb-x').focus();
+  openLayer(close);
 });
 
 // Countdown to the program (Deepak 25 Dec, like the TiE page): days / hours / minutes / seconds, ticking every second.
@@ -402,6 +435,15 @@ for (const box of document.querySelectorAll('[data-reviews]')) {
     aw.addEventListener('contextmenu', (e) => e.preventDefault());
     driftRow(aw, AWARDS.length, 95);
   }
+  // program videos (Deepak 28 Dec): the same quick strip; tap one to watch it big
+  if (MOMENTS.length) {
+    box.insertAdjacentHTML('beforeend', `<p class="ap-mv-h">▶ Program moments · <span>tap to watch</span></p>
+      <div class="ap-aw ap-mvs" role="region" aria-label="Program videos">${MOMENTS.map((m, i) =>
+      `<button type="button" class="ap-mv" data-video="assets/events/${esc(m)}.mp4" aria-label="Play program video ${i + 1}"><img src="assets/events/${esc(m)}.webp" alt="" loading="lazy" width="480" height="640" draggable="false"><span class="ap-mv-p" aria-hidden="true"></span></button>`).join('')}</div>`);
+    const mv = box.querySelector('.ap-mvs');
+    mv.addEventListener('contextmenu', (e) => e.preventDefault());
+    driftRow(mv, MOMENTS.length, 95);
+  }
 }
 
 // A row that drifts slowly to the left for ever (reviews faces): its n items are drawn twice so it never runs out;
@@ -417,7 +459,7 @@ function driftRow(row, n, speed) {
   const frame = (t) => {
     const dt = last ? Math.min(t - last, 100) : 0; last = t;
     const setW = row.children[n] ? row.children[n].offsetLeft - row.children[0].offsetLeft : 0;
-    if (!touching && t > holdUntil && document.visibilityState === 'visible' && setW > 0) {
+    if (!touching && t > holdUntil && document.visibilityState === 'visible' && setW > 0 && !document.querySelector('.ap-lb')) {
       if (Math.abs(row.scrollLeft - pos) > 2) pos = row.scrollLeft;
       pos += speed * dt / 1000; if (pos >= setW) pos -= setW;
       row.scrollLeft = pos;
