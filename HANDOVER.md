@@ -297,3 +297,4 @@ All of Deepak's details live in one file: **`js/site-content.js`** (on GitHub: o
 - **28 Dec (6):** reviews: fast-drifting award photo strip under the cards (AWARDS in site-content.js, award-01..12.webp 480x640; cups first, then Buddha, then Enlightened Millionaire), 2 at a time, tap to zoom.
 - **28 Dec (7):** reviews: 'Program moments' video strip under the award photos (MOMENTS, mv-01..10.mp4 re-encoded 720p crf28 + .webp thumbs), same speed; tap opens the video in the lightbox. Back button now closes a picture/video popup and stops an inline video instead of leaving the page (history step on open/play).
 - **28 Dec (8):** program-video strip moved: now between the Secret video and the timer (before the HOE gift box).
+- **28 Dec (9):** Deepak answered: HOE stays '2 Days'; no separate HOE WhatsApp group for now; the 'For more details, WhatsApp' line on every page (added to Madurai).

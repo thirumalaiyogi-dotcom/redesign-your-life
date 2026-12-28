@@ -198,6 +198,7 @@ export const FORMS = {
     path: '10x'
   },
   'secret-2312': {
+    after: '📲 For more details, WhatsApp <b>“10X”</b> @ <a href="https://wa.me/919566664565?text=10X" target="_blank" rel="noopener">95666 64565</a>',   // 28 Dec: on every page
     admin: 'Secret · YES Madurai (₹999)', rank: 2,   // name in Admin → Registrations
     title: "DEEPAK'S The One & Only Secret",
     tag: 'கனவு மெய்ப்பட · Your Search for 10X Growth Ends here!',
