@@ -112,9 +112,9 @@ export const FORMS = {
       ['🌿', '2 Days Ultimate Happiness Retreat'],
       ['👨‍👩‍👧‍👦', 'New Year Celebration with Family &amp; Friends']
     ],
-    countdown: '2027-01-01T00:00:00+05:30', countdownLabel: 'New Year 2027 in', countdownTop: false,  // Deepak 26 Dec: only above the form
-    extra: `<p class="ap-gift-box">🎁 New Year Gift: Bulk Package Special Price Available!</p>
-      <section class="ap-why"><h2>WHY ATTEND?</h2>
+    countdown: '2027-01-01T00:00:00+05:30', countdownLabel: 'HOE Retreat starts in', countdownTop: false,  // Deepak 26 Dec: only above the form
+    beforeTimer: '<p class="ap-gift-box">🎁 New Year Gift: Bulk Package Special Price Available!</p>',   // 28 Dec: right above the timer
+    extra: `      <section class="ap-why"><h2>WHY ATTEND?</h2>
       <p class="ap-why-top">NEW YEAR. NEW YOU!</p>
       <ul class="ap-tools"><li>Body Detox. Mind &amp; Soul Rejuvenation</li><li>Reset, Recharge &amp; Rediscover 24/7 Happiness Within You</li><li>Unlock your True Potential for 10X Growth</li><li>Wealth Multiplying Personal Transformation</li><li>Unstoppable Energy Blast</li><li>Say Goodbye to Stress</li></ul></section>
       <section class="ap-why"><h2>WHAT ALL COVERED?</h2>

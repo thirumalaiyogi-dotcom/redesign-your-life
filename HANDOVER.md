@@ -293,3 +293,4 @@ All of Deepak's details live in one file: **`js/site-content.js`** (on GitHub: o
 - **28 Dec (2):** FORMS.logo: program logo shown under the heading, above the slider (secret-2912f: secret-1012-0-logo.webp; hoe-0101: hoe-0101-4-logo.webp); both removed from the slider.
 - **28 Dec (3):** /10x: 10X Life logo (camp-2201-1-logo.webp) under the heading, out of the slider.
 - **28 Dec (4):** HOE slider: new Deepak poster first (hoe-0101-5.webp). All form sliders: floating 'Tap to view full poster' pill (.ap-tapzoom: tapping finger + gold rings + shine) on the strip's bottom edge; hides after the first poster tap.
+- **28 Dec (5):** HOE: gift box (F.beforeTimer) moved right above the timer; timer label 'HOE Retreat starts in'.
