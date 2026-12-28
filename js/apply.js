@@ -540,7 +540,7 @@ for (const li of document.querySelectorAll('.ap-why li, .ap-mentor li')) {
 // Other upcoming programs: cards that open the other program pages, placed just above DEEPAK'S PROMISE.
 {
   const others = UPCOMING.filter((u) => u.key !== key);
-  const promise = document.querySelector('.ap-mentor .ap-promise') || document.querySelector('.ap-promise');
+  const promise = document.querySelector('.ap-mentor .ap-promise-img, .ap-mentor .ap-promise') || document.querySelector('.ap-promise-img, .ap-promise');   // 28 Dec: the promise is a photo now
   if (others.length && promise) {
     const sec = document.createElement('div');
     sec.className = 'ap-up';
