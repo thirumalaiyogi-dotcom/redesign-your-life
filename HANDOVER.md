@@ -289,3 +289,4 @@ All of Deepak's details live in one file: **`js/site-content.js`** (on GitHub: o
 - **26 Dec (21):** HOE headline: '2027' on its own line, 'New Year' kept together below.
 - **26 Dec (22):** Upcoming programs card for 10X (camp-2201) shows the DEEPAK'S 10X Life logo (assets/brand/logo-red-300.webp).
 - **26 Dec (23):** app Coming-up list: removed duplicate '10X · Coming soon · next batch' card; Secret line now '₹999 → FREE' (no '25 early birds').
+- **28 Dec (1):** promise text box replaced on all forms by Deepak's 'It's my Promise to you!' photo (assets/events/promise-deepak.webp: his poster cropped at the hand, Secret seal removed).
