@@ -261,6 +261,7 @@ export const FORMS = {
     // shown in the "Registered!" pop-up (Deepak 25 Dec): it's a paid program, free for them
     freeNote: { was: '₹999', line: 'You got this ₹999 masterclass FREE as an Early Bird 🎁' },
     sticky: { bar: 'The One & Only Secret · 29 & 30 Dec · 5.45 AM', label: 'FREE · Join now' },
+    words: { go: 'FREE! Register Now!' },   // 28 Dec (Deepak): the button says FREE! then Register Now!
     timings: ['5.45 AM to 7.30 AM'],
     motto: '',                                      // already at the top of WHY ATTEND? (Deepak, 21 Dec)
     blurb: 'Scientific tools for real-time results only.',
