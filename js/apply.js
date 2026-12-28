@@ -145,6 +145,15 @@ if (strip && N > 1 && !calm) {
 }
 
 // tapping a poster opens it big (Deepak 26 Dec); the strip waits while it is open and moves on after ✕
+// a floating "tap to see it big" hint over the strip (Deepak 28 Dec): a finger that taps with gold rings; it goes away
+// once they have opened a poster on this visit
+if (strip && N) {
+  const tip = document.createElement('div');
+  tip.className = 'ap-tapzoom'; tip.setAttribute('aria-hidden', 'true');
+  tip.innerHTML = '<span class="tz-ring"></span><span class="tz-ring tz-r2"></span><span class="tz-f">👆</span><b>Tap to view full poster</b>';
+  strip.after(tip);
+  strip.addEventListener('click', () => tip.classList.add('tz-gone'));
+}
 
 const shareText = `*${F.title.toUpperCase()}*\n${F.tag}\n${F.facts.map(([e, t]) => `${e} ${t.replace(/<[^>]+>/g, '')}`).join('\n')}\n\n${W.shareHead}\n${link}`;
 $('#ap-share').href = `https://wa.me/?text=${encodeURIComponent(shareText)}`;

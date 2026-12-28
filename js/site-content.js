@@ -105,7 +105,7 @@ export const FORMS = {
     tag: 'Ultimate Happiness Retreat · The Art and Science of Living',
     headline: '<span class="ap-script">Celebrate</span><b>2027<br><span class="ap-nw">New Year</span></b><span class="ap-script">Like Never Before!</span>',  // Deepak 26 Dec
     logo: 'assets/events/hoe-0101-4-logo.webp',   // 28 Dec (Deepak): logo sits under the heading, not in the slider
-    posters: [1, 2, 3].map((n) => `assets/events/hoe-0101-${n}.webp`),
+    posters: [5, 1, 2, 3].map((n) => `assets/events/hoe-0101-${n}.webp`),   // 28 Dec: new Deepak poster first
     facts: [
       ['🗓️', 'January 1 – 3, 2027 · Friday to Sunday'],
       ['📍', 'Treetop Resort, Thekkady'],
