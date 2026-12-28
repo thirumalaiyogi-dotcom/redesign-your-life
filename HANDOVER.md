@@ -302,3 +302,4 @@ All of Deepak's details live in one file: **`js/site-content.js`** (on GitHub: o
 - **28 Dec (11):** viewer ‹ › moved to a bar under the picture/video so they never cover the poster.
 - **28 Dec (12):** fix: 'Other upcoming programs' cards vanished after the promise became a photo (they anchor before .ap-promise-img now).
 - **28 Dec (13):** HOE: Art & Science of Living poster (hoe-0101-full) moved from the bottom into the top slider as 5th.
+- **28 Dec (14):** /secret: full red Secret poster (secret-2912-1-full.webp) above WHY ATTEND (also stays in the slider). /hoe: Welcome 2027 Deepak poster (hoe-0101-5) above WHAT ALL COVERED (also first in the slider).

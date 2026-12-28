@@ -117,6 +117,7 @@ export const FORMS = {
     extra: `      <section class="ap-why"><h2>WHY ATTEND?</h2>
       <p class="ap-why-top">NEW YEAR. NEW YOU!</p>
       <ul class="ap-tools"><li>Body Detox. Mind &amp; Soul Rejuvenation</li><li>Reset, Recharge &amp; Rediscover 24/7 Happiness Within You</li><li>Unlock your True Potential for 10X Growth</li><li>Wealth Multiplying Personal Transformation</li><li>Unstoppable Energy Blast</li><li>Say Goodbye to Stress</li></ul></section>
+      <figure class="ap-fig"><img class="ap-zoom" src="assets/events/hoe-0101-5.webp" width="900" height="1350" loading="lazy" alt="Welcome 2027 New Year celebration at Thekkady with Deepak"></figure>
       <section class="ap-why"><h2>WHAT ALL COVERED?</h2>
       <ul class="ap-tools"><li>7 Powerful Mind Mastery Techniques</li><li>3 Dream Life Manifestation Tools</li><li>New Year Celebrations: Music, Dance, Fun Games &amp; Family Entertainment</li><li>Pranayama, Laughing Yoga &amp; Himalayan Meditation</li><li>Trekking &amp; Time for Sightseeing</li><li>Festive Buffet Feast</li></ul></section>
       <section class="ap-why"><h2>THEKKADY SPECIAL EXPERIENCES</h2>
@@ -236,7 +237,8 @@ export const FORMS = {
       ['🎟️', '<s class="ap-old">₹999/-</s> <span class="ap-slash">/</span> <b class="ap-free">FREE!</b> for the first 25 Early Birds']
     ],
     // Deepak's text, 20 Dec 2026 (shown under the details, above the form)
-    extra: `<section class="ap-why"><h2>WHY ATTEND?</h2>
+    extra: `<figure class="ap-fig"><img class="ap-zoom" src="assets/events/secret-2912-1-full.webp" width="1283" height="1600" loading="lazy" alt="The One and Only Secret: 2 days live masterclass, 29 and 30 December, free"></figure>
+      <section class="ap-why"><h2>WHY ATTEND?</h2>
       <p class="ap-why-top">STOP CHASING. START ATTRACTING</p>
       <ul><li>Scientific Mind Mastery Techniques to develop <b>Lazer Sharp Focus, Creativity &amp; Problem Solving Skills</b></li>
         <li>Achieve <b>10X Growth &amp; Wealth</b> to Manifest your Dream Life effortlessly</li>
