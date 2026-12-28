@@ -104,7 +104,8 @@ export const FORMS = {
     subtitle: 'The Art & Science of Living',   // small line under the title (Deepak 26 Dec)
     tag: 'Ultimate Happiness Retreat · The Art and Science of Living',
     headline: '<span class="ap-script">Celebrate</span><b>2027<br><span class="ap-nw">New Year</span></b><span class="ap-script">Like Never Before!</span>',  // Deepak 26 Dec
-    posters: [1, 2, 3, 4].map((n) => `assets/events/hoe-0101-${n}.webp`),
+    logo: 'assets/events/hoe-0101-4-logo.webp',   // 28 Dec (Deepak): logo sits under the heading, not in the slider
+    posters: [1, 2, 3].map((n) => `assets/events/hoe-0101-${n}.webp`),
     facts: [
       ['🗓️', 'January 1 – 3, 2027 · Friday to Sunday'],
       ['📍', 'Treetop Resort, Thekkady'],
@@ -225,7 +226,8 @@ export const FORMS = {
     title: "DEEPAK'S The One & Only Secret",
     tag: 'கனவு மெய்ப்பட · Your Search for 10X Growth Ends here!',
     headline: '<span class="ap-script">Transform your Thinking.</span><b class="ap-hl-2">Transform your Life</b>',  // Deepak 26 Dec
-    posters: ['assets/events/secret-1012-0.webp', 'assets/events/secret-2912-2.webp', 'assets/events/secret-2912-1.webp', ...['8', '3', '4', '5', '6', '7', '9'].map((n) => `assets/events/secret-2312-${n}.webp`)],
+    logo: 'assets/events/secret-1012-0-logo.webp',   // 28 Dec (Deepak): logo sits under the heading, not in the slider
+    posters: ['assets/events/secret-2912-2.webp', 'assets/events/secret-2912-1.webp', ...['8', '3', '4', '5', '6', '7', '9'].map((n) => `assets/events/secret-2312-${n}.webp`)],
     facts: [
       ['👨🏻‍💻', '2 Days Zoom Live Masterclass'],
       ['🗓️', '29 & 30 Dec 2026 · Tuesday & Wednesday'],

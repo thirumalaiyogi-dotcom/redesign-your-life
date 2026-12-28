@@ -33,6 +33,7 @@ const root = $('#ap');
 root.innerHTML = `
   <section class="ap-hero">
     ${F.headline ? `<p class="ap-headline">${F.headline}</p>` : ''}
+    ${F.logo ? `<img class="ap-logo ap-zoom" src="${esc(F.logo)}" alt="${esc(F.title)} logo" fetchpriority="high">` : ''}
     <div class="ap-posters" id="posters" tabindex="0" aria-label="Posters, swipe to see more">
       ${F.posters.map((p, i) => `<img src="${esc(p)}" alt="${i ? '' : esc(F.title + ' poster')}" ${i ? 'loading="lazy"' : 'fetchpriority="high"'}>`).join('')}
     </div>
