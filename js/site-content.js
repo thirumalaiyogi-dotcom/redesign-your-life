@@ -343,6 +343,10 @@ export const REVIEWS = [
 
 // "Other upcoming programs" on every form page, between the mentor points and DEEPAK'S PROMISE (Deepak 26 Dec).
 // The page you are on is left out (matched by form key).
+// Award photos shown under "What our mentees say" (Deepak 28 Dec): cups (Millionaire Money Miracle) first, then the
+// Buddha awards (Avatar retreat), then Enlightened Millionaire. Files: assets/events/award-NN.webp (480x640).
+export const AWARDS = Array.from({ length: 12 }, (_, i) => `award-${String(i + 1).padStart(2, '0')}`);
+
 export const UPCOMING = [
   { key: 'secret-2912f', path: 'secret', img: 'assets/events/secret-1012-0.webp', title: "DEEPAK'S THE ONE & ONLY SECRET", sub: '2 Days Life Transformation · Online' },
   { key: 'camp-2201', path: '10x', img: 'assets/brand/logo-red-300.webp', title: "DEEPAK'S SCIENCE & PSYCHOLOGY OF 10X", sub: '7 Days 10X Growth Journey · Online' },

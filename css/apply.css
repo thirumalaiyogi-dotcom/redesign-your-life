@@ -386,3 +386,9 @@ img.ap-zoom, .ap-photos img { cursor: zoom-in; }
 @keyframes tz-ring { 0%, 30% { opacity: 0; transform: scale(.4); } 40% { opacity: .9; } 100% { opacity: 0; transform: scale(1.9); } }
 @keyframes tz-shine { to { background-position: -220% 0; } }
 @media (prefers-reduced-motion: reduce) { .ap-tapzoom .tz-f, .ap-tapzoom .tz-ring, .ap-tapzoom b { animation: none; } }
+
+/* award photos under the reviews (28 Dec): two at a time, rounded with a thin gold edge, drifting quickly */
+.ap-aw { display: flex; gap: 10px; overflow-x: auto; scrollbar-width: none; margin: 14px -16px 4px; padding: 0 16px 6px; -webkit-touch-callout: none; }
+.ap-aw::-webkit-scrollbar { display: none; }
+.ap-aw img { flex: 0 0 46%; width: 46%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 14px; border: 2px solid #e6c98c;
+  box-shadow: 0 6px 16px rgba(80, 10, 12, .18); cursor: pointer; -webkit-user-drag: none; }

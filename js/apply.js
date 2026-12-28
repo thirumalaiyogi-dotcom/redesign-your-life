@@ -2,7 +2,7 @@
 // Shows the program's posters, then Name · City · WhatsApp · Email (and timing) → submit_event_registration().
 // No account is made. Coaches see the list in Admin → Members → Program registrations and download Excel.
 import { supabase, shareLink } from './supabase.js';
-import { REVIEWS, UPCOMING, FORMS } from './site-content.js';
+import { REVIEWS, UPCOMING, FORMS, AWARDS } from './site-content.js';
 
 // short links (vercel.json): /secret → apply.html (23-24 Dec, FREE for 25), /madurai → madurai.html (23-24 Dec form, own link preview)
 const ALIAS = { hoe: 'hoe-0101', 'hoe.html': 'hoe-0101', secret: 'secret-2912f', madurai: 'secret-2312', '10x': 'camp-2201', '10x.html': 'camp-2201' };
@@ -393,6 +393,15 @@ for (const box of document.querySelectorAll('[data-reviews]')) {
   const track = box.querySelector('.ap-rv-track');
   track.classList.add('ap-rv-drift'); box.querySelector('.ap-rv-dots')?.remove();
   driftRow(track, N, 45);
+  // award photos under the reviews (Deepak 28 Dec): mentees receiving their cup / Buddha from Deepak, cups first; a quick
+  // strip, two at a time like his reference, tap one to see it big
+  if (AWARDS.length) {
+    box.insertAdjacentHTML('beforeend', `<div class="ap-aw" role="region" aria-label="Mentees receiving awards from Deepak">${AWARDS.map((a) =>
+      `<img class="ap-zoom" src="assets/events/${esc(a)}.webp" alt="Mentee receiving an award from Deepak" loading="lazy" width="480" height="640" draggable="false">`).join('')}</div>`);
+    const aw = box.querySelector('.ap-aw');
+    aw.addEventListener('contextmenu', (e) => e.preventDefault());
+    driftRow(aw, AWARDS.length, 95);
+  }
 }
 
 // A row that drifts slowly to the left for ever (reviews faces): its n items are drawn twice so it never runs out;
