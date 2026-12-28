@@ -419,3 +419,8 @@ img.ap-zoom, .ap-photos img { cursor: zoom-in; }
   box-shadow: 0 4px 14px rgba(0, 0, 0, .45); -webkit-tap-highlight-color: transparent; }
 .ap-st-prev { left: 8px; } .ap-st-next { right: 8px; }
 .ap-st-go:active { transform: scale(.92); }
+/* 28 Dec: ‹ › moved off the picture, to a bar under it, so nothing covers the poster */
+.ap-st { padding: 58px 0 84px; }
+.ap-st-stage img, .ap-st-stage video { max-height: calc(100dvh - 160px); }
+.ap-st-go { top: auto; bottom: 18px; margin-top: 0; width: 56px; height: 48px; border-radius: 999px; background: rgba(120, 10, 14, .9); }
+.ap-st-prev { left: calc(50% - 72px); } .ap-st-next { right: calc(50% - 72px); }
