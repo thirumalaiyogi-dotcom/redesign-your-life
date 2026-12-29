@@ -72,7 +72,7 @@ export const EVENTS = [
     poster: 'assets/events/ctc-2611.webp', whatsappText: 'CTC', cta: 'WhatsApp “CTC” to block your seat', popup: true },
   // link: the full page name (short links like /secret work only on Vercel, not on the old github.io address)
   { id: 'secret-2001', title: "DEEPAK'S The One & Only Secret", sub: '2 Days Zoom Live Masterclass · ₹999 → FREE', when: 'Wed 20 & Thu 21 Jan · 5.45 AM to 7.30 AM',
-    start: '2027-01-20', end: '2027-01-21', poster: 'assets/events/secret-2001-1.webp', link: 'apply.html?e=secret-2001f', cta: 'Register now · FREE', popup: true },
+    start: '2027-01-20', end: '2027-01-21', poster: 'assets/events/secret-1012-0.webp', link: 'apply.html?e=secret-2001f', cta: 'Register now · FREE', popup: true },
   { id: 'hoe-0101', title: "DEEPAK'S HOE · Heaven On Earth", sub: 'New Year Ultimate Happiness Retreat · Treetop Resort, Thekkady', when: 'Fri 1 – Sun 3 Jan 2027',
     start: '2027-01-01', end: '2027-01-03', poster: 'assets/events/hoe-0101-lucky.webp', link: 'apply.html?e=hoe-0101', cta: 'Lucky Draw · Submit form', popup: true },
   { id: 'camp-2201', title: "DEEPAK'S Science & Psychology of 10X", sub: '7 Days Zoom Online Workshop · Early Bird ₹99', when: 'From Fri 22 Jan 2027 · 5.45 AM to 7.30 AM',
@@ -231,7 +231,7 @@ export const FORMS = {
     tag: 'கனவு மெய்ப்பட · Your Search for 10X Growth Ends here!',
     headline: '<span class="ap-script">Transform your Thinking.</span><b class="ap-hl-2">Transform your Life</b>',  // Deepak 26 Dec
     logo: 'assets/events/secret-1012-0-logo.webp',   // 28 Dec (Deepak): logo sits under the heading, not in the slider
-    posters: ['assets/events/secret-2001-2.webp', 'assets/events/secret-2001-1.webp', ...   // 30 Dec: same posters with the date changed to 20 & 21 Jan
+    posters: [...   // 30 Dec: the two posters with the old dates are out until the new posters come
       ['8', '3', '4', '5', '6', '7', '9'].map((n) => `assets/events/secret-2312-${n}.webp`)],
     facts: [
       ['👨🏻‍💻', '2 Days Zoom Live Masterclass'],
@@ -240,8 +240,7 @@ export const FORMS = {
       ['🎟️', '<s class="ap-old">₹999/-</s> <span class="ap-slash">/</span> <b class="ap-free">FREE!</b> for the first 25 Early Birds']
     ],
     // Deepak's text, 20 Dec 2026 (shown under the details, above the form)
-    extra: `<figure class="ap-fig"><img class="ap-zoom" src="assets/events/secret-2001-1-full.webp" width="1283" height="1600" loading="lazy" alt="The One and Only Secret: 2 days live masterclass, 20 and 21 January, free"></figure>
-      <section class="ap-why"><h2>WHY ATTEND?</h2>
+    extra: `<section class="ap-why"><h2>WHY ATTEND?</h2>
       <p class="ap-why-top">STOP CHASING. START ATTRACTING</p>
       <ul><li>Scientific Mind Mastery Techniques to develop <b>Lazer Sharp Focus, Creativity &amp; Problem Solving Skills</b></li>
         <li>Achieve <b>10X Growth &amp; Wealth</b> to Manifest your Dream Life effortlessly</li>
