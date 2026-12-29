@@ -5,7 +5,7 @@ import { supabase, shareLink } from './supabase.js';
 import { REVIEWS, UPCOMING, FORMS, AWARDS, MOMENTS } from './site-content.js';
 
 // short links (vercel.json): /secret → apply.html (23-24 Dec, FREE for 25), /madurai → madurai.html (23-24 Dec form, own link preview)
-const ALIAS = { hoe: 'hoe-0101', 'hoe.html': 'hoe-0101', secret: 'secret-2912f', madurai: 'secret-2312', '10x': 'camp-2201', '10x.html': 'camp-2201' };
+const ALIAS = { hoe: 'hoe-0101', 'hoe.html': 'hoe-0101', secret: 'secret-2001f', madurai: 'secret-2312', '10x': 'camp-2201', '10x.html': 'camp-2201' };
 
 const $ = (s, r = document) => r.querySelector(s);
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));

@@ -71,8 +71,8 @@ export const EVENTS = [
     when: 'This weekend · Sat 28 & Sun 29 Nov', start: '2026-11-28', end: '2026-11-29',
     poster: 'assets/events/ctc-2611.webp', whatsappText: 'CTC', cta: 'WhatsApp “CTC” to block your seat', popup: true },
   // link: the full page name (short links like /secret work only on Vercel, not on the old github.io address)
-  { id: 'secret-2912', title: "DEEPAK'S The One & Only Secret", sub: '2 Days Zoom Live Masterclass · ₹999 → FREE', when: 'Tue 29 & Wed 30 Dec · 5.45 AM to 7.30 AM',
-    start: '2026-12-29', end: '2026-12-30', poster: 'assets/events/secret-2912-1.webp', link: 'apply.html?e=secret-2912f', cta: 'Register now · FREE', popup: true },
+  { id: 'secret-2001', title: "DEEPAK'S The One & Only Secret", sub: '2 Days Zoom Live Masterclass · ₹999 → FREE', when: 'Wed 20 & Thu 21 Jan · 5.45 AM to 7.30 AM',
+    start: '2027-01-20', end: '2027-01-21', poster: 'assets/events/secret-1012-0.webp', link: 'apply.html?e=secret-2001f', cta: 'Register now · FREE', popup: true },
   { id: 'hoe-0101', title: "DEEPAK'S HOE · Heaven On Earth", sub: 'New Year Ultimate Happiness Retreat · Treetop Resort, Thekkady', when: 'Fri 1 – Sun 3 Jan 2027',
     start: '2027-01-01', end: '2027-01-03', poster: 'assets/events/hoe-0101-lucky.webp', link: 'apply.html?e=hoe-0101', cta: 'Lucky Draw · Submit form', popup: true },
   { id: 'camp-2201', title: "DEEPAK'S Science & Psychology of 10X", sub: '7 Days Zoom Online Workshop · Early Bird ₹99', when: 'From Fri 22 Jan 2027 · 5.45 AM to 7.30 AM',
@@ -224,8 +224,58 @@ export const FORMS = {
   // Same 23 & 24 Dec masterclass for everyone: FREE for the first 25 early birds. Short link /secret (Deepak, 19 Dec).
   // 29 & 30 Dec 2026 masterclass (Deepak 24 Dec): /secret now points here; same page as 23 Dec + the /10x look
   // (big title, reviews poster, Secret video, sticky bar). The 7-day videos are left out.
+  // Next batch (Deepak 30 Dec): 20 & 21 Jan 2027 · Wed & Thu, same page as 29 & 30 Dec; /secret points here. New posters to come.
+  'secret-2001f': {
+    admin: 'Secret · 20 & 21 Jan (FREE)', rank: 1,   // name in Admin → Registrations
+    title: "DEEPAK'S The One & Only Secret",
+    tag: 'கனவு மெய்ப்பட · Your Search for 10X Growth Ends here!',
+    headline: '<span class="ap-script">Transform your Thinking.</span><b class="ap-hl-2">Transform your Life</b>',  // Deepak 26 Dec
+    logo: 'assets/events/secret-1012-0-logo.webp',   // 28 Dec (Deepak): logo sits under the heading, not in the slider
+    posters: [...   // 30 Dec: the two posters with the old dates are out until the new posters come
+      ['8', '3', '4', '5', '6', '7', '9'].map((n) => `assets/events/secret-2312-${n}.webp`)],
+    facts: [
+      ['👨🏻‍💻', '2 Days Zoom Live Masterclass'],
+      ['🗓️', '20 & 21 Jan 2027 · Wednesday & Thursday'],
+      ['⏰', '5.45 AM to 7.30 AM'],
+      ['🎟️', '<s class="ap-old">₹999/-</s> <span class="ap-slash">/</span> <b class="ap-free">FREE!</b> for the first 25 Early Birds']
+    ],
+    // Deepak's text, 20 Dec 2026 (shown under the details, above the form)
+    extra: `<section class="ap-why"><h2>WHY ATTEND?</h2>
+      <p class="ap-why-top">STOP CHASING. START ATTRACTING</p>
+      <ul><li>Scientific Mind Mastery Techniques to develop <b>Lazer Sharp Focus, Creativity &amp; Problem Solving Skills</b></li>
+        <li>Achieve <b>10X Growth &amp; Wealth</b> to Manifest your Dream Life effortlessly</li>
+        <li><b>Stop</b> Overthinking, Laziness, Procrastination &amp; Stress <b>permanently</b></li></ul>
+      <p class="ap-why-lead">Not Growing 10X? This program is for you!</p></section>
+      <section class="ap-video"><video controls playsinline preload="metadata" width="478" height="850" poster="assets/events/camp-2201-video-b.webp" src="assets/events/camp-2201-video-b.mp4"></video></section>
+      <section class="ap-mentor"><h2>ABOUT YOUR 10X MENTOR</h2>
+      <p><b>DEEPAK RAJKUMAR</b>, BE, MBA</p>
+      <ul><li>Certified EFT Tapping MINDSET Specialist</li><li>India's First 10X LIFE COACH</li><li>Ex Marketing Manager: TATA, FIAT &amp; ENFIELD</li></ul>
+      <figure class="ap-promise-img"><img class="ap-zoom" src="assets/events/promise-deepak.webp" width="800" height="1190" loading="lazy" alt="It's my Promise to you! Deepak, India's first 10X Life Coach. 100% Guaranteed Results"></figure>
+      <div class="ap-rev" data-reviews></div>
+      <div class="ap-photos">
+        <img class="wide" src="assets/events/deepak-award-1.webp" alt="Deepak receiving an award on stage" loading="lazy" width="760" height="506">
+        <img src="assets/events/deepak-award-2.webp" alt="Deepak with an award shield" loading="lazy" width="360" height="498">
+        <img src="assets/events/deepak-award-4.webp" alt="Deepak at the YES event stall" loading="lazy" width="700" height="716">
+        <img class="wide" src="assets/events/deepak-award-3.webp" alt="Deepak receiving an award at Rise of 4IR" loading="lazy" width="760" height="760">
+      </div></section>
+      <section class="ap-video"><video controls playsinline preload="metadata" width="960" height="540" poster="assets/events/camp-2201-video-secret.webp" src="assets/events/camp-2201-video-secret.mp4"></video></section>`,
+    countdown: '2027-01-20T05:45:00+05:30', countdownTop: false,  // Deepak 26 Dec: only above the form
+    // shown in the "Registered!" pop-up (Deepak 25 Dec): it's a paid program, free for them
+    freeNote: { was: '₹999', line: 'You got this ₹999 masterclass FREE as an Early Bird 🎁' },
+    sticky: { bar: 'The One & Only Secret · 20 & 21 Jan · 5.45 AM', label: 'FREE · Join now' },
+    words: { go: 'FREE! Register Now!' },   // 28 Dec (Deepak): the button says FREE! then Register Now!
+    timings: ['5.45 AM to 7.30 AM'],
+    motto: '',                                      // already at the top of WHY ATTEND? (Deepak, 21 Dec)
+    blurb: 'Scientific tools for real-time results only.',
+    stories: { label: 'View 8,872+ Success Stories', url: 'https://rzp.io/l/oKIz21WC8N' },
+    group: 'https://chat.whatsapp.com/KgentBP4rdN4trKqznn3Dw',   // Deepak, 20 Dec
+    song: 'assets/audio/song-ennam-1.mp3',          // same song as /madurai
+    // shown only after they register (Deepak, 19 Dec)
+    after: '📲 For more details, WhatsApp <b>“10X”</b> @ <a href="https://wa.me/919566664565?text=10X" target="_blank" rel="noopener">95666 64565</a>',
+    path: 'secret'
+  },
   'secret-2912f': {
-    admin: 'Secret · 29 & 30 Dec (FREE)', rank: 1,   // name in Admin → Registrations
+    admin: 'Secret · 29 & 30 Dec (FREE)', rank: 1.5,   // name in Admin → Registrations
     title: "DEEPAK'S The One & Only Secret",
     tag: 'கனவு மெய்ப்பட · Your Search for 10X Growth Ends here!',
     headline: '<span class="ap-script">Transform your Thinking.</span><b class="ap-hl-2">Transform your Life</b>',  // Deepak 26 Dec
@@ -271,7 +321,7 @@ export const FORMS = {
     song: 'assets/audio/song-ennam-1.mp3',          // same song as /madurai
     // shown only after they register (Deepak, 19 Dec)
     after: '📲 For more details, WhatsApp <b>“10X”</b> @ <a href="https://wa.me/919566664565?text=10X" target="_blank" rel="noopener">95666 64565</a>',
-    path: 'secret'
+    path: 'apply.html?e=secret-2912f'
   },
   // 23 & 24 Dec form (over): kept so its list stays in Admin
   'secret-2312f': {
@@ -355,7 +405,7 @@ export const AWARDS = Array.from({ length: 12 }, (_, i) => `award-${String(i + 1
 export const MOMENTS = Array.from({ length: 10 }, (_, i) => `mv-${String(i + 1).padStart(2, '0')}`);
 
 export const UPCOMING = [
-  { key: 'secret-2912f', path: 'secret', img: 'assets/events/secret-1012-0.webp', title: "DEEPAK'S THE ONE & ONLY SECRET", sub: '2 Days Life Transformation · Online' },
+  { key: 'secret-2001f', path: 'secret', img: 'assets/events/secret-1012-0.webp', title: "DEEPAK'S THE ONE & ONLY SECRET", sub: '2 Days Life Transformation · Online' },
   { key: 'camp-2201', path: '10x', img: 'assets/brand/logo-red-300.webp', title: "DEEPAK'S SCIENCE & PSYCHOLOGY OF 10X", sub: '7 Days 10X Growth Journey · Online' },
   { key: 'hoe-0101', path: 'hoe', img: 'assets/events/hoe-0101-4.webp', title: "DEEPAK'S HOE · HEAVEN ON EARTH", sub: '2 Days Ultimate Happiness Retreat · New Year Celebrations @ Thekkady' }
 ];
