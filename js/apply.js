@@ -50,7 +50,7 @@ root.innerHTML = `
     ${F.pay ? `<div class="ap-pay" id="ap-paybox">
       <a class="btn btn-block ap-paybtn" id="ap-pay" href="${esc(F.pay.url)}" target="_blank" rel="noopener"><span aria-hidden="true">👉</span> <span>${esc(F.pay.label)}</span></a>
       <p class="ap-small">🔒 ${esc(F.pay.note)}</p></div>` : ''}
-    ${F.pay ? '' : (F.beforeTimer || '') + cdBox(' ap-cd-form')}
+    ${F.pay ? '' : (F.beforeTimer || '') + cdBox(' ap-cd-form') + (F.afterTimer || '')}
     <form class="form" id="ap-form" novalidate${F.pay ? ' hidden' : ''}>
       <h2>${W.form}</h2>
       <div id="notice" hidden></div>
