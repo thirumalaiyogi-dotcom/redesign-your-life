@@ -74,7 +74,7 @@ export const EVENTS = [
   { id: 'secret-2912', title: "DEEPAK'S The One & Only Secret", sub: '2 Days Zoom Live Masterclass · ₹999 → FREE', when: 'Tue 29 & Wed 30 Dec · 5.45 AM to 7.30 AM',
     start: '2026-12-29', end: '2026-12-30', poster: 'assets/events/secret-2912-1.webp', link: 'apply.html?e=secret-2912f', cta: 'Register now · FREE', popup: true },
   { id: 'hoe-0101', title: "DEEPAK'S HOE · Heaven On Earth", sub: 'New Year Ultimate Happiness Retreat · Treetop Resort, Thekkady', when: 'Fri 1 – Sun 3 Jan 2027',
-    start: '2027-01-01', end: '2027-01-03', poster: 'assets/events/hoe-0101-1.webp', link: 'apply.html?e=hoe-0101', cta: 'Enquire now', popup: true },
+    start: '2027-01-01', end: '2027-01-03', poster: 'assets/events/hoe-0101-lucky.webp', link: 'apply.html?e=hoe-0101', cta: 'Lucky Draw · Submit form', popup: true },
   { id: 'camp-2201', title: "DEEPAK'S Science & Psychology of 10X", sub: '7 Days Zoom Online Workshop · Early Bird ₹99', when: 'From Fri 22 Jan 2027 · 5.45 AM to 7.30 AM',
     start: '2027-01-22', end: '2027-01-28', poster: 'assets/events/camp-2201-5.webp', link: 'apply.html?e=camp-2201', cta: 'Register now · Early Bird ₹99', popup: true }
   // 26 Dec: removed the old "Coming soon · next batch" 10X card; the dated 22 Jan batch above replaces it
@@ -99,13 +99,13 @@ export const FORMS = {
   // HOE · Heaven On Earth, Ultimate Happiness Retreat (Deepak 25 Dec): New Year 2027 at Treetop Resort, Thekkady.
   // An enquiry form (F.words): the team calls them with package & stay details. Short link /hoe (hoe.html).
   'hoe-0101': {
-    admin: 'HOE · Thekkady New Year (enquiries)', rank: 0,
+    admin: 'HOE · Thekkady Lucky Draw (entries)', rank: 0,
     title: "DEEPAK'S HOE · HEAVEN ON EARTH",
     subtitle: 'The Art & Science of Living',   // small line under the title (Deepak 26 Dec)
     tag: 'Ultimate Happiness Retreat · The Art and Science of Living',
     headline: '<span class="ap-script">Celebrate</span><b>2027<br><span class="ap-nw">New Year</span></b><span class="ap-script">Like Never Before!</span>',  // Deepak 26 Dec
     logo: 'assets/events/hoe-0101-4-logo.webp',   // 28 Dec (Deepak): logo sits under the heading, not in the slider
-    posters: [...[5, 1, 2, 3].map((n) => `assets/events/hoe-0101-${n}.webp`), 'assets/events/hoe-0101-full.webp'],   // 28 Dec: new Deepak poster first; the Art & Science poster moved up from the bottom as 5th
+    posters: ['assets/events/hoe-0101-lucky.webp', ...[5, 1, 2, 3].map((n) => `assets/events/hoe-0101-${n}.webp`), 'assets/events/hoe-0101-full.webp'],   // 30 Dec: Lucky Draw poster first;   // 28 Dec: new Deepak poster first; the Art & Science poster moved up from the bottom as 5th
     facts: [
       ['🗓️', 'January 1 – 3, 2027 · Friday to Sunday'],
       ['📍', 'Treetop Resort, Thekkady'],
@@ -113,7 +113,7 @@ export const FORMS = {
       ['👨‍👩‍👧‍👦', 'New Year Celebration with Family &amp; Friends']
     ],
     countdown: '2027-01-01T00:00:00+05:30', countdownLabel: 'HOE Retreat starts in', countdownTop: false,  // Deepak 26 Dec: only above the form
-    beforeTimer: '<p class="ap-gift-box">🎁 New Year Gift: Bulk Package Special Price Available!</p>',   // 28 Dec: right above the timer
+    beforeTimer: '<p class="ap-gift-box">🎁 New Year Gift: Bulk Package Special Price Available!</p><figure class="ap-fig ap-lucky"><img class="ap-zoom" src="assets/events/hoe-0101-lucky.webp" width="900" height="1350" loading="lazy" alt="Congratulations! Lucky Draw Winner: ₹3,000 voucher for Deepak\'s HOE, Thekkady"></figure>',   // 30 Dec: Lucky Draw poster right above the timer + form;   // 28 Dec: right above the timer
     extra: `      <section class="ap-why"><h2>WHY ATTEND?</h2>
       <p class="ap-why-top">NEW YEAR. NEW YOU!</p>
       <ul class="ap-tools"><li>Body Detox. Mind &amp; Soul Rejuvenation</li><li>Reset, Recharge &amp; Rediscover 24/7 Happiness Within You</li><li>Unlock your True Potential for 10X Growth</li><li>Wealth Multiplying Personal Transformation</li><li>Unstoppable Energy Blast</li><li>Say Goodbye to Stress</li></ul></section>
@@ -136,10 +136,10 @@ export const FORMS = {
       </div></section>
       <section class="ap-video"><video controls playsinline preload="metadata" width="960" height="540" poster="assets/events/camp-2201-video-secret.webp" src="assets/events/camp-2201-video-secret.mp4"></video></section>`,
     doneGreen: true,   // tick + Thank you in green (Deepak 26 Dec)
-    words: { form: 'Enquiry form', go: 'Send enquiry', busy: 'Sending…', done: 'Thank you!',
-      doneLine: 'Our team will contact you shortly.', ticker: '',   // Deepak 26 Dec: keep it simple
-      reopen: '✅ Enquiry sent · Join the WhatsApp group', gift: 'Share this New Year retreat with your family &amp; friends. Celebrate 2027 together!', shareHead: 'Enquire here 👇' },
-    sticky: { bar: 'Heaven On Earth · 2 Days · Jan 1–3 · Thekkady', label: 'Enquire now' },
+    words: { form: 'LUCKY DRAW - SUBMIT FORM', go: 'YES, I AM LUCKY!', busy: 'Submitting…', done: 'Thank you!',   // 30 Dec: enquiry → Lucky Draw (Deepak)
+      doneLine: 'You are in the Lucky Draw 🎉 Our team will contact you shortly.', ticker: '',   // Deepak 26 Dec: keep it simple
+      reopen: '✅ Lucky Draw entry sent · Join the WhatsApp group', gift: 'Share this New Year retreat with your family &amp; friends. Celebrate 2027 together!', shareHead: 'Enquire here 👇' },
+    sticky: { bar: 'Heaven On Earth · 2 Days · Jan 1–3 · Thekkady', label: 'Lucky Draw - Submit form' },
     motto: '',
     blurb: 'Reset, recharge & rediscover 24/7 happiness within you.',
     stories: { label: 'View 8,872+ Success Stories', url: 'https://rzp.io/l/oKIz21WC8N' },

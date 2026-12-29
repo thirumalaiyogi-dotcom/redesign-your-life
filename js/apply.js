@@ -488,7 +488,7 @@ for (const box of document.querySelectorAll('[data-reviews]')) {
   if (MOMENTS.length) {
     // it sits right above the timer, between the Secret video and the countdown (Deepak 28 Dec)
     const cd = document.querySelector('.ap-cd-form');
-    const at = cd?.previousElementSibling?.classList.contains('ap-gift-box') ? cd.previousElementSibling : cd;
+    let at = cd; while (at?.previousElementSibling?.matches('.ap-gift-box, .ap-lucky')) at = at.previousElementSibling;   // keep the gift box / lucky-draw poster next to the timer
     (at || box).insertAdjacentHTML(at ? 'beforebegin' : 'beforeend', `<div class="ap-mv-sec"><p class="ap-mv-h">▶ Program moments · <span>tap to watch</span></p>
       <div class="ap-aw ap-mvs" role="region" aria-label="Program videos">${MOMENTS.map((m, i) =>
       `<button type="button" class="ap-mv" data-video="assets/events/${esc(m)}.mp4" aria-label="Play program video ${i + 1}"><img src="assets/events/${esc(m)}.webp" alt="" loading="lazy" width="480" height="640" draggable="false"><span class="ap-mv-p" aria-hidden="true"></span></button>`).join('')}</div></div>`);

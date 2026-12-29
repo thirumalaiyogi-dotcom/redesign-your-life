@@ -304,3 +304,4 @@ All of Deepak's details live in one file: **`js/site-content.js`** (on GitHub: o
 - **28 Dec (13):** HOE: Art & Science of Living poster (hoe-0101-full) moved from the bottom into the top slider as 5th.
 - **28 Dec (14):** /secret: full red Secret poster (secret-2912-1-full.webp) above WHY ATTEND (also stays in the slider). /hoe: Welcome 2027 Deepak poster (hoe-0101-5) above WHAT ALL COVERED (also first in the slider).
 - **28 Dec (15):** /secret form button: 'FREE! Register Now!'.
+- **30 Dec (1):** HOE → Lucky Draw: form title 'LUCKY DRAW - SUBMIT FORM', button 'YES, I AM LUCKY!', sticky 'Lucky Draw - Submit form', ₹3,000 voucher poster (hoe-0101-lucky.webp) first in slider + right above the timer, app popup uses it, admin label 'HOE · Thekkady Lucky Draw (entries)'.
